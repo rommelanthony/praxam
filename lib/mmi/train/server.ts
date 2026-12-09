@@ -2,7 +2,7 @@
 import 'server-only';
 import { and, desc, eq, gte, inArray } from 'drizzle-orm';
 import { db, schema } from '@/db';
-import { DRILLS, FREE_ROUNDS_PER_DAY, type DrillKey } from './types';
+import { AI_DAILY_DEFAULT, DRILLS, FREE_ROUNDS_PER_DAY, type DrillKey } from './types';
 
 export async function getPlan(userId: string): Promise<'free' | 'pro'> {
   const [p] = await db.select({ plan: schema.profiles.plan }).from(schema.profiles).where(eq(schema.profiles.id, userId)).limit(1);
@@ -60,4 +60,20 @@ export async function drillStats(userId: string): Promise<DrillStats> {
     s.total += r.total;
   }
   return out;
+}
+
+/** Per-user cap on AI drill checks in a rolling 24 hours. */
+export function aiDailyCap(): number {
+  const n = Number(process.env.MMI_TRAIN_AI_DAILY);
+  return Number.isInteger(n) && n >= 0 ? n : AI_DAILY_DEFAULT;
+}
+
+/** AI drill checks used in the last 24 hours. */
+export async function aiCallsToday(userId: string): Promise<number> {
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const rows = await db
+    .select({ id: schema.mmiAiCalls.id })
+    .from(schema.mmiAiCalls)
+    .where(and(eq(schema.mmiAiCalls.userId, userId), gte(schema.mmiAiCalls.createdAt, since)));
+  return rows.length;
 }

@@ -31,7 +31,28 @@ export type UnpackItem = {
   timePlan: string;
 };
 export type OpeningItem = { kind: 'opening'; id: string; title: string; scenario: string; question: string; typeLabel: string; steps: string };
-export type DrillItem = SpotItem | UnpackItem | PairItem | LineItem | OpeningItem;
+/** Follow-up ladder: one station, then its guide's follow-up questions one at a time. */
+export type LadderItem = { kind: 'ladder'; id: string; title: string; scenario: string; table: StationTable | null; question: string; typeLabel: string; steps: string; probes: string[] };
+export type DrillItem = SpotItem | UnpackItem | PairItem | LineItem | OpeningItem | LadderItem;
+
+/** Stations that can run as a ladder: at least 2 written follow-ups. */
+export function ladderStations(bank: Bank): Array<{ st: Station; t: StationType }> {
+  return typedStations(bank).filter((x) => (x.st.guide?.followUps?.length ?? 0) >= 2);
+}
+
+export function ladderItem(st: Station, t: StationType, edition: Bank['edition']): LadderItem {
+  return {
+    kind: 'ladder',
+    id: st.id,
+    title: st.title,
+    scenario: st.scenario,
+    table: st.table ?? null,
+    question: st.question,
+    typeLabel: typeLabel(t, edition),
+    steps: stepRoute(t),
+    probes: (st.guide?.followUps ?? []).slice(0, 3),
+  };
+}
 
 function shuffle<T>(arr: T[], rand: () => number): T[] {
   const a = arr.slice();
@@ -125,6 +146,12 @@ export function buildRound(drill: DrillKey, bank: Bank, opts: { staging: boolean
     }));
   }
 
+  if (drill === 'ladder') {
+    // One station per round: the ladder itself is the round.
+    const pool = ladderStations(bank).map((x) => ({ id: x.st.id, ...x }));
+    return pickFresh(pool, opts.recent, 1, rand).map(({ st, t }) => ladderItem(st, t, edition));
+  }
+
   if (drill === 'pairs') {
     const pool = PAIRS.items.filter((p) => contentVisible(p.status, opts.staging));
     return pickFresh(pool, opts.recent, n, rand).map((p) => {
@@ -177,6 +204,7 @@ export type GradedAnswer = { itemId: string; choice: string | number | string[] 
  * index (0 = best rewrite).
  */
 export function gradeRound(drill: DrillKey, bank: Bank, answers: RawAnswer[]): { graded: GradedAnswer[]; correct: number; total: number } | null {
+  if (drill === 'ladder') return null; // AI-marked; saved by /api/mmi/drills/ai
   if (!Array.isArray(answers) || answers.length < 1 || answers.length > ITEMS_PER_ROUND) return null;
   const graded: GradedAnswer[] = [];
   for (const a of answers) {

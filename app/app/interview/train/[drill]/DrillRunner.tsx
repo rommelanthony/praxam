@@ -9,16 +9,19 @@ import { OPENING_CHECKS, OPENING_READ_S, OPENING_WRITE_S, UNPACK_S, type DrillIn
 import { deliveryStats } from '@/lib/mmi/delivery';
 import { openPaywall } from '@/components/PaywallModal';
 import StationTable from '@/components/mmi/StationTable';
+import { AiCheck } from '@/components/mmi/TrainAiResult';
+import { useCountdown } from './useCountdown';
 
 type Answer = { itemId: string; choice: string | number | string[] | null; correct: boolean; text?: string };
-type Props = { drill: DrillInfo; edition: Edition; items: DrillItem[]; roundsLeft: number | null };
+type Props = { drill: DrillInfo; edition: Edition; items: DrillItem[]; roundsLeft: number | null; pro: boolean };
 
-export default function DrillRunner({ drill, edition, items, roundsLeft }: Props) {
+export default function DrillRunner({ drill, edition, items, roundsLeft, pro }: Props) {
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | 'error' | 'limit'>('idle');
   const [left, setLeft] = useState(roundsLeft);
+  const [attemptId, setAttemptId] = useState<string | null>(null);
   const done = answers.length === items.length && !revealed;
   const item = items[idx];
   const current = answers[idx];
@@ -50,8 +53,9 @@ export default function DrillRunner({ drill, edition, items, roundsLeft }: Props
       .then(async (r) => {
         if (r.status === 402) return setSaved('limit');
         if (!r.ok) return setSaved('error');
-        const j = (await r.json()) as { roundsLeft: number | null };
+        const j = (await r.json()) as { roundsLeft: number | null; id?: string };
         setLeft(j.roundsLeft);
+        setAttemptId(j.id ?? null);
         setSaved('saved');
       })
       .catch(() => setSaved('error'));
@@ -69,6 +73,9 @@ export default function DrillRunner({ drill, edition, items, roundsLeft }: Props
             {drill.key === 'unpack' && <span className="text-[1rem] font-semibold text-ink-soft"> plans covering at least half the steps</span>}
           </div>
           <p className="text-ink-soft">{summaryLine(drill.key, correct, answers.length)}</p>
+          {(drill.key === 'opening' || drill.key === 'unpack') && (
+            <p className="mt-1 text-[14px] text-ink-soft">Want a second opinion? Use <strong>AI check</strong> on any answer below.</p>
+          )}
           <p className="mt-2 text-[13.5px] text-ink-muted">
             {saved === 'saving' && 'Saving…'}
             {saved === 'saved' && (left === null ? 'Saved to your progress.' : `Saved. ${left} free round${left === 1 ? '' : 's'} left today.`)}
@@ -83,7 +90,23 @@ export default function DrillRunner({ drill, edition, items, roundsLeft }: Props
                 <span aria-hidden className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-pill text-[13px] font-bold ${answers[i]?.correct ? 'bg-teal-soft text-teal-deep' : 'bg-amber-soft text-amber'}`}>
                   {answers[i]?.correct ? '✓' : '!'}
                 </span>
-                <div className="text-[14.5px] text-ink-soft">{reviewLine(it)}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[14.5px] text-ink-soft">{reviewLine(it)}</div>
+                  {it.kind === 'opening' && answers[i] && (
+                    <AiCheck pro={pro} kind="opening" edition={edition} itemId={it.id} attemptId={attemptId} payload={{ text: answers[i].text ?? '' }} />
+                  )}
+                  {it.kind === 'unpack' && answers[i] && (
+                    <AiCheck
+                      pro={pro}
+                      kind="unpack"
+                      edition={edition}
+                      itemId={it.id}
+                      attemptId={attemptId}
+                      payload={{ notes: parseNotes(answers[i].text ?? '') }}
+                      stepLabels={Object.fromEntries(it.steps.map((x) => [x.key, x.label]))}
+                    />
+                  )}
+                </div>
               </div>
             </li>
           ))}
@@ -254,27 +277,6 @@ function Line({ item, answer, onAnswer }: ItemProps<LineItem>) {
       )}
     </div>
   );
-}
-
-function useCountdown(seconds: number, running: boolean, onEnd: () => void) {
-  const [left, setLeft] = useState(seconds);
-  const endRef = useRef(onEnd);
-  endRef.current = onEnd;
-  useEffect(() => {
-    if (!running) return;
-    setLeft(seconds);
-    const start = Date.now();
-    const t = setInterval(() => {
-      const l = Math.max(0, seconds - Math.floor((Date.now() - start) / 1000));
-      setLeft(l);
-      if (l === 0) {
-        clearInterval(t);
-        endRef.current();
-      }
-    }, 200);
-    return () => clearInterval(t);
-  }, [seconds, running]);
-  return left;
 }
 
 function Opening({ item, answer, onAnswer }: ItemProps<OpeningItem>) {
@@ -469,6 +471,16 @@ function Unpack({ item, answer, onAnswer }: ItemProps<UnpackItem>) {
   );
 }
 
+/** Unpack answers are saved as "stepKey: note" lines. */
+function parseNotes(text: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const line of text.split('\n')) {
+    const i = line.indexOf(':');
+    if (i > 0) out[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return out;
+}
+
 function summaryLine(drill: DrillInfo['key'], correct: number, total: number): string {
   const r = total ? correct / total : 0;
   if (drill === 'unpack') return r >= 0.8 ? 'Your 30-second plans are solid. Now use one in a full station.' : 'Keep it to a few words per step. A rough plan you can follow beats a perfect one you can’t finish.';
@@ -488,6 +500,7 @@ function reviewLine(it: DrillItem): string {
       return `“${it.weak}” · ${it.flawLabel}`;
     case 'unpack':
     case 'opening':
+    case 'ladder':
       return `${it.title} (${it.typeLabel})`;
   }
 }

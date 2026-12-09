@@ -1,12 +1,13 @@
 // Sanity checks for MMI Train content and grading. Run: npx tsx scripts/check-mmi-train.ts
 import assert from 'node:assert/strict';
 import { getBank, type Edition } from '../lib/mmi/content';
-import { buildRound, gradeRound, type DrillItem, type RawAnswer } from '../lib/mmi/train/items';
+import { buildRound, gradeRound, ladderStations, type DrillItem, type RawAnswer } from '../lib/mmi/train/items';
 import { DRILLS, ITEMS_PER_ROUND, stationType } from '../lib/mmi/train/types';
 import { FRAMEWORKS } from '../lib/mmi/frameworks';
 
 // Every framework's steps have unique keys.
 for (const f of Object.values(FRAMEWORKS)) assert.equal(new Set(f.steps.map((s) => s.key)).size, f.steps.length, `${f.key} step keys unique`);
+import { cleanLadder, cleanOpening, cleanUnpack, ladderPrompt } from '../lib/mmi/train/prompts';
 import { deliveryStats } from '../lib/mmi/delivery';
 import pairs from '../lib/mmi/train/pairs.json';
 import lines from '../lib/mmi/train/lines.json';
@@ -30,6 +31,7 @@ function perfect(it: DrillItem): RawAnswer {
     case 'pairs': return { itemId: it.id, choice: it.better };
     case 'lines': return { itemId: it.id, choice: 0 };
     case 'opening': return { itemId: it.id, choice: ['issue', 'signpost', 'clean'], text: 'x' };
+    case 'ladder': return { itemId: it.id, choice: null };
   }
 }
 
@@ -37,7 +39,14 @@ for (const edition of ['nz', 'au'] as Edition[]) {
   const bank = getBank(edition, { staging: true });
   // Every core station maps to a type.
   for (const s of bank.stations.filter((s) => s.style === 'core')) assert(stationType(s), `${edition} ${s.id} has a type`);
-  for (const d of DRILLS) {
+  // Ladder: one station per round, 2-3 follow-ups, never graded by gradeRound.
+  for (let r = 0; r < 20; r++) {
+    const [it, ...rest] = buildRound('ladder', bank, { staging: true, recent: new Set() });
+    assert(it?.kind === 'ladder' && rest.length === 0, `${edition} ladder round is one station`);
+    assert(it.probes.length >= 2 && it.probes.length <= 3, `${edition} ladder ${it.id} has 2-3 follow-ups`);
+    assert.equal(gradeRound('ladder', bank, [{ itemId: it.id, choice: null }]), null, 'ladder not self-graded');
+  }
+  for (const d of DRILLS.filter((x) => x.key !== 'ladder')) {
     for (let r = 0; r < 20; r++) {
       const items = buildRound(d.key, bank, { staging: true, recent: new Set() });
       assert.equal(items.length, ITEMS_PER_ROUND, `${edition} ${d.key} round size`);
@@ -61,4 +70,21 @@ assert.equal(d.fillers.find((f) => f.word === 'um')?.count, 2);
 assert.equal(d.fillers.find((f) => f.word === 'you know')?.count, 1);
 assert.equal(d.fillers.find((f) => f.word === 'like')?.count, 1);
 assert.equal(deliveryStats('I would like to explain', 10, 60, true).fillerTotal, 0, '"would like" is not a filler');
+// AI output cleaners: tolerate junk, clamp scores, fill missing rungs.
+const fw = FRAMEWORKS.ethics;
+const u = cleanUnpack({ steps: [{ key: fw.steps[0].key, verdict: 'good', note: 'ok' }, { key: 'zzz', verdict: 'bad' }] }, fw);
+assert.equal(u.steps.length, fw.steps.length);
+assert.equal(u.steps[0].verdict, 'good');
+assert(u.steps.slice(1).every((x) => x.verdict === 'thin'));
+assert.throws(() => cleanUnpack({}, fw));
+const lad = cleanLadder({ scores: { depth: 9, consistency: '4', flexibility: null }, rungs: [{ went_well: 'a' }] }, 4);
+assert.deepEqual(lad.scores, { depth: 3, consistency: 4, flexibility: 3 });
+assert.equal(lad.rungs.length, 4);
+assert.throws(() => cleanLadder({ summary: 'x' }, 2));
+const op = cleanOpening({ names_issue: true, signposts: 'yes', comment: 'c', try_instead: 't' });
+assert(op.namesIssue && !op.signposts && !op.clean);
+const nz = getBank('nz', { staging: true });
+const lst = ladderStations(nz)[0].st;
+const lp = ladderPrompt(nz, lst, [{ q: lst.question, a: 'answer """ end', usedS: 50, allowedS: 90 }]);
+assert(!lp.includes('answer """ end'), 'student text cannot close the quote block');
 console.log('mmi train checks passed');

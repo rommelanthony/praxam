@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { currentUser } from '@/lib/mmi/server';
 import { EDITIONS, isEdition, type Edition } from '@/lib/mmi/content';
 import { DRILLS, FREE_ROUNDS_PER_DAY, ITEMS_PER_ROUND } from '@/lib/mmi/train/types';
-import { drillStats, freeRoundsToday, getPlan } from '@/lib/mmi/train/server';
+import { aiCallsToday, aiDailyCap, drillStats, freeRoundsToday, getPlan } from '@/lib/mmi/train/server';
 import InterviewTabs from '../InterviewTabs';
 import ProLink from './ProLink';
 
@@ -16,7 +16,8 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
   const { user } = await currentUser();
   if (!user) return null;
 
-  const [plan, stats, used] = await Promise.all([getPlan(user.id), drillStats(user.id), freeRoundsToday(user.id)]);
+  const [plan, stats, used, aiUsed] = await Promise.all([getPlan(user.id), drillStats(user.id), freeRoundsToday(user.id), aiCallsToday(user.id)]);
+  const aiLeft = Math.max(0, aiDailyCap() - aiUsed);
   const left = Math.max(0, FREE_ROUNDS_PER_DAY - used);
 
   return (
@@ -27,7 +28,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
           <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-2">Interview training</p>
           <h1 className="text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold tracking-tight text-navy mb-2">Train the skills, then sit the station</h1>
           <p className="text-ink-soft text-lg max-w-[62ch]">
-            A mock shows you where you are. These drills take 2–4 minutes each and work on one skill at a time: recognising the question, knowing what assessors reward, wording, and starting strong. Each round is {ITEMS_PER_ROUND} items with feedback after every answer.
+            A mock shows you where you are. These drills take 2–6 minutes each and work on one skill at a time: recognising the question, planning, knowing what assessors reward, wording, starting strong and handling follow-ups. Most rounds are {ITEMS_PER_ROUND} items with feedback after every answer.
           </p>
         </div>
         <div className="inline-flex rounded-pill border border-line bg-surface p-1" role="tablist" aria-label="Edition">
@@ -49,6 +50,10 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
         <div className="rounded-lg border border-line bg-surface-cool p-4 mb-6 text-[15px] text-ink-soft" aria-live="polite">
           <strong className="text-navy">Free plan:</strong> {left} of {FREE_ROUNDS_PER_DAY} free rounds left today. Drills marked Pro are part of PracXAM Pro.
         </div>
+      )}
+
+      {plan === 'pro' && (
+        <p className="mb-4 text-[14px] text-ink-muted" aria-live="polite">AI checks left today: {aiLeft}. Used by the follow-up ladder and the AI check button in Unpack and Opening sprint.</p>
       )}
 
       <div className="rounded-lg border border-navy bg-navy p-6 mb-6 text-white flex flex-wrap items-center justify-between gap-4">
@@ -84,8 +89,8 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
                 <span className="text-[13.5px] text-ink-muted">
                   ~{d.minutes} min
                   {s ? ` · ${s.rounds} round${s.rounds === 1 ? '' : 's'}` : ''}
-                  {pct !== null && d.key !== 'opening' && d.key !== 'unpack' ? ` · ${pct}% correct overall` : ''}
-                  {s?.last ? ` · last ${s.last.correct}/${s.last.total}` : ''}
+                  {pct !== null && d.key !== 'opening' && d.key !== 'unpack' && d.key !== 'ladder' ? ` · ${pct}% correct overall` : ''}
+                  {s?.last ? ` · last ${d.key === 'ladder' ? 'score ' : ''}${s.last.correct}/${s.last.total}` : ''}
                 </span>
                 {locked ? (
                   <ProLink title={!d.free ? `${d.title} is part of Pro` : 'You’ve used today’s free rounds'} label={!d.free ? 'Unlock with Pro' : 'More rounds with Pro'} />
