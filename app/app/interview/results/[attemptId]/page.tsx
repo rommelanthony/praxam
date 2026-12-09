@@ -37,6 +37,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
       title: st?.title ?? r.stationId,
       domain: st?.domain ?? '',
       scenario: st?.scenario ?? '',
+      table: st?.table ?? null,
       question: st?.question ?? '',
       attributes: (st?.attributes ?? []).map((k) => ({ key: k, label: bank.attributes[k].label, levels: bank.attributes[k].levels })),
       mediaUrl: r.mediaPath ? urls[r.mediaPath] ?? null : null,

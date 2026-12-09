@@ -1,7 +1,7 @@
 // MMI Train: build a drill round and grade it. Pure functions; the caller
 // supplies the RNG and the bank. Grading re-derives correctness on the server
 // from item ids, so a client can't post a made-up score.
-import type { Bank, Station } from '../content';
+import type { Bank, Station, StationTable } from '../content';
 import pairsData from './pairs.json';
 import linesData from './lines.json';
 import { ITEMS_PER_ROUND, OPENING_CHECKS, stationType, stepRoute, typeLabel, type DrillKey, type StationType } from './types';
@@ -14,7 +14,7 @@ type LineRow = { id: string; context: string; weak: string; flaw: string; option
 const PAIRS = pairsData as { tags: Record<string, string>; items: PairRow[] };
 const LINES = linesData as { flaws: Record<string, string>; items: LineRow[] };
 
-export type SpotItem = { kind: 'spot'; id: string; title: string; scenario: string; question: string; options: Array<{ key: StationType; label: string }>; answer: StationType; cue: string; steps: string };
+export type SpotItem = { kind: 'spot'; id: string; title: string; scenario: string; table: StationTable | null; question: string; options: Array<{ key: StationType; label: string }>; answer: StationType; cue: string; steps: string };
 export type PairItem = { kind: 'pairs'; id: string; prompt: string; sides: Array<{ key: 'a' | 'b'; text: string }>; better: 'a' | 'b'; tagLabel: string; why: string };
 export type LineItem = { kind: 'lines'; id: string; context: string; weak: string; flawLabel: string; options: Array<{ idx: number; text: string }>; why: string };
 export type UnpackItem = {
@@ -53,6 +53,8 @@ function pickFresh<T extends { id: string }>(pool: T[], recent: Set<string>, n: 
 const CONFUSABLE: StationType[][] = [
   ['equity', 'issue', 'indigenous'],
   ['insight', 'career', 'experience'],
+  ['communicate', 'badnews'],
+  ['ethics', 'communicate'],
 ];
 function confusable(a: StationType, b: StationType): boolean {
   return CONFUSABLE.some((g) => g.includes(a) && g.includes(b));
@@ -94,6 +96,7 @@ export function buildRound(drill: DrillKey, bank: Bank, opts: { staging: boolean
         id: st.id,
         title: st.title,
         scenario: st.scenario,
+        table: st.table ?? null,
         question: st.question,
         options: shuffle([t, ...distractors], rand).map((k) => ({ key: k, label: typeLabel(k, edition) })),
         answer: t,

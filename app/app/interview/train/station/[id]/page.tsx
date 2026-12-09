@@ -50,5 +50,5 @@ export default async function GuidedStationPage({ params, searchParams }: { para
   const data = st ? studyData(st, edition) : null;
   if (!st || !data) notFound();
 
-  return <GuidedPrep edition={edition} station={{ id: st.id, title: st.title, domain: st.domain, scenario: st.scenario, question: st.question }} data={data} />;
+  return <GuidedPrep edition={edition} station={{ id: st.id, title: st.title, domain: st.domain, scenario: st.scenario, question: st.question, table: st.table ?? null }} data={data} />;
 }
