@@ -1,4 +1,4 @@
--- 0005_timed_mode.sql
+-- 0006_timed_mode.sql
 -- Timed practice mode (PR A of spec-2026-12-09-mock-timed-review).
 -- Additive only, idempotent. Existing rows keep their meaning:
 --   sessions.mode defaults to 'tutor' (today's behaviour).
