@@ -1,0 +1,96 @@
+// MMI Train hub: short drills that build the sub-skills behind a strong station answer.
+import Link from 'next/link';
+import { currentUser } from '@/lib/mmi/server';
+import { EDITIONS, isEdition, type Edition } from '@/lib/mmi/content';
+import { DRILLS, FREE_ROUNDS_PER_DAY, ITEMS_PER_ROUND } from '@/lib/mmi/train/types';
+import { drillStats, freeRoundsToday, getPlan } from '@/lib/mmi/train/server';
+import InterviewTabs from '../InterviewTabs';
+import ProLink from './ProLink';
+
+export const metadata = { title: 'MMI Train — PracXAM' };
+export const dynamic = 'force-dynamic';
+
+export default async function TrainHub({ searchParams }: { searchParams: Promise<{ edition?: string }> }) {
+  const params = await searchParams;
+  const edition: Edition = isEdition(params.edition) ? params.edition : 'nz';
+  const { user } = await currentUser();
+  if (!user) return null;
+
+  const [plan, stats, used] = await Promise.all([getPlan(user.id), drillStats(user.id), freeRoundsToday(user.id)]);
+  const left = Math.max(0, FREE_ROUNDS_PER_DAY - used);
+
+  return (
+    <div className="container-px py-12">
+      <InterviewTabs active="train" edition={edition} />
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-2">Interview training</p>
+          <h1 className="text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold tracking-tight text-navy mb-2">Train the skills, then sit the station</h1>
+          <p className="text-ink-soft text-lg max-w-[62ch]">
+            A mock shows you where you are. These drills take 2–4 minutes each and work on one skill at a time: recognising the question, knowing what assessors reward, wording, and starting strong. Each round is {ITEMS_PER_ROUND} items with feedback after every answer.
+          </p>
+        </div>
+        <div className="inline-flex rounded-pill border border-line bg-surface p-1" role="tablist" aria-label="Edition">
+          {(Object.keys(EDITIONS) as Edition[]).map((e) => (
+            <Link
+              key={e}
+              href={`/app/interview/train?edition=${e}`}
+              role="tab"
+              aria-selected={e === edition}
+              className={`px-4 py-2 rounded-pill text-[14px] font-semibold ${e === edition ? 'bg-navy text-white' : 'text-ink-soft hover:text-navy'}`}
+            >
+              {EDITIONS[e].short}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {plan === 'free' && (
+        <div className="rounded-lg border border-line bg-surface-cool p-4 mb-6 text-[15px] text-ink-soft" aria-live="polite">
+          <strong className="text-navy">Free plan:</strong> {left} of {FREE_ROUNDS_PER_DAY} free rounds left today. Drills marked Pro are part of PracXAM Pro.
+        </div>
+      )}
+
+      <div className="grid md:grid-cols-2 gap-4 mb-10">
+        {DRILLS.map((d) => {
+          const s = stats[d.key];
+          const locked = plan === 'free' && (!d.free || left === 0);
+          const pct = s && s.total ? Math.round((s.correct / s.total) * 100) : null;
+          return (
+            <div key={d.key} className="rounded-lg border border-line bg-surface p-6 flex flex-col">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[13px] font-semibold uppercase tracking-wider text-ink-muted">{d.skill}</span>
+                {!d.free && <span className="rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>}
+              </div>
+              <h2 className="text-[1.3rem] font-extrabold text-navy mb-1">{d.title}</h2>
+              <p className="text-ink-soft mb-4 flex-1">{d.blurb}</p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[13.5px] text-ink-muted">
+                  ~{d.minutes} min
+                  {s ? ` · ${s.rounds} round${s.rounds === 1 ? '' : 's'}` : ''}
+                  {pct !== null && d.key !== 'opening' ? ` · ${pct}% correct overall` : ''}
+                  {s?.last ? ` · last ${s.last.correct}/${s.last.total}` : ''}
+                </span>
+                {locked ? (
+                  <ProLink title={!d.free ? `${d.title} is part of Pro` : 'You’ve used today’s free rounds'} label={!d.free ? 'Unlock with Pro' : 'More rounds with Pro'} />
+                ) : (
+                  <Link href={`/app/interview/train/${d.key}?edition=${edition}`} className="btn btn-teal">Start round</Link>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <section className="rounded-lg border border-line bg-surface p-6">
+        <h2 className="text-[1.2rem] font-bold text-navy mb-2">How to use these</h2>
+        <ul className="list-disc pl-5 space-y-1 text-ink-soft">
+          <li>Do a round or two most days rather than a long session once a week. Little and often builds habits.</li>
+          <li>After a drill, sit one real station in <Link className="text-teal-deep underline" href={`/app/interview?edition=${edition}`}>Mock &amp; stations</Link> and try to use what you practised.</li>
+          <li>Get one wrong? Read the explanation, then say the better version out loud once. That’s the rep that counts.</li>
+        </ul>
+        <p className="mt-3 text-[13.5px] text-ink-muted">Practice content written for PracXAM. It doesn’t predict an interview score.</p>
+      </section>
+    </div>
+  );
+}
