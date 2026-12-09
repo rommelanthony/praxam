@@ -82,12 +82,13 @@ export function buildRound(drill: DrillKey, bank: Bank, opts: { staging: boolean
   if (drill === 'pairs') {
     const pool = PAIRS.items.filter((p) => contentVisible(p.status, opts.staging));
     return pickFresh(pool, opts.recent, n, rand).map((p) => {
-      // Randomise which side the stronger answer appears on; keys stay as stored.
+      // Fixed A/B order: the explanations refer to "A" and "B". The stored
+      // content already varies which side is stronger (22 A / 18 B).
       return {
         kind: 'pairs',
         id: p.id,
         prompt: p.prompt,
-        sides: shuffle([{ key: 'a' as const, text: p.a }, { key: 'b' as const, text: p.b }], rand),
+        sides: [{ key: 'a' as const, text: p.a }, { key: 'b' as const, text: p.b }],
         better: p.better,
         tagLabel: PAIRS.tags[p.tag] ?? p.tag,
         why: p.why,

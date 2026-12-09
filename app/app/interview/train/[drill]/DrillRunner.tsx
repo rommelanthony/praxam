@@ -201,14 +201,14 @@ function Pair({ item, answer, onAnswer }: ItemProps<PairItem>) {
       </Prompt>
       <p className="font-semibold text-navy mb-3">Which answer would an assessor mark higher?</p>
       <div className="grid md:grid-cols-2 gap-3">
-        {item.sides.map((s, i) => (
+        {item.sides.map((s) => (
           <Option
             key={s.key}
             disabled={!!answer}
             onClick={() => onAnswer({ itemId: item.id, choice: s.key, correct: s.key === item.better })}
             state={!answer ? 'idle' : s.key === item.better ? 'right' : answer.choice === s.key ? 'wrong' : 'dim'}
           >
-            <span className="block text-[12.5px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Answer {i === 0 ? '1' : '2'}</span>
+            <span className="block text-[12.5px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Answer {s.key.toUpperCase()}</span>
             {s.text}
           </Option>
         ))}
