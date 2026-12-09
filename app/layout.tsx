@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   openGraph: {
     title: 'PracXAM — Practice Smart. Crush Exams.',
-    description: 'The UCAT prep platform built by people who have already done it.',
+    description: 'UCAT prep across all four subtests, with worked explanations and passage-based practice.',
     type: 'website',
     siteName: 'PracXAM',
   },
