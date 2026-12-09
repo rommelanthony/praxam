@@ -309,6 +309,12 @@ export default function ResultsPage() {
         </button>
       </div>
 
+      {results.some((r) => !r.answer.isCorrect) && (
+        <p className="mb-4 text-[14px] text-ink-soft">
+          Questions you missed are added to <a href="/app/review" className="text-teal-deep font-semibold underline">Retry my misses</a>.
+        </p>
+      )}
+
       {/* Filter tabs */}
       <div className="flex gap-2 mb-4">
         {(['all', 'wrong', 'correct'] as const).map((f) => {
