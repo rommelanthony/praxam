@@ -456,7 +456,10 @@ function Unpack({ item, answer, onAnswer }: ItemProps<UnpackItem>) {
       )}
       {answer && (
         <Feedback ok={answer.correct} title={answer.correct ? 'Good plan.' : 'Your plan missed some steps.'}>
-          <p className="mb-1">You covered {(answer.choice as string[]).length} of {item.steps.length} steps. Half is a good start in 30 seconds; the rest you can pick up as you speak.</p>
+          <p className="mb-1">
+            You covered {(answer.choice as string[]).length} of {item.steps.length} steps.{' '}
+            {answer.correct ? 'In real prep, a few words per step is plenty.' : 'Aim for at least half in 30 seconds; you can pick up the rest as you speak.'}
+          </p>
           <p><strong>Timing for 3 minutes:</strong> {item.timePlan}</p>
         </Feedback>
       )}
