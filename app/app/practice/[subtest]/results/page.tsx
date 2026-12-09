@@ -6,6 +6,7 @@ import ExplanationBody from '@/components/practice/ExplanationBody';
 import YesNoStatements from '@/components/practice/YesNoStatements';
 import { gradeYesNo, isYesNo } from '@/lib/questions/yesno';
 import type { Question, Answer } from '@/db/schema';
+import { isTimedSubtest, paceSeconds, formatClock } from '@/lib/exam/pace';
 
 const SUBTEST_LABELS: Record<string, string> = {
   verbal_reasoning: 'Verbal Reasoning',
@@ -24,7 +25,11 @@ const SLUG_TO_KEY: Record<string, string> = {
 };
 
 type ResultItem = { answer: Answer; question: Question };
-type Summary = { correct: number; total: number; totalMs: number; subtest: string };
+type Summary = {
+  correct: number; total: number; totalMs: number; subtest: string;
+  marks?: number; maxMarks?: number; unanswered?: number;
+  mode?: 'tutor' | 'timed' | 'mock'; timeLimitS?: number | null;
+};
 
 function fmt(ms: number) {
   const s = Math.round(ms / 1000);
@@ -59,7 +64,7 @@ function ScoreRing({ correct, total }: { correct: number; total: number }) {
   );
 }
 
-function QuestionRow({ item, index }: { item: ResultItem; index: number }) {
+function QuestionRow({ item, index, paceMs }: { item: ResultItem; index: number; paceMs: number | null }) {
   const [open, setOpen] = useState(!item.answer.isCorrect); // wrong answers open by default
   const { answer, question } = item;
   if (!question) return null;
@@ -70,6 +75,8 @@ function QuestionRow({ item, index }: { item: ResultItem; index: number }) {
   const correctChoice = choices.find((c) => c.label === question.correctAnswer);
   const yesNo = isYesNo(question);
   const yn = yesNo ? gradeYesNo(answer.pickedLetter, question.correctAnswer!) : null;
+  const partial = !isCorrect && !yesNo && (answer.marks ?? 0) > 0;
+  const slow = paceMs != null && answer.timeTakenMs != null && answer.timeTakenMs > paceMs * 1.5;
 
   return (
     <div className={`rounded-lg border ${isCorrect ? 'border-green-200' : 'border-red-200'} overflow-hidden`}>
@@ -91,7 +98,9 @@ function QuestionRow({ item, index }: { item: ResultItem; index: number }) {
           <p className="text-[13px] text-ink-muted font-mono mb-0.5">Q{index + 1}</p>
           <p className="text-[15px] font-medium text-navy leading-snug line-clamp-2">{question.stem}</p>
           <div className="flex flex-wrap gap-3 mt-2 text-[12px] font-mono">
-            {yn ? (
+            {answer.pickedLetter == null ? (
+              <span className="text-red-600">Not answered</span>
+            ) : yn ? (
               <span className={isCorrect ? 'text-green-700' : 'text-red-600'}>
                 {yn.right} of {yn.total} statements correct · {yn.marks} of 2 marks
               </span>
@@ -105,8 +114,12 @@ function QuestionRow({ item, index }: { item: ResultItem; index: number }) {
                 Correct: {question.correctAnswer} — {correctChoice?.text ?? '—'}
               </span>
             )}
-            {answer.timeTakenMs && (
-              <span className="text-ink-muted">{fmt(answer.timeTakenMs)}</span>
+            {partial && <span className="text-amber">Partial credit: {answer.marks} mark</span>}
+            {answer.flagged && <span className="text-amber">⚑ Flagged</span>}
+            {answer.timeTakenMs != null && answer.timeTakenMs > 0 && (
+              <span className={slow ? 'text-amber' : 'text-ink-muted'}>
+                {fmt(answer.timeTakenMs)}{paceMs != null ? ` (target ${fmt(paceMs)})` : ''}
+              </span>
             )}
           </div>
         </div>
@@ -233,6 +246,9 @@ export default function ResultsPage() {
   );
 
   const pct = summary ? Math.round((summary.correct / summary.total) * 100) : 0;
+  const paceMs = isTimedSubtest(subtestKey) ? paceSeconds(subtestKey) * 1000 : null;
+  const showMarks = summary?.marks != null && summary.maxMarks != null && summary.marks !== summary.correct;
+  const isTimed = summary?.mode === 'timed';
   const grade = pct >= 70 ? 'Strong performance' : pct >= 50 ? 'Keep practising' : 'Needs work';
   const gradeColor = pct >= 70 ? 'text-green-600' : pct >= 50 ? 'text-amber-600' : 'text-red-500';
 
@@ -240,7 +256,7 @@ export default function ResultsPage() {
     <div className="container-px py-8 max-w-3xl">
       {/* Header */}
       <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-1">{label}</p>
-      <h1 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy mb-8">Session results</h1>
+      <h1 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy mb-8">{isTimed ? 'Timed set results' : 'Session results'}</h1>
 
       {/* Score card */}
       <div className="bg-surface border border-line rounded-xl p-6 mb-6 flex flex-col sm:flex-row items-center gap-6">
@@ -251,7 +267,14 @@ export default function ResultsPage() {
           <p className="text-ink-soft text-[15px] mb-4">
             {summary?.correct} correct out of {summary?.total} questions
             {summary?.totalMs ? ` · ${fmt(summary.totalMs)} total` : ''}
+            {isTimed && summary?.timeLimitS ? ` of ${formatClock(summary.timeLimitS)} allowed` : ''}
           </p>
+          {(showMarks || (summary?.unanswered ?? 0) > 0) && (
+            <p className="text-[14px] text-ink-soft -mt-3 mb-4">
+              {showMarks && <>UCAT-style marks: {summary!.marks} of {summary!.maxMarks} (partial credit for close SJ answers and DM Yes/No). </>}
+              {(summary?.unanswered ?? 0) > 0 && <span className="text-red-600">{summary!.unanswered} not answered.</span>}
+            </p>
+          )}
 
           {/* Topic breakdown */}
           {topics.length > 0 && (
@@ -273,7 +296,7 @@ export default function ResultsPage() {
       {/* Actions */}
       <div className="flex gap-3 mb-8">
         <button
-          onClick={() => router.push(`/app/practice/${subtest}`)}
+          onClick={() => router.push(isTimed ? `/app/practice/${subtest}?mode=timed&n=${summary?.total ?? 20}` : `/app/practice/${subtest}`)}
           className="flex-1 py-2.5 rounded-lg bg-navy text-white font-semibold text-[14px] hover:bg-navy/90 transition-all"
         >
           Practice again →
@@ -315,6 +338,7 @@ export default function ResultsPage() {
             key={item.answer.id}
             item={item}
             index={results.indexOf(item)}
+            paceMs={paceMs}
           />
         ))}
       </div>

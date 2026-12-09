@@ -4,6 +4,7 @@ import { answers, sessions, profiles, questions } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { createClient } from '@/lib/supabase/server';
 import { processAnswer } from '@/lib/gamification';
+import { gradeAnswer } from '@/lib/questions/grading';
 
 export async function POST(req: NextRequest) {
   try {
@@ -39,29 +40,32 @@ export async function POST(req: NextRequest) {
       sessionId = row.id;
     }
 
+    // Grade on the server (partial credit for SJ and DM Yes/No). Falls back
+    // to the client's verdict only if the question row can't be found.
+    const [q] = await db
+      .select({ subtest: questions.subtest, correctAnswer: questions.correctAnswer, choices: questions.choices })
+      .from(questions)
+      .where(eq(questions.id, body.questionId))
+      .limit(1);
+    const grade = q ? gradeAnswer(q, body.pickedLetter) : null;
+
     await db.insert(answers).values({
       questionId: body.questionId,
       userId: user.id,
       sessionId,
       pickedLetter: body.pickedLetter,
-      isCorrect: body.isCorrect,
+      isCorrect: grade ? grade.allCorrect : body.isCorrect,
       timeTakenMs: body.timeTakenMs,
+      marks: grade?.marks ?? null,
+      maxMarks: grade?.maxMarks ?? null,
     });
 
-    let subtest: string | undefined = body.subtest;
-    if (!subtest) {
-      const [q] = await db
-        .select({ subtest: questions.subtest })
-        .from(questions)
-        .where(eq(questions.id, body.questionId))
-        .limit(1);
-      subtest = q?.subtest ?? 'unknown';
-    }
+    const subtest: string = body.subtest ?? q?.subtest ?? 'unknown';
 
     try {
       const { xpAwarded, newAchievements } = await processAnswer({
         userId: user.id,
-        isCorrect: !!body.isCorrect,
+        isCorrect: grade ? grade.allCorrect : !!body.isCorrect,
         timeTakenMs: Number(body.timeTakenMs ?? 0),
         subtest,
         isSessionEnd: !!body.isSessionEnd,
