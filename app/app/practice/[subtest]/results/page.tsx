@@ -5,6 +5,7 @@ import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import ExplanationBody from '@/components/practice/ExplanationBody';
 import YesNoStatements from '@/components/practice/YesNoStatements';
 import { gradeYesNo, isYesNo } from '@/lib/questions/yesno';
+import { sjPartial } from '@/lib/questions/sj';
 import type { Question, Answer } from '@/db/schema';
 
 const SUBTEST_LABELS: Record<string, string> = {
@@ -70,6 +71,7 @@ function QuestionRow({ item, index }: { item: ResultItem; index: number }) {
   const correctChoice = choices.find((c) => c.label === question.correctAnswer);
   const yesNo = isYesNo(question);
   const yn = yesNo ? gradeYesNo(answer.pickedLetter, question.correctAnswer!) : null;
+  const sjClose = !isCorrect && sjPartial(question, answer.pickedLetter) === 'partial';
 
   return (
     <div className={`rounded-lg border ${isCorrect ? 'border-green-200' : 'border-red-200'} overflow-hidden`}>
@@ -99,6 +101,9 @@ function QuestionRow({ item, index }: { item: ResultItem; index: number }) {
             <span className={isCorrect ? 'text-green-700' : 'text-red-600'}>
               Your answer: {answer.pickedLetter} — {pickedChoice?.text ?? '—'}
             </span>
+            )}
+            {sjClose && (
+              <span className="text-amber-700">Partial credit: one step from the best answer</span>
             )}
             {!isCorrect && !yn && (
               <span className="text-green-700">
