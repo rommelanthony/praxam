@@ -20,34 +20,55 @@ export type ExamItem = { questionId: string; pickedLetter: string | null; timeTa
 
 type Choice = { label: string; text: string };
 
+// Mock questions arrive without the answer key; `format` says how to render.
+type RunnerQuestion = Question & { format?: 'yesno' | 'single' };
+const yn = (q: RunnerQuestion) => (q.format ? q.format === 'yesno' : isYesNo(q));
+
+export type ExamProgress = { picked: Record<string, string>; flagged: string[]; spent: Record<string, number>; index: number };
+
 export default function ExamRunner({
   title,
   subtest,
   questions,
   timeLimitS,
+  deadlineMs,
+  initial,
+  onProgress,
   onSubmit,
+  submitLabel = 'Submit and see results',
 }: {
   title: string;
   subtest: string;
-  questions: Question[];
+  questions: RunnerQuestion[];
   timeLimitS: number;
+  /** Absolute deadline (server clock, already offset to this browser). Defaults to now + timeLimitS. */
+  deadlineMs?: number;
+  /** Restore a section after a refresh. */
+  initial?: ExamProgress;
+  /** Called on every change, so the caller can save progress (e.g. localStorage). */
+  onProgress?: (p: ExamProgress) => void;
   /** Called once, with every question (unanswered ones have pickedLetter null). */
   onSubmit: (items: ExamItem[], reason: 'submitted' | 'time_up') => Promise<void> | void;
+  submitLabel?: string;
 }) {
-  const [index, setIndex] = useState(0);
-  const [picked, setPicked] = useState<Record<string, string>>({});
-  const [flagged, setFlagged] = useState<Set<string>>(new Set());
-  const [remaining, setRemaining] = useState(timeLimitS);
+  const [index, setIndex] = useState(initial?.index ?? 0);
+  const [picked, setPicked] = useState<Record<string, string>>(initial?.picked ?? {});
+  const [flagged, setFlagged] = useState<Set<string>>(new Set(initial?.flagged ?? []));
+  const deadline = useRef(deadlineMs ?? Date.now() + timeLimitS * 1000);
+  const [remaining, setRemaining] = useState(Math.round((deadline.current - Date.now()) / 1000));
   const [reviewing, setReviewing] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [warning, setWarning] = useState<string | null>(null);
 
-  const deadline = useRef(Date.now() + timeLimitS * 1000);
-  const spent = useRef<Record<string, number>>({});
+  const spent = useRef<Record<string, number>>({ ...(initial?.spent ?? {}) });
   const shownAt = useRef(Date.now());
   const submittedRef = useRef(false);
-  const warned = useRef({ five: timeLimitS <= 300, one: timeLimitS <= 60 });
+  const warned = useRef({ five: remaining <= 300, one: remaining <= 60 });
+
+  useEffect(() => {
+    onProgress?.({ picked, flagged: [...flagged], spent: spent.current, index });
+  }, [flagged, index, onProgress, picked]);
 
   const current = questions[index];
   const calc = hasCalculator(subtest);
@@ -127,7 +148,7 @@ export default function ExamRunner({
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       const choices = current.choices as Choice[];
-      if (!isYesNo(current) && /^[a-e]$/.test(k)) {
+      if (!yn(current) && /^[a-e]$/.test(k)) {
         const c = choices.find((x) => x.label.toLowerCase() === k);
         if (c) { e.preventDefault(); choose(current.id, c.label); }
       } else if (k === 'n' || e.key === 'ArrowRight') {
@@ -224,6 +245,7 @@ export default function ExamRunner({
           flagged={flagged}
           answeredCount={answeredCount}
           submitting={submitting}
+          submitLabel={submitLabel}
           onGo={go}
           onSubmit={() => finish('submitted')}
         />
@@ -267,15 +289,15 @@ export default function ExamRunner({
   );
 }
 
-function isAnswered(q: Question, v: string | undefined): boolean {
+function isAnswered(q: RunnerQuestion, v: string | undefined): boolean {
   if (!v) return false;
-  return isYesNo(q) ? !v.includes('-') && v.length === (q.correctAnswer?.length ?? 0) : true;
+  return yn(q) ? !v.includes('-') && v.length === (q.choices as Choice[]).length : true;
 }
 
 function QuestionPane({
   q, value, flagged, onChoose, onFlag,
 }: {
-  q: Question;
+  q: RunnerQuestion;
   value: string | null;
   flagged: boolean;
   onChoose: (letter: string) => void;
@@ -298,8 +320,8 @@ function QuestionPane({
           {flagged ? '⚑ Flagged' : '⚐ Flag'}
         </button>
       </div>
-      {isYesNo(q) ? (
-        <YesNoStatements choices={choices} answerKey={q.correctAnswer!} submitted={null} value={value} onChange={onChoose} />
+      {yn(q) ? (
+        <YesNoStatements choices={choices} answerKey={q.correctAnswer ?? ''} submitted={null} value={value} onChange={onChoose} />
       ) : (
         <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="Answer options">
           {choices.map((c) => {
@@ -343,13 +365,14 @@ function QuestionPane({
 }
 
 function ReviewScreen({
-  questions, picked, flagged, answeredCount, submitting, onGo, onSubmit,
+  questions, picked, flagged, answeredCount, submitting, submitLabel, onGo, onSubmit,
 }: {
-  questions: Question[];
+  questions: RunnerQuestion[];
   picked: Record<string, string>;
   flagged: Set<string>;
   answeredCount: number;
   submitting: boolean;
+  submitLabel: string;
   onGo: (i: number) => void;
   onSubmit: () => void;
 }) {
@@ -388,7 +411,7 @@ function ReviewScreen({
         disabled={submitting}
         className="mt-4 w-full py-3 rounded-lg bg-teal-deep text-white font-semibold text-[15px] hover:bg-teal-deep/90 disabled:opacity-50"
       >
-        {submitting ? 'Submitting…' : 'Submit and see results'}
+        {submitting ? 'Submitting…' : submitLabel}
       </button>
     </div>
   );

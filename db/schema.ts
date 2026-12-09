@@ -243,3 +243,41 @@ export type MmiAttempt = typeof mmiAttempts.$inferSelect;
 export type MmiResponse = typeof mmiResponses.$inferSelect;
 export type MmiMark = typeof mmiMarks.$inferSelect;
 export type MmiDrillAttempt = typeof mmiDrillAttempts.$inferSelect;
+
+// Full UCAT mock exam. One row per sitting; each section is a `sessions` row
+// with mode = 'mock' and mock_id = this id. See lib/mock/.
+export type MockSection = {
+  subtest: 'verbal_reasoning' | 'decision_making' | 'quantitative_reasoning' | 'situational_judgement';
+  sessionId: string;
+  count: number;
+  timeLimitS: number;
+  startedAt: string | null;   // ISO; set when the student starts the section
+  deadline: string | null;    // ISO; startedAt + timeLimitS
+  submittedAt: string | null;
+};
+export type MockResults = {
+  sections: Array<{
+    subtest: MockSection['subtest'];
+    sessionId: string;
+    marks: number;
+    maxMarks: number;
+    correct: number;
+    total: number;
+    unanswered: number;
+    scaled: number;
+    timeUsedS: number;
+  }>;
+  cognitiveTotal: number; // VR + DM + QR scaled, 900–2700
+};
+
+export const mockExams = pgTable('mock_exams', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull(),
+  status: text('status', { enum: ['in_progress', 'completed', 'abandoned'] }).notNull().default('in_progress'),
+  sections: jsonb('sections').$type<MockSection[]>().notNull(),
+  currentSection: integer('current_section').notNull().default(0),
+  results: jsonb('results').$type<MockResults>(),
+  startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+});
+export type MockExam = typeof mockExams.$inferSelect;
