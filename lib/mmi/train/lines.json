@@ -1,0 +1,802 @@
+{
+ "version": 1,
+ "note": "Drill D: Fix the line. Original PracXAM content. options[0] is the best rewrite; the runner shuffles. status staging until reviewed.",
+ "flaws": {
+  "judgemental": "Judges people instead of the situation",
+  "assumption": "Assumes facts not given",
+  "absolute": "Absolute words where it's not clear-cut",
+  "vague": "Too vague to mean anything",
+  "cliche": "Cliché every applicant says",
+  "claim": "Claims a quality without showing it",
+  "blame": "Blames others",
+  "role": "Oversteps their role",
+  "dismissive": "Dismisses someone's feelings or view",
+  "jargon": "Jargon a patient wouldn't follow",
+  "fence": "Sits on the fence",
+  "noreflect": "No reflection or learning",
+  "honesty": "Not open or honest",
+  "professional": "Unprofessional behaviour"
+ },
+ "items": [
+  {
+   "id": "l01",
+   "context": "Station: a patient keeps missing appointments.",
+   "weak": "Some patients just don't care about their health.",
+   "flaw": "judgemental",
+   "options": [
+    "I'd want to know what's getting in the way, such as transport, work hours or cost, before deciding what to do.",
+    "Some patients don't care, but we still have to treat them.",
+    "Patients who miss appointments should be charged a fee."
+   ],
+   "why": "The rewrite looks for reasons instead of judging the person.",
+   "status": "staging"
+  },
+  {
+   "id": "l02",
+   "context": "Station: a teenager arrives at ED after drinking.",
+   "weak": "He's obviously been partying and made bad choices.",
+   "flaw": "assumption",
+   "options": [
+    "I don't know yet how he came to be drinking, so I'd start by making sure he's safe and then find out more.",
+    "He's made bad choices, but he still deserves care.",
+    "Teenagers often drink at parties, so it's probably that."
+   ],
+   "why": "The rewrite avoids inventing a backstory and puts safety first.",
+   "status": "staging"
+  },
+  {
+   "id": "l03",
+   "context": "Station: should a hospital ban visitors during flu season?",
+   "weak": "Patients should always be allowed visitors, no matter what.",
+   "flaw": "absolute",
+   "options": [
+    "Visitors help patients recover, so I'd keep visiting where I could, with limits on wards where flu would be most dangerous.",
+    "Patients should usually be allowed visitors, no matter what.",
+    "Visitors should never be allowed during flu season."
+   ],
+   "why": "The rewrite keeps the value of visits but allows for real risk.",
+   "status": "staging"
+  },
+  {
+   "id": "l04",
+   "context": "Question: why medicine?",
+   "weak": "I want to help people and make a difference.",
+   "flaw": "cliche",
+   "options": [
+    "Volunteering at a hospice, I saw how a calm explanation could change a family's whole day, and I want to be the person who gives it.",
+    "I really, truly want to help people and make a big difference.",
+    "I want to help people, which is the most important thing for a doctor."
+   ],
+   "why": "The rewrite replaces a phrase everyone uses with a specific moment.",
+   "status": "staging"
+  },
+  {
+   "id": "l05",
+   "context": "Question: are you a good communicator?",
+   "weak": "Yes, I'm an excellent communicator.",
+   "flaw": "claim",
+   "options": [
+    "Tutoring Year 9 maths, I learned to ask students to explain a step back to me, because nodding didn't mean they'd understood.",
+    "Yes, everyone tells me I'm an excellent communicator.",
+    "Yes, communication is one of my many strengths."
+   ],
+   "why": "The rewrite shows the skill with evidence instead of claiming it.",
+   "status": "staging"
+  },
+  {
+   "id": "l06",
+   "context": "Station: your group project failed.",
+   "weak": "It failed because two people didn't pull their weight.",
+   "flaw": "blame",
+   "options": [
+    "We missed the deadline. Looking back, I noticed two people had gone quiet and didn't check in with them early enough.",
+    "It failed because of others, but I learned to work with difficult people.",
+    "It wasn't my fault; I did my part well."
+   ],
+   "why": "The rewrite owns your part of the outcome.",
+   "status": "staging"
+  },
+  {
+   "id": "l07",
+   "context": "Station: you're a first-year student and a patient asks about their scan result.",
+   "weak": "I'd look at the scan and tell them what I think it shows.",
+   "flaw": "role",
+   "options": [
+    "I'd explain I'm a student and can't interpret it, but I'll ask the doctor to come and talk it through with them.",
+    "I'd tell them it looks fine so they don't worry.",
+    "I'd say I'm not allowed to talk to them about it."
+   ],
+   "why": "The rewrite respects the limits of the role without brushing the patient off.",
+   "status": "staging"
+  },
+  {
+   "id": "l08",
+   "context": "Station: a patient is anxious about a minor procedure.",
+   "weak": "There's nothing to worry about, it's a really simple procedure.",
+   "flaw": "dismissive",
+   "options": [
+    "It's completely understandable to feel nervous. Can you tell me what's worrying you most?",
+    "Don't worry, everyone has this done.",
+    "You'll be fine; just try to relax."
+   ],
+   "why": "The rewrite acknowledges the feeling and asks before reassuring.",
+   "status": "staging"
+  },
+  {
+   "id": "l09",
+   "context": "Explaining to a patient.",
+   "weak": "Your HbA1c is elevated, indicating suboptimal glycaemic control.",
+   "flaw": "jargon",
+   "options": [
+    "Your blood test shows your sugar levels have been higher than we'd like over the last few months.",
+    "Your HbA1c is high, which is bad for your glycaemia.",
+    "Your test was abnormal, so we'll need to change things."
+   ],
+   "why": "The rewrite uses plain words and keeps the meaning.",
+   "status": "staging"
+  },
+  {
+   "id": "l10",
+   "context": "Station: should euthanasia be legal?",
+   "weak": "There are good points on both sides, so it's hard to say.",
+   "flaw": "fence",
+   "options": [
+    "On balance I support it with strict safeguards, because I give weight to a capable person's choice, but I'd want strong protection for people who might feel a burden.",
+    "There are good points on both sides, and everyone has their own opinion.",
+    "It's a very complex and controversial topic in society."
+   ],
+   "why": "The rewrite takes a reasoned position and still names the risk.",
+   "status": "staging"
+  },
+  {
+   "id": "l11",
+   "context": "Question: tell us about a mistake.",
+   "weak": "I forgot to submit an assignment, and I got a zero.",
+   "flaw": "noreflect",
+   "options": [
+    "I forgot to submit an assignment and got a zero. Since then I put every deadline in my calendar with a reminder two days out, and I haven't missed one.",
+    "I forgot an assignment, but it was only worth 5%.",
+    "I forgot an assignment, which was very disappointing."
+   ],
+   "why": "The rewrite shows what changed because of the mistake.",
+   "status": "staging"
+  },
+  {
+   "id": "l12",
+   "context": "Station: a parent refuses vaccines for their child.",
+   "weak": "Anti-vax parents are putting their kids at risk.",
+   "flaw": "judgemental",
+   "options": [
+    "I'd ask what concerns them, since most hesitant parents want the best for their child, and then share clear information.",
+    "These parents are misinformed and need to be educated.",
+    "Their child is at risk, so the parent should be overruled."
+   ],
+   "why": "The rewrite treats the parent as someone with reasons, not a label.",
+   "status": "staging"
+  },
+  {
+   "id": "l13",
+   "context": "Station: a colleague arrives late every day.",
+   "weak": "She's clearly lazy and doesn't take the job seriously.",
+   "flaw": "assumption",
+   "options": [
+    "I'd have a private word and ask if something's making mornings hard, before assuming anything.",
+    "She's lazy, but I'd still be polite about it.",
+    "I'd report her straight away for being unprofessional."
+   ],
+   "why": "The rewrite asks instead of assuming motive.",
+   "status": "staging"
+  },
+  {
+   "id": "l14",
+   "context": "Station: health funding.",
+   "weak": "We should just give the health system more money.",
+   "flaw": "vague",
+   "options": [
+    "I'd target funding at primary care in under-served areas, because catching problems early costs less than hospital care later.",
+    "The health system needs a lot more money from somewhere.",
+    "More money is always the answer in healthcare."
+   ],
+   "why": "The rewrite says where the money goes and why.",
+   "status": "staging"
+  },
+  {
+   "id": "l15",
+   "context": "Question: what makes a good doctor?",
+   "weak": "A good doctor is caring, compassionate and hard-working.",
+   "flaw": "cliche",
+   "options": [
+    "A good doctor listens before deciding. The GP I shadowed asked one more question that changed a 'sore back' into a kidney problem.",
+    "A good doctor is very caring, compassionate and extremely hard-working.",
+    "A good doctor has all the qualities patients expect."
+   ],
+   "why": "The rewrite picks one quality and shows it in action.",
+   "status": "staging"
+  },
+  {
+   "id": "l16",
+   "context": "Question: how do you handle pressure?",
+   "weak": "I thrive under pressure.",
+   "flaw": "claim",
+   "options": [
+    "During exams I split revision into small blocks and keep one evening free; when I skipped that last year, my sleep suffered, so I protect it.",
+    "I thrive under pressure and never panic.",
+    "Pressure doesn't really affect me much."
+   ],
+   "why": "The rewrite shows a strategy, including when it slipped.",
+   "status": "staging"
+  },
+  {
+   "id": "l17",
+   "context": "Station: an elderly patient wants to stay home.",
+   "weak": "Old people can't really look after themselves.",
+   "flaw": "judgemental",
+   "options": [
+    "I'd look at what he can manage and what support would make home safer, rather than judging by age.",
+    "Some old people can look after themselves, but most can't.",
+    "He's old, so his family should decide."
+   ],
+   "why": "The rewrite judges the situation, not the age group.",
+   "status": "staging"
+  },
+  {
+   "id": "l18",
+   "context": "Station: a patient wants antibiotics for a cold.",
+   "weak": "I'd just tell them no and send them home.",
+   "flaw": "dismissive",
+   "options": [
+    "I'd explain why antibiotics won't help, suggest what will, and tell them which signs mean they should come back.",
+    "I'd say no, because antibiotics cause resistance.",
+    "I'd give them antibiotics to keep them happy."
+   ],
+   "why": "The rewrite says no with an explanation and a plan.",
+   "status": "staging"
+  },
+  {
+   "id": "l19",
+   "context": "Station: a friend cheated in an exam.",
+   "weak": "I'd definitely report them immediately.",
+   "flaw": "absolute",
+   "options": [
+    "I'd talk to them first and encourage them to own up. If they wouldn't, I'd feel I had to tell someone, because fairness to others matters.",
+    "I'd never report a friend.",
+    "I'd report them immediately and anonymously."
+   ],
+   "why": "The rewrite shows a proportionate, staged response.",
+   "status": "staging"
+  },
+  {
+   "id": "l20",
+   "context": "Station: rural health.",
+   "weak": "Rural people don't bother going to the doctor.",
+   "flaw": "judgemental",
+   "options": [
+    "Rural people often face real barriers: distance, cost of travel, and fewer appointments.",
+    "Rural people are less health-conscious than city people.",
+    "Rural people prefer to tough things out."
+   ],
+   "why": "The rewrite explains the barriers instead of blaming people.",
+   "status": "staging"
+  },
+  {
+   "id": "l21",
+   "context": "Station: a patient has been waiting four hours.",
+   "weak": "That's just how hospitals are.",
+   "flaw": "dismissive",
+   "options": [
+    "I'm sorry you've waited so long. Let me find out where you are in the queue and whether anything's changed for you.",
+    "Hospitals are busy; everyone has to wait.",
+    "There's nothing I can do about the wait."
+   ],
+   "why": "The rewrite apologises and takes a practical step.",
+   "status": "staging"
+  },
+  {
+   "id": "l22",
+   "context": "Question: why this medical school?",
+   "weak": "Because it has a great reputation.",
+   "flaw": "vague",
+   "options": [
+    "Because its rural placements would let me train in the kind of community I want to work in.",
+    "Because it's one of the best universities.",
+    "Because I've heard great things about it."
+   ],
+   "why": "The rewrite gives a specific reason tied to your goals.",
+   "status": "staging"
+  },
+  {
+   "id": "l23",
+   "context": "Station: you made a mistake on volunteer duty.",
+   "weak": "It wasn't a big deal; nobody noticed.",
+   "flaw": "noreflect",
+   "options": [
+    "I told the coordinator straight away, we fixed it, and I now double-check the list before every shift.",
+    "Nobody noticed, so it was fine.",
+    "It was a small mistake, so I didn't mention it."
+   ],
+   "why": "The rewrite shows honesty and a change in practice.",
+   "status": "staging"
+  },
+  {
+   "id": "l24",
+   "context": "Station: a patient's daughter is angry with the nurses.",
+   "weak": "The daughter is being unreasonable.",
+   "flaw": "judgemental",
+   "options": [
+    "The daughter is clearly worried about her mum. I'd listen to what's upset her before responding.",
+    "The daughter is being difficult, but I'd stay calm.",
+    "The nurses are probably right and she's overreacting."
+   ],
+   "why": "The rewrite sees the worry behind the anger.",
+   "status": "staging"
+  },
+  {
+   "id": "l25",
+   "context": "Station: should junk food be taxed?",
+   "weak": "Everyone knows junk food is bad for you.",
+   "flaw": "absolute",
+   "options": [
+    "There's good evidence that diets high in sugar raise the risk of diabetes, which is part of the case for a tax.",
+    "Obviously junk food is terrible, so tax it.",
+    "Everyone agrees junk food should be taxed."
+   ],
+   "why": "The rewrite replaces a sweeping claim with a specific one.",
+   "status": "staging"
+  },
+  {
+   "id": "l26",
+   "context": "Explaining a procedure.",
+   "weak": "We'll do a lumbar puncture to obtain CSF for analysis.",
+   "flaw": "jargon",
+   "options": [
+    "We'd like to take a small sample of the fluid around your spine with a fine needle in your lower back, to check for infection.",
+    "We'll do an LP to get CSF.",
+    "We'll do a quick spinal test."
+   ],
+   "why": "The rewrite says what, where and why in plain words.",
+   "status": "staging"
+  },
+  {
+   "id": "l27",
+   "context": "Question: what's your greatest strength?",
+   "weak": "I'm very empathetic.",
+   "flaw": "claim",
+   "options": [
+    "Noticing when someone's struggling. At the rest home I saw a resident stop eating and told the nurse; she had a tooth abscess.",
+    "I'm extremely empathetic and caring.",
+    "Empathy, which is vital for doctors."
+   ],
+   "why": "The rewrite shows the strength through an example.",
+   "status": "staging"
+  },
+  {
+   "id": "l28",
+   "context": "Station: staff shortages.",
+   "weak": "It's the government's fault.",
+   "flaw": "blame",
+   "options": [
+    "Shortages have several causes, including training numbers, burnout and pay, so the fixes need to work on more than one.",
+    "The government should be held responsible.",
+    "Nobody is really to blame."
+   ],
+   "why": "The rewrite looks at causes instead of blame.",
+   "status": "staging"
+  },
+  {
+   "id": "l29",
+   "context": "Station: a patient asks you, a student, for medical advice at a party.",
+   "weak": "I'd tell them what I think it probably is.",
+   "flaw": "role",
+   "options": [
+    "I'd say I'm not qualified to advise, but if they're worried they should see their GP soon.",
+    "I'd guess, but say I might be wrong.",
+    "I'd ignore the question."
+   ],
+   "why": "The rewrite stays within your role and still points them to help.",
+   "status": "staging"
+  },
+  {
+   "id": "l30",
+   "context": "Station: a patient says they're scared of needles.",
+   "weak": "Don't be silly, it's just a small prick.",
+   "flaw": "dismissive",
+   "options": [
+    "Lots of people feel that way. Would it help to lie down, look away, or have someone with you?",
+    "It's just a small prick, so you'll be fine.",
+    "You'll have to get used to needles."
+   ],
+   "why": "The rewrite normalises the fear and offers choices.",
+   "status": "staging"
+  },
+  {
+   "id": "l31",
+   "context": "Station: should doctors share opinions on social media?",
+   "weak": "It depends.",
+   "flaw": "fence",
+   "options": [
+    "Doctors can share accurate health information, but should avoid anything that could identify patients or undermine trust in the profession.",
+    "It depends on the doctor and the post.",
+    "Everyone has a right to their opinion."
+   ],
+   "why": "The rewrite says what it depends on.",
+   "status": "staging"
+  },
+  {
+   "id": "l32",
+   "context": "Station: a refugee patient misses appointments.",
+   "weak": "They need to learn how our system works.",
+   "flaw": "blame",
+   "options": [
+    "Our system can be hard to navigate, so I'd check whether an interpreter, reminders or transport help would make a difference.",
+    "They should make more effort to attend.",
+    "They probably don't value healthcare."
+   ],
+   "why": "The rewrite puts the onus on the service to be accessible.",
+   "status": "staging"
+  },
+  {
+   "id": "l33",
+   "context": "Question: describe a team you were in.",
+   "weak": "We worked well together and achieved our goals.",
+   "flaw": "vague",
+   "options": [
+    "Our four-person science project nearly stalled until we split tasks by strength and met every Tuesday; we placed second regionally.",
+    "We worked really well together as a strong team.",
+    "We achieved all our goals through great teamwork."
+   ],
+   "why": "The rewrite gives details: who, what, how, result.",
+   "status": "staging"
+  },
+  {
+   "id": "l34",
+   "context": "Station: a patient wants to discharge themselves.",
+   "weak": "We can't let them leave.",
+   "flaw": "absolute",
+   "options": [
+    "If they understand the risks and have capacity, it's their choice, but I'd explain the risks, see if anything would help them stay, and arrange follow-up.",
+    "They can leave whenever they want; it's not our problem.",
+    "We should call security to keep them here."
+   ],
+   "why": "The rewrite respects a capable person's choice and keeps them safe.",
+   "status": "staging"
+  },
+  {
+   "id": "l35",
+   "context": "Station: overweight patient.",
+   "weak": "They just need to eat less and exercise more.",
+   "flaw": "judgemental",
+   "options": [
+    "Weight has many drivers, including income, stress, sleep and genetics, so I'd ask what they think would help and what's realistic.",
+    "They need to try harder with diet and exercise.",
+    "It's their responsibility to lose weight."
+   ],
+   "why": "The rewrite recognises complexity and involves the patient.",
+   "status": "staging"
+  },
+  {
+   "id": "l36",
+   "context": "Question: what did you learn from volunteering?",
+   "weak": "I learned a lot.",
+   "flaw": "vague",
+   "options": [
+    "I learned that being on time and remembering names mattered more to residents than any skill I brought.",
+    "I learned a lot about myself and others.",
+    "It was a great learning experience."
+   ],
+   "why": "The rewrite names one specific lesson.",
+   "status": "staging"
+  },
+  {
+   "id": "l37",
+   "context": "Station: a doctor refuses a procedure on conscience grounds.",
+   "weak": "Doctors should do their job, full stop.",
+   "flaw": "absolute",
+   "options": [
+    "Doctors can hold beliefs, but a patient must still get timely access, so the doctor should refer them on promptly.",
+    "Doctors can refuse anything they disagree with.",
+    "Doctors' beliefs don't matter at all."
+   ],
+   "why": "The rewrite balances the doctor's conscience with the patient's access.",
+   "status": "staging"
+  },
+  {
+   "id": "l38",
+   "context": "Station: a friend is struggling with study.",
+   "weak": "I'd tell them to just work harder.",
+   "flaw": "dismissive",
+   "options": [
+    "I'd ask what's making it hard and whether anything else is going on, then help them find support, like a tutor or student services.",
+    "I'd tell them everyone struggles sometimes.",
+    "I'd let them copy my notes."
+   ],
+   "why": "The rewrite explores the cause and finds real support.",
+   "status": "staging"
+  },
+  {
+   "id": "l39",
+   "context": "Explaining to a patient.",
+   "weak": "You have hypertension, which increases your CVD risk.",
+   "flaw": "jargon",
+   "options": [
+    "Your blood pressure is higher than it should be, which over time raises the chance of heart attack and stroke.",
+    "You have hypertension, which is bad for your heart.",
+    "Your BP is high, so you're at risk."
+   ],
+   "why": "The rewrite is plain and explains the consequence.",
+   "status": "staging"
+  },
+  {
+   "id": "l40",
+   "context": "Question: how do you handle conflict?",
+   "weak": "I don't really get into conflicts.",
+   "flaw": "noreflect",
+   "options": [
+    "I try to address it early. When a teammate and I disagreed about a project plan, I asked to hear their reasons first, and we combined parts of both.",
+    "I avoid conflict because it's unpleasant.",
+    "I always win arguments because I'm persuasive."
+   ],
+   "why": "The rewrite shows a real approach with an example.",
+   "status": "staging"
+  },
+  {
+   "id": "l41",
+   "context": "Station: a patient doesn't speak English well.",
+   "weak": "I'd speak slowly and loudly so they understand.",
+   "flaw": "assumption",
+   "options": [
+    "I'd arrange a professional interpreter rather than relying on family, and check understanding as we go.",
+    "I'd use their child to translate since it's quicker.",
+    "I'd use simple words and hope they get it."
+   ],
+   "why": "The rewrite uses an interpreter and checks understanding.",
+   "status": "staging"
+  },
+  {
+   "id": "l42",
+   "context": "Station: a patient says they want 'natural' treatment only.",
+   "weak": "That's not evidence-based, so it's not an option.",
+   "flaw": "dismissive",
+   "options": [
+    "I'd ask what 'natural' means to them and what worries them about the usual treatment, then see where we can meet.",
+    "I'd say they're making a mistake.",
+    "I'd agree with whatever they want."
+   ],
+   "why": "The rewrite opens a conversation instead of closing it.",
+   "status": "staging"
+  },
+  {
+   "id": "l43",
+   "context": "Question: why not nursing?",
+   "weak": "Because doctors are more important.",
+   "flaw": "judgemental",
+   "options": [
+    "I respect nursing enormously. What draws me to medicine is the diagnostic reasoning and being responsible for the overall plan.",
+    "Because doctors earn more and have more status.",
+    "Because nursing is easier."
+   ],
+   "why": "The rewrite explains your fit without putting nursing down.",
+   "status": "staging"
+  },
+  {
+   "id": "l44",
+   "context": "Station: a teenager self-harming.",
+   "weak": "They're just doing it for attention.",
+   "flaw": "judgemental",
+   "options": [
+    "Self-harm is often a way of coping with distress, so I'd take it seriously, check their safety, and help them reach support.",
+    "Even if it's attention-seeking, we should help.",
+    "I'd tell their parents right away."
+   ],
+   "why": "The rewrite takes it seriously and focuses on safety.",
+   "status": "staging"
+  },
+  {
+   "id": "l45",
+   "context": "Station: health inequity.",
+   "weak": "Some groups have worse health because of their lifestyle.",
+   "flaw": "blame",
+   "options": [
+    "Some groups have worse health because of differences in income, housing, access to care, and experiences of racism in the system.",
+    "Some groups make worse health choices.",
+    "Some groups are just unlucky."
+   ],
+   "why": "The rewrite points to structural causes.",
+   "status": "staging"
+  },
+  {
+   "id": "l46",
+   "context": "Question: what would you do on a day off?",
+   "weak": "I'd probably just study more.",
+   "flaw": "noreflect",
+   "options": [
+    "I'd go for a long run and catch up with friends, because I've learned I study better when I've had a proper break.",
+    "I don't take days off.",
+    "Whatever I feel like."
+   ],
+   "why": "The rewrite shows you know how to stay well.",
+   "status": "staging"
+  },
+  {
+   "id": "l47",
+   "context": "Station: a doctor posts a patient story online without names.",
+   "weak": "It's fine because there are no names.",
+   "flaw": "assumption",
+   "options": [
+    "Even without names, details like age, town and condition can identify someone, so I'd be cautious and ask whether consent was given.",
+    "It's fine as long as it's educational.",
+    "It's never acceptable to post anything about patients."
+   ],
+   "why": "The rewrite spots that a patient can be identified without a name.",
+   "status": "staging"
+  },
+  {
+   "id": "l48",
+   "context": "Question: describe yourself in three words.",
+   "weak": "Hard-working, passionate, caring.",
+   "flaw": "cliche",
+   "options": [
+    "Curious, steady, and a good listener: I'm the friend people call when they need to think something through.",
+    "Very hard-working, very passionate, very caring.",
+    "Driven, motivated, ambitious."
+   ],
+   "why": "The rewrite picks less generic words and backs them up.",
+   "status": "staging"
+  },
+  {
+   "id": "l49",
+   "context": "Station: a patient's relative asks for information.",
+   "weak": "Of course, I'll tell you everything.",
+   "flaw": "role",
+   "options": [
+    "I understand you're worried. I need to check what your mum is happy for us to share, and I'll come back to you.",
+    "I can't tell you anything, sorry.",
+    "Family has a right to know everything."
+   ],
+   "why": "The rewrite respects confidentiality while staying kind.",
+   "status": "staging"
+  },
+  {
+   "id": "l50",
+   "context": "Station: a policy to fine people who call ambulances unnecessarily.",
+   "weak": "Great idea; it'll stop time-wasters.",
+   "flaw": "judgemental",
+   "options": [
+    "It might reduce misuse, but it could also deter people who really need help but aren't sure, so I'd look at better phone triage first.",
+    "Fines are a great idea for time-wasters.",
+    "Ambulances should be free for everyone, always."
+   ],
+   "why": "The rewrite considers the people who might be harmed.",
+   "status": "staging"
+  },
+  {
+   "id": "l51",
+   "context": "Question: what will be hard about medicine for you?",
+   "weak": "I don't think anything will be too hard.",
+   "flaw": "noreflect",
+   "options": [
+    "Leaving work at work. I tend to replay things, so I'm practising debriefing with someone I trust after hard days.",
+    "The long hours, but I'll manage.",
+    "Nothing, I'm well prepared."
+   ],
+   "why": "The rewrite shows honest insight and a plan.",
+   "status": "staging"
+  },
+  {
+   "id": "l52",
+   "context": "Station: a colleague is gossiping about another.",
+   "weak": "I'd join in so I don't seem awkward.",
+   "flaw": "professional",
+   "options": [
+    "I'd steer the conversation away, and if it continued I'd say I'd rather not talk about her when she's not here.",
+    "I'd stay silent.",
+    "I'd tell the other colleague what was said."
+   ],
+   "why": "The rewrite stays professional without causing more harm.",
+   "status": "staging"
+  },
+  {
+   "id": "l53",
+   "context": "Station: a mother wants a second opinion.",
+   "weak": "That's insulting to the doctor.",
+   "flaw": "dismissive",
+   "options": [
+    "That's a reasonable request; I'd help arrange it and make sure the records go with her.",
+    "The first doctor knows best.",
+    "She should trust the system."
+   ],
+   "why": "The rewrite supports the patient's right to more information.",
+   "status": "staging"
+  },
+  {
+   "id": "l54",
+   "context": "Station: should you tell a patient about a medical error?",
+   "weak": "Only if they find out.",
+   "flaw": "honesty",
+   "options": [
+    "Yes: patients have a right to know what happened, an apology, and what's being done so it doesn't happen again.",
+    "Only if it caused serious harm.",
+    "It's up to the hospital lawyers."
+   ],
+   "why": "The rewrite shows openness about errors.",
+   "status": "staging"
+  },
+  {
+   "id": "l55",
+   "context": "Station: a young person vaping.",
+   "weak": "Vaping is disgusting and they should quit.",
+   "flaw": "judgemental",
+   "options": [
+    "I'd ask what they like about it and whether they've thought about cutting down, then offer help if they want it.",
+    "Vaping is safer than smoking, so it's fine.",
+    "I'd tell their school."
+   ],
+   "why": "The rewrite starts where they are, without judgement.",
+   "status": "staging"
+  },
+  {
+   "id": "l56",
+   "context": "Station: a patient asks if they will die.",
+   "weak": "No, you'll be fine.",
+   "flaw": "assumption",
+   "options": [
+    "That's an important question. Can you tell me what's making you think about it, and what you've been told so far?",
+    "I can't answer that.",
+    "Everyone dies eventually."
+   ],
+   "why": "The rewrite avoids false reassurance and explores.",
+   "status": "staging"
+  },
+  {
+   "id": "l57",
+   "context": "Question: what do you do outside school?",
+   "weak": "Lots of things: sport, music, volunteering, clubs.",
+   "flaw": "vague",
+   "options": [
+    "I coach an under-10s football team on Saturdays; working with nervous kids has taught me patience.",
+    "Lots of activities that make me well-rounded.",
+    "Sport, music, volunteering and clubs."
+   ],
+   "why": "The rewrite picks one activity and what it taught you.",
+   "status": "staging"
+  },
+  {
+   "id": "l58",
+   "context": "Station: a pharmacist questions your prescription as a junior doctor.",
+   "weak": "I'd tell them I'm the doctor.",
+   "flaw": "dismissive",
+   "options": [
+    "I'd thank them and check it with them, because a second pair of eyes protects the patient.",
+    "I'd ignore it if I was confident.",
+    "I'd ask my consultant to deal with it."
+   ],
+   "why": "The rewrite welcomes a safety check.",
+   "status": "staging"
+  },
+  {
+   "id": "l59",
+   "context": "Station: limited ICU beds.",
+   "weak": "First come, first served is the only fair way.",
+   "flaw": "absolute",
+   "options": [
+    "I'd use clear clinical criteria, such as who is most likely to benefit, applied the same way to everyone, and review it openly.",
+    "Younger patients should always get priority.",
+    "Doctors should decide case by case however they think best."
+   ],
+   "why": "The rewrite uses a consistent, transparent basis.",
+   "status": "staging"
+  },
+  {
+   "id": "l60",
+   "context": "Closing a station answer.",
+   "weak": "So yeah, that's all I've got.",
+   "flaw": "vague",
+   "options": [
+    "So, on balance, I'd talk to her first and escalate only if needed, because her safety and her trust both matter.",
+    "So yeah, I think that's it.",
+    "That's my answer; I hope it was OK."
+   ],
+   "why": "The rewrite ends by answering the question in one line.",
+   "status": "staging"
+  }
+ ]
+}

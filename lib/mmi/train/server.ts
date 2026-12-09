@@ -1,0 +1,63 @@
+// Server helpers for MMI Train: plan gating, daily free limit, recent items and stats.
+import 'server-only';
+import { and, desc, eq, gte, inArray } from 'drizzle-orm';
+import { db, schema } from '@/db';
+import { DRILLS, FREE_ROUNDS_PER_DAY, type DrillKey } from './types';
+
+export async function getPlan(userId: string): Promise<'free' | 'pro'> {
+  const [p] = await db.select({ plan: schema.profiles.plan }).from(schema.profiles).where(eq(schema.profiles.id, userId)).limit(1);
+  return p?.plan === 'pro' ? 'pro' : 'free';
+}
+
+const FREE_KEYS = DRILLS.filter((d) => d.free).map((d) => d.key);
+
+/** Free-drill rounds finished in the last 24 hours. */
+export async function freeRoundsToday(userId: string): Promise<number> {
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const rows = await db
+    .select({ id: schema.mmiDrillAttempts.id })
+    .from(schema.mmiDrillAttempts)
+    .where(and(eq(schema.mmiDrillAttempts.userId, userId), gte(schema.mmiDrillAttempts.createdAt, since), inArray(schema.mmiDrillAttempts.drill, FREE_KEYS)));
+  return rows.length;
+}
+
+export type Access = { plan: 'free' | 'pro'; allowed: boolean; reason?: 'pro_only' | 'daily_limit'; roundsLeft: number | null };
+
+export async function drillAccess(userId: string, drill: DrillKey): Promise<Access> {
+  const plan = await getPlan(userId);
+  if (plan === 'pro') return { plan, allowed: true, roundsLeft: null };
+  const info = DRILLS.find((d) => d.key === drill);
+  if (!info?.free) return { plan, allowed: false, reason: 'pro_only', roundsLeft: null };
+  const left = Math.max(0, FREE_ROUNDS_PER_DAY - (await freeRoundsToday(userId)));
+  return left > 0 ? { plan, allowed: true, roundsLeft: left } : { plan, allowed: false, reason: 'daily_limit', roundsLeft: 0 };
+}
+
+/** Item ids from the user's last 8 rounds of this drill, to avoid repeats. */
+export async function recentItemIds(userId: string, drill: DrillKey): Promise<Set<string>> {
+  const rows = await db
+    .select({ ids: schema.mmiDrillAttempts.itemIds })
+    .from(schema.mmiDrillAttempts)
+    .where(and(eq(schema.mmiDrillAttempts.userId, userId), eq(schema.mmiDrillAttempts.drill, drill)))
+    .orderBy(desc(schema.mmiDrillAttempts.createdAt))
+    .limit(8);
+  return new Set(rows.flatMap((r) => r.ids));
+}
+
+export type DrillStats = Record<string, { rounds: number; correct: number; total: number; last: { correct: number; total: number } | null }>;
+
+export async function drillStats(userId: string): Promise<DrillStats> {
+  const rows = await db
+    .select({ drill: schema.mmiDrillAttempts.drill, correct: schema.mmiDrillAttempts.correct, total: schema.mmiDrillAttempts.total })
+    .from(schema.mmiDrillAttempts)
+    .where(eq(schema.mmiDrillAttempts.userId, userId))
+    .orderBy(desc(schema.mmiDrillAttempts.createdAt))
+    .limit(200);
+  const out: DrillStats = {};
+  for (const r of rows) {
+    const s = (out[r.drill] ??= { rounds: 0, correct: 0, total: 0, last: { correct: r.correct, total: r.total } });
+    s.rounds += 1;
+    s.correct += r.correct;
+    s.total += r.total;
+  }
+  return out;
+}

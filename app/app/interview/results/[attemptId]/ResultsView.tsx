@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { MmiFeedback } from '@/db/schema';
+import { deliveryStats } from '@/lib/mmi/delivery';
 
 export type ResultItem = {
   id: string;
@@ -170,6 +171,8 @@ export default function ResultsView({ attemptId, edition, kind, expected, starte
               </div>
             </details>
 
+            {it.transcript && it.wordCount >= 20 && <Delivery item={it} />}
+
             <details className="mt-3 border-t border-line pt-3">
               <summary className="cursor-pointer font-semibold text-navy py-1">Your answer{it.answerMode === 'speak' ? ' (transcript)' : ''}</summary>
               <p className="text-ink-soft mt-2 whitespace-pre-wrap">{it.transcript || 'No transcript captured.'}</p>
@@ -269,5 +272,34 @@ function Feedback({ item }: { item: ResultItem }) {
         </details>
       )}
     </div>
+  );
+}
+
+/** Pace, fillers and time use from the transcript. No AI involved. */
+function Delivery({ item }: { item: ResultItem }) {
+  const spoken = item.answerMode === 'speak';
+  const d = deliveryStats(item.transcript, item.durationS, item.allowedS, spoken);
+  const tiles = [
+    spoken && d.wpm !== null ? { label: 'Words per minute', value: String(d.wpm), hint: 'aim 125–160' } : null,
+    spoken && d.fillersPerMin !== null ? { label: 'Fillers per minute', value: String(d.fillersPerMin), hint: d.fillers.slice(0, 3).map((f) => `${f.word} ×${f.count}`).join(', ') || 'none spotted' } : null,
+    { label: 'Time used', value: `${d.timeUsedPct}%`, hint: `${item.durationS}s of ${item.allowedS}s` },
+  ].filter((t): t is { label: string; value: string; hint: string } => !!t);
+  return (
+    <details className="mt-3 border-t border-line pt-3">
+      <summary className="cursor-pointer font-semibold text-navy py-1">Delivery</summary>
+      <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {tiles.map((t) => (
+          <div key={t.label} className="rounded-md bg-surface-cool p-3">
+            <div className="text-[12.5px] text-ink-muted">{t.label}</div>
+            <div className="text-[1.4rem] font-extrabold text-navy">{t.value}</div>
+            <div className="text-[12.5px] text-ink-muted">{t.hint}</div>
+          </div>
+        ))}
+      </div>
+      <ul className="mt-3 list-disc pl-5 space-y-1 text-[14.5px] text-ink-soft">
+        {d.tips.map((t) => <li key={t}>{t}</li>)}
+      </ul>
+      {spoken && <p className="mt-2 text-[12.5px] text-ink-muted">Counted from the automatic transcript, which can miss or mishear fillers.</p>}
+    </details>
   );
 }

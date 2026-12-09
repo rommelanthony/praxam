@@ -202,6 +202,21 @@ export const mmiMarks = pgTable('mmi_marks', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
+// MMI Train drill rounds (see db/migrations/0004_mmi_drills.sql).
+export type MmiDrillAnswer = { itemId: string; choice: string | number | string[] | null; correct: boolean | null; text?: string };
+
+export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  drill: text('drill', { enum: ['spot', 'pairs', 'lines', 'opening'] }).notNull(),
+  edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
+  itemIds: text('item_ids').array().notNull(),
+  answers: jsonb('answers').$type<MmiDrillAnswer[]>().notNull().default(sql`'[]'::jsonb`),
+  correct: integer('correct').notNull().default(0),
+  total: integer('total').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
 export type Question = typeof questions.$inferSelect;
 export type NewQuestion = typeof questions.$inferInsert;
 export type Profile = typeof profiles.$inferSelect;
@@ -218,3 +233,4 @@ export type NewSpeedReadingSession = typeof speedReadingSessions.$inferInsert;
 export type MmiAttempt = typeof mmiAttempts.$inferSelect;
 export type MmiResponse = typeof mmiResponses.$inferSelect;
 export type MmiMark = typeof mmiMarks.$inferSelect;
+export type MmiDrillAttempt = typeof mmiDrillAttempts.$inferSelect;

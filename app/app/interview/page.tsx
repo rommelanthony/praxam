@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { currentUser, getRecentAttempts } from '@/lib/mmi/server';
 import { EDITIONS, PRESETS, getBank, isEdition, type Edition } from '@/lib/mmi/content';
 import StationBrowser from './StationBrowser';
+import InterviewTabs from './InterviewTabs';
 
 export const metadata = { title: 'MMI Practice — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,7 @@ export default async function InterviewHome({ searchParams }: { searchParams: Pr
 
   return (
     <div className="container-px py-12">
+      <InterviewTabs active="mock" edition={edition} />
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-2">Interview practice</p>
