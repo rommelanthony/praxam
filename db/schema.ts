@@ -208,7 +208,7 @@ export type MmiDrillAnswer = { itemId: string; choice: string | number | string[
 export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  drill: text('drill', { enum: ['spot', 'pairs', 'lines', 'opening'] }).notNull(),
+  drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening'] }).notNull(),
   edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
   itemIds: text('item_ids').array().notNull(),
   answers: jsonb('answers').$type<MmiDrillAnswer[]>().notNull().default(sql`'[]'::jsonb`),

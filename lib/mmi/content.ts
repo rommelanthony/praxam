@@ -3,6 +3,7 @@
 // edit goes through a PR review. Safe to import from client and server.
 import nz from './data/nz.json';
 import au from './data/au.json';
+import type { Guide } from './frameworks';
 
 export type Edition = 'nz' | 'au';
 export type AttributeKey = 'comm' | 'equity' | 'ethics' | 'critical' | 'cultural' | 'team' | 'resilience' | 'flex';
@@ -23,6 +24,8 @@ export type Station = {
   question: string;
   keyPoints: string[];
   status: 'staging' | 'live' | 'retired';
+  /** Answer guide (framework applied, model answer, pitfalls, follow-ups). Added station by station. */
+  guide?: Guide;
 };
 
 export type Bank = {

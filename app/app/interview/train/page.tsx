@@ -51,6 +51,22 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
         </div>
       )}
 
+      <div className="rounded-lg border border-navy bg-navy p-6 mb-6 text-white flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[60ch]">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[13px] font-semibold uppercase tracking-wider text-teal-soft">Guided station</span>
+            <span className="rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>
+          </div>
+          <h2 className="text-[1.35rem] font-extrabold mb-1">Plan it, answer it, then beat your last score</h2>
+          <p className="text-white/80">Plan a station step by step with its framework and no clock. Then sit it for real, and compare your feedback with your last attempt.</p>
+        </div>
+        {plan === 'pro' ? (
+          <Link href={`/app/interview/train/station/random?edition=${edition}`} className="btn btn-teal">Start a guided station</Link>
+        ) : (
+          <ProLink title="Guided stations are part of Pro" label="Unlock with Pro" />
+        )}
+      </div>
+
       <div className="grid md:grid-cols-2 gap-4 mb-10">
         {DRILLS.map((d) => {
           const s = stats[d.key];
@@ -68,7 +84,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
                 <span className="text-[13.5px] text-ink-muted">
                   ~{d.minutes} min
                   {s ? ` · ${s.rounds} round${s.rounds === 1 ? '' : 's'}` : ''}
-                  {pct !== null && d.key !== 'opening' ? ` · ${pct}% correct overall` : ''}
+                  {pct !== null && d.key !== 'opening' && d.key !== 'unpack' ? ` · ${pct}% correct overall` : ''}
                   {s?.last ? ` · last ${s.last.correct}/${s.last.total}` : ''}
                 </span>
                 {locked ? (

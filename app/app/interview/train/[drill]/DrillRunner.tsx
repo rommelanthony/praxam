@@ -4,8 +4,8 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Edition } from '@/lib/mmi/content';
-import type { DrillItem, LineItem, OpeningItem, PairItem, SpotItem } from '@/lib/mmi/train/items';
-import { OPENING_CHECKS, OPENING_READ_S, OPENING_WRITE_S, type DrillInfo } from '@/lib/mmi/train/types';
+import type { DrillItem, LineItem, OpeningItem, PairItem, SpotItem, UnpackItem } from '@/lib/mmi/train/items';
+import { OPENING_CHECKS, OPENING_READ_S, OPENING_WRITE_S, UNPACK_S, type DrillInfo } from '@/lib/mmi/train/types';
 import { deliveryStats } from '@/lib/mmi/delivery';
 import { openPaywall } from '@/components/PaywallModal';
 
@@ -65,6 +65,7 @@ export default function DrillRunner({ drill, edition, items, roundsLeft }: Props
           <div className="text-[2rem] font-extrabold text-navy mb-1">
             {correct} / {answers.length}
             {drill.key === 'opening' && <span className="text-[1rem] font-semibold text-ink-soft"> openings with at least 2 of 3 checks</span>}
+            {drill.key === 'unpack' && <span className="text-[1rem] font-semibold text-ink-soft"> plans covering at least half the steps</span>}
           </div>
           <p className="text-ink-soft">{summaryLine(drill.key, correct, answers.length)}</p>
           <p className="mt-2 text-[13.5px] text-ink-muted">
@@ -108,6 +109,7 @@ export default function DrillRunner({ drill, edition, items, roundsLeft }: Props
         <span className="text-[13px] text-ink-muted">{idx + 1} / {items.length}</span>
       </div>
       {item.kind === 'spot' && <Spot key={item.id} item={item} answer={revealed ? current : undefined} onAnswer={answer} />}
+      {item.kind === 'unpack' && <Unpack key={item.id} item={item} answer={revealed ? current : undefined} onAnswer={answer} />}
       {item.kind === 'pairs' && <Pair key={item.id} item={item} answer={revealed ? current : undefined} onAnswer={answer} />}
       {item.kind === 'lines' && <Line key={item.id} item={item} answer={revealed ? current : undefined} onAnswer={answer} />}
       {item.kind === 'opening' && <Opening key={item.id} item={item} answer={revealed ? current : undefined} onAnswer={answer} />}
@@ -371,8 +373,100 @@ function Opening({ item, answer, onAnswer }: ItemProps<OpeningItem>) {
   );
 }
 
+function Unpack({ item, answer, onAnswer }: ItemProps<UnpackItem>) {
+  const [phase, setPhase] = useState<'ready' | 'prep' | 'check'>('ready');
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [ticks, setTicks] = useState<string[]>([]);
+  const left = useCountdown(UNPACK_S, phase === 'prep', () => setPhase('check'));
+  const firstInput = useRef<HTMLInputElement>(null);
+  const planFor = (k: string) => item.plan?.find((p) => p.key === k)?.say;
+
+  if (phase === 'ready') {
+    return (
+      <div className="rounded-lg border border-line bg-surface p-6 text-center">
+        <p className="text-ink-soft mb-4">You’ll see a station and its framework. You have {UNPACK_S} seconds to jot a few words for each step, just like real prep time. Then compare with a strong plan.</p>
+        <button type="button" className="btn btn-teal btn-large" autoFocus onClick={() => { setPhase('prep'); setTimeout(() => firstInput.current?.focus(), 0); }}>Show the station</button>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <Prompt label={item.title}>
+        <p className="text-ink mb-2">{item.scenario}</p>
+        <p className="font-semibold text-navy">{item.question}</p>
+      </Prompt>
+      <div className="mb-3 flex items-center justify-between">
+        <p className="font-semibold text-navy">{item.typeLabel}: plan it step by step</p>
+        {phase === 'prep' && <span className="rounded-pill bg-navy px-3 py-1 text-[14px] font-semibold text-white" aria-live="polite">{left}s</span>}
+      </div>
+      <ol className="space-y-3">
+        {item.steps.map((st, i) => {
+          const plan = planFor(st.key);
+          return (
+            <li key={st.key} className="rounded-md border border-line bg-surface p-3">
+              <label htmlFor={`n-${st.key}`} className="block text-[14px] font-semibold text-navy">
+                {i + 1}. {st.label} <span className="font-normal text-ink-muted">· {st.ask}</span>
+              </label>
+              <input
+                id={`n-${st.key}`}
+                ref={i === 0 ? firstInput : undefined}
+                value={notes[st.key] ?? ''}
+                onChange={(e) => setNotes((n) => ({ ...n, [st.key]: e.target.value }))}
+                readOnly={phase !== 'prep'}
+                maxLength={160}
+                className="mt-1 w-full min-h-[44px] rounded-md border-2 border-line bg-surface px-3 text-[15px] text-ink focus:border-navy focus:outline-none"
+              />
+              {phase === 'check' && (
+                <div className="mt-2 flex flex-wrap items-start justify-between gap-3">
+                  {plan && <p className="text-[14px] text-ink-soft"><strong className="text-teal-deep">Strong plan:</strong> {plan}</p>}
+                  {!answer && (
+                    <label className="flex min-h-[44px] items-center gap-2 text-[14px] text-ink">
+                      <input type="checkbox" className="h-5 w-5" checked={ticks.includes(st.key)} onChange={(e) => setTicks((t) => (e.target.checked ? [...t, st.key] : t.filter((x) => x !== st.key)))} />
+                      I covered this
+                    </label>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {phase === 'prep' && (
+        <div className="mt-3 flex justify-end">
+          <button type="button" className="btn btn-navy" onClick={() => setPhase('check')}>Done</button>
+        </div>
+      )}
+      {phase === 'check' && !item.plan && (
+        <div className="mt-4 rounded-md bg-surface-cool p-4">
+          <p className="font-semibold text-navy mb-1">Points a strong answer might cover</p>
+          <ul className="list-disc pl-5 space-y-1 text-[14.5px] text-ink-soft">{item.keyPoints.map((k) => <li key={k}>{k}</li>)}</ul>
+        </div>
+      )}
+      {phase === 'check' && !answer && (
+        <div className="mt-3 flex justify-end">
+          <button
+            type="button"
+            className="btn btn-teal"
+            onClick={() => onAnswer({ itemId: item.id, choice: ticks, correct: ticks.length >= Math.ceil(item.steps.length / 2), text: item.steps.map((s) => `${s.key}: ${notes[s.key] ?? ''}`).join('\n') })}
+          >
+            Check
+          </button>
+        </div>
+      )}
+      {answer && (
+        <Feedback ok={answer.correct} title={answer.correct ? 'Good plan.' : 'Your plan missed some steps.'}>
+          <p className="mb-1">You covered {(answer.choice as string[]).length} of {item.steps.length} steps. Half is a good start in 30 seconds; the rest you can pick up as you speak.</p>
+          <p><strong>Timing for 3 minutes:</strong> {item.timePlan}</p>
+        </Feedback>
+      )}
+    </div>
+  );
+}
+
 function summaryLine(drill: DrillInfo['key'], correct: number, total: number): string {
   const r = total ? correct / total : 0;
+  if (drill === 'unpack') return r >= 0.8 ? 'Your 30-second plans are solid. Now use one in a full station.' : 'Keep it to a few words per step. A rough plan you can follow beats a perfect one you can’t finish.';
   if (drill === 'opening') return r >= 0.8 ? 'You’re starting strongly. Try the same habit in a full station.' : 'Openings get easier with reps. Name the tension, then signpost.';
   if (r === 1) return 'All correct. Try a full station and use it for real.';
   if (r >= 0.6) return 'Solid. Read the explanations on the ones you missed, then say the better version out loud.';
@@ -387,6 +481,7 @@ function reviewLine(it: DrillItem): string {
       return `${it.prompt} · ${it.tagLabel}`;
     case 'lines':
       return `“${it.weak}” · ${it.flawLabel}`;
+    case 'unpack':
     case 'opening':
       return `${it.title} (${it.typeLabel})`;
   }

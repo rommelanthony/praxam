@@ -52,3 +52,14 @@ export async function getRecentAttempts(userId: string, limit = 10) {
     .orderBy(desc(schema.mmiAttempts.startedAt))
     .limit(limit);
 }
+
+/** The user's AI-marked responses for these stations, newest first (for "compared with last time"). */
+export async function getMarkedResponsesForStations(userId: string, stationIds: string[]) {
+  if (!stationIds.length) return [];
+  return db
+    .select({ id: schema.mmiResponses.id, stationId: schema.mmiResponses.stationId, attemptId: schema.mmiResponses.attemptId, aiFeedback: schema.mmiResponses.aiFeedback, createdAt: schema.mmiResponses.createdAt })
+    .from(schema.mmiResponses)
+    .where(and(eq(schema.mmiResponses.userId, userId), inArray(schema.mmiResponses.stationId, stationIds), eq(schema.mmiResponses.aiStatus, 'done')))
+    .orderBy(desc(schema.mmiResponses.createdAt))
+    .limit(200);
+}
