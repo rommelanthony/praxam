@@ -9,7 +9,10 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { useMmiRecorder, type RecordMode } from '@/lib/mmi/useMmiRecorder';
 import { LiveTranscript, readAloud, speechRecognitionSupported, stopReading } from '@/lib/mmi/speech';
-import { TIMING, breakPoints, countWords, type MockKind, type Scenario } from '@/lib/casper/content';
+import { TIMING, breakPoints, countWords, type MockKind } from '@/lib/casper/format';
+import type { Scenario as FullScenario } from '@/lib/casper/content';
+
+type Scenario = Pick<FullScenario, 'id' | 'format' | 'kind' | 'title' | 'role' | 'scene' | 'questions'>;
 
 type Phase = 'intro' | 'check' | 'read' | 'reflect' | 'countdown' | 'resp' | 'typed' | 'break' | 'finishing';
 type Answer = { text: string; durationS: number; clip: { blob: Blob; mime: string } | null };

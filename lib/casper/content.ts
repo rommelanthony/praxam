@@ -6,6 +6,10 @@
 import a from './data/scenarios-a.json';
 import b from './data/scenarios-b.json';
 import c from './data/scenarios-c.json';
+import d from './data/scenarios-d.json';
+import ex1 from './data/exemplars-1.json';
+import ex2 from './data/exemplars-2.json';
+import ex3 from './data/exemplars-3.json';
 
 export type CompetencyKey = 'collab' | 'comm' | 'empathy' | 'ethics' | 'equity' | 'motivation' | 'problem' | 'resilience' | 'self';
 
@@ -88,23 +92,19 @@ export type Scenario = {
     pitfalls: string[];
   };
   status: 'staging' | 'live' | 'retired';
+  /** Example answers at four quality levels (weak, fair, good, strong), each answering both questions. */
+  exemplars?: Exemplar[];
 };
 
-const ALL: Scenario[] = [...(a as Scenario[]), ...(b as Scenario[]), ...(c as Scenario[])];
+export type ExemplarLevel = 'weak' | 'fair' | 'good' | 'strong';
+export type Exemplar = { level: ExemplarLevel; answers: [string, string]; why: string };
+export const EXEMPLAR_LEVELS: ExemplarLevel[] = ['weak', 'fair', 'good', 'strong'];
 
-/** Official-format timings (Acuity, 2026–27 general cycle; checked 10 Dec 2026). */
-export const TIMING = {
-  video: { reflectS: 30, countdownS: 10, answerS: 60 },
-  typed: { reflectS: 30, answerS: 210 },
-  breaks: { afterVideoS: 600, midTypedS: 300 },
-} as const;
+const EXEMPLARS = { ...ex1, ...ex2, ...ex3 } as unknown as Record<string, Exemplar[]>;
+const ALL: Scenario[] = [...(a as Scenario[]), ...(b as Scenario[]), ...(c as Scenario[]), ...(d as Scenario[])].map((s) => ({ ...s, exemplars: EXEMPLARS[s.id] }));
 
-export type MockKind = 'full' | 'half' | 'single';
-
-export const MOCKS: Record<Exclude<MockKind, 'single'>, { label: string; description: string; video: number; typed: number; breaks: boolean }> = {
-  full: { label: 'Full Casper-style test', description: '11 scenarios: 4 video then 7 typed, about 65–85 minutes, with optional breaks.', video: 4, typed: 7, breaks: true },
-  half: { label: 'Half test', description: '5 scenarios: 2 video then 3 typed, about 30 minutes. No breaks.', video: 2, typed: 3, breaks: false },
-};
+export { TIMING, MOCKS, breakPoints, allowedSeconds, bandOf, countWords, wpm, type MockKind } from './format';
+import { MOCKS, type MockKind } from './format';
 
 /**
  * Server-only. Scenarios are reviewed before going live. Staging content shows
@@ -145,33 +145,3 @@ export function pickScenarios(pool: Scenario[], kind: Exclude<MockKind, 'single'
   return [...take('video', spec.video), ...take('typed', spec.typed)];
 }
 
-/** Positions after which an optional break is offered (index of the scenario just finished). */
-export function breakPoints(scenarios: Scenario[], kind: MockKind): Array<{ after: number; seconds: number }> {
-  if (kind !== 'full') return [];
-  const lastVideo = scenarios.map((s) => s.format).lastIndexOf('video');
-  const out: Array<{ after: number; seconds: number }> = [];
-  if (lastVideo >= 0 && lastVideo < scenarios.length - 1) out.push({ after: lastVideo, seconds: TIMING.breaks.afterVideoS });
-  const midTyped = lastVideo + 4;
-  if (midTyped < scenarios.length - 1) out.push({ after: midTyped, seconds: TIMING.breaks.midTypedS });
-  return out;
-}
-
-export function allowedSeconds(format: ScenarioFormat): number {
-  return format === 'video' ? TIMING.video.answerS : TIMING.typed.answerS;
-}
-
-export function bandOf(scores: Record<string, number>): 'Strong' | 'Competent' | 'Developing' | 'Limited' {
-  const v = Object.values(scores).filter((n) => typeof n === 'number');
-  if (!v.length) return 'Limited';
-  const m = v.reduce((x, y) => x + y, 0) / v.length;
-  return m >= 4.25 ? 'Strong' : m >= 3.25 ? 'Competent' : m >= 2.25 ? 'Developing' : 'Limited';
-}
-
-export function countWords(text: string | null | undefined): number {
-  return (String(text ?? '').trim().match(/\S+/g) ?? []).length;
-}
-
-/** Words per minute from a character count (standard 5 characters = 1 word). */
-export function wpm(chars: number, seconds: number): number {
-  return seconds > 0 ? Math.round(chars / 5 / (seconds / 60)) : 0;
-}

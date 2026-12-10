@@ -36,6 +36,7 @@ export default async function CasperResultsPage({ params }: { params: Promise<{ 
       competencies: sc.competencies.map((k) => ({ key: k, label: COMPETENCIES[k].label })),
       keyPoints: sc.keyPoints,
       guide: sc.guide,
+      exemplars: sc.exemplars ?? [],
       answers: r.answers.map((a) => ({ text: a.text, words: a.words, durationS: a.durationS, allowedS: a.allowedS, mediaUrl: a.mediaPath ? urls.get(a.mediaPath) ?? null : null, mediaKind: a.mime?.startsWith('audio') ? 'audio' : 'video' })),
       aiStatus: r.aiStatus,
       aiFeedback: r.aiFeedback,

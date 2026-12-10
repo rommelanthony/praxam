@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { CasperFeedback } from '@/db/schema';
+import type { Exemplar } from '@/lib/casper/content';
 
 export type ResultItem = {
   id: string;
@@ -14,6 +15,7 @@ export type ResultItem = {
   competencies: Array<{ key: string; label: string }>;
   keyPoints: [string[], string[]];
   guide: { approach: string[]; pitfalls: string[] };
+  exemplars: Exemplar[];
   answers: Array<{ text: string; words: number; durationS: number; allowedS: number; mediaUrl: string | null; mediaKind: 'video' | 'audio' }>;
   aiStatus: 'pending' | 'done' | 'error' | 'skipped';
   aiFeedback: CasperFeedback | null;
@@ -206,6 +208,7 @@ export default function CasperResults({ attemptId, label, expected, startedAt, i
                   </div>
                 ))}
               </div>
+              {it.exemplars.length > 0 && <Exemplars items={it.exemplars} questions={it.questions} />}
             </details>
           </li>
         ))}
@@ -213,6 +216,34 @@ export default function CasperResults({ attemptId, label, expected, startedAt, i
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/app/casper" className="btn btn-navy">Back to Casper-style practice</Link>
+      </div>
+    </div>
+  );
+}
+
+const LEVEL_LABEL: Record<string, string> = { weak: 'Weak', fair: 'Fair', good: 'Good', strong: 'Strong' };
+
+function Exemplars({ items, questions }: { items: Exemplar[]; questions: [string, string] }) {
+  const [level, setLevel] = useState(items[items.length - 1].level);
+  const ex = items.find((e) => e.level === level) ?? items[0];
+  return (
+    <div className="mt-5">
+      <div className="font-semibold text-navy mb-2">Example answers</div>
+      <div className="inline-flex rounded-pill border border-line bg-surface p-1 mb-3" role="tablist" aria-label="Answer quality">
+        {items.map((e) => (
+          <button key={e.level} role="tab" aria-selected={e.level === level} onClick={() => setLevel(e.level)} className={`px-3 py-1.5 rounded-pill text-[13px] font-semibold ${e.level === level ? 'bg-navy text-white' : 'text-ink-soft hover:text-navy'}`}>
+            {LEVEL_LABEL[e.level]}
+          </button>
+        ))}
+      </div>
+      <div className="space-y-3 text-[15px]">
+        {questions.map((q, i) => (
+          <div key={i}>
+            <div className="text-[13px] text-ink-muted mb-1">Q{i + 1}. {q}</div>
+            <p className="bg-surface-cool rounded-md p-3 text-ink">{ex.answers[i]}</p>
+          </div>
+        ))}
+        <p className="text-ink-soft"><strong className="text-navy">Why it is {LEVEL_LABEL[ex.level].toLowerCase()}:</strong> {ex.why}</p>
       </div>
     </div>
   );

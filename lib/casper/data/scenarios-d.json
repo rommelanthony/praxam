@@ -1,0 +1,94 @@
+[
+  {
+    "id": "cv21", "format": "video", "kind": "personal", "status": "staging",
+    "title": "Not selected",
+    "role": "You are speaking with a careers adviser.",
+    "scene": "The adviser looks up from your file.\nAdviser: \"I see you applied for the summer research programme last year and weren't accepted. That must have been disappointing.\"\nShe pauses.\nAdviser: \"I'd like to hear how you dealt with it.\"",
+    "questions": ["Tell us about a time you were rejected or not selected for something you wanted. How did you respond?", "What would you do differently if you faced the same setback again?"],
+    "competencies": ["resilience", "self", "motivation"],
+    "keyPoints": [
+      ["A specific rejection that mattered to you", "Your honest first reaction", "The practical steps you took next, such as asking for feedback or trying a different route"],
+      ["A specific change, not 'I would try harder'", "What you now know about your own reactions to setbacks", "How you would use support sooner"]
+    ],
+    "guide": {
+      "approach": ["Be honest about the disappointment", "Show constructive action after it", "Reflect specifically on what you would change"],
+      "pitfalls": ["Claiming it didn't bother you", "Blaming the selectors"]
+    }
+  },
+  {
+    "id": "cv22", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "The silent teammate",
+    "role": "You are leading a four-person group project.",
+    "scene": "At your second meeting, three of you are talking over each other about the plan. The fourth member, Wiremu, hasn't said a word.\nTeammate: \"Let's just go with my idea. Wiremu doesn't seem to care anyway.\"\nWiremu looks down at his laptop.",
+    "questions": ["What would you do in this meeting?", "How do you make sure everyone in a team can contribute?"],
+    "competencies": ["collab", "equity", "comm"],
+    "keyPoints": [
+      ["Slow the discussion down and invite Wiremu in directly but kindly, for example by asking for his view on one part", "Gently challenge the assumption that he doesn't care", "Check in with him privately afterwards"],
+      ["Give everyone a role that uses their strengths", "Use simple structures such as going round the group or written ideas first", "Notice who is quiet and why: language, confidence, or being talked over"]
+    ],
+    "guide": {
+      "approach": ["Include the quiet person without putting them on the spot", "Challenge the dismissive comment respectfully", "Describe practical team habits"],
+      "pitfalls": ["Agreeing to the loudest idea to save time", "Calling Wiremu out in front of everyone"]
+    }
+  },
+  {
+    "id": "ct41", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Doing the dull work",
+    "scene": "Most worthwhile goals involve long stretches of repetitive or unglamorous work.",
+    "questions": ["Describe a goal where you had to keep doing work you found boring or difficult. How did you stay motivated?", "How will you stay motivated through the less rewarding parts of a long degree?"],
+    "competencies": ["motivation", "resilience", "self"],
+    "keyPoints": [
+      ["A specific goal and the dull part of it", "What kept you going: a reason, a routine, other people, small targets", "The result"],
+      ["Link study to your longer-term purpose", "Practical habits: routines, study groups, breaks", "Honesty that motivation will dip and how you will notice and respond"]
+    ],
+    "guide": {
+      "approach": ["Show sustained effort, not a burst", "Name concrete strategies", "Be realistic about the future"],
+      "pitfalls": ["Claiming you are always motivated", "Vague statements about passion"]
+    }
+  },
+  {
+    "id": "ct42", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Uneven workload",
+    "scene": "You work in a team of three at a summer job packing food parcels for a charity. One team member is fast but careless; boxes are often missing items. The other is careful but slow. Your supervisor says your team is behind target and has had complaints.",
+    "questions": ["What would you do?", "What makes a team work well together?"],
+    "competencies": ["collab", "problem", "comm"],
+    "keyPoints": [
+      ["Talk as a team about the target and the complaints, without blaming either person", "Use strengths: the fast member packs, the careful member checks, or similar", "Agree a simple checklist and review it after a day"],
+      ["A shared goal everyone understands", "Clear roles that fit people's strengths", "Honest, respectful feedback and willingness to adjust"]
+    ],
+    "guide": {
+      "approach": ["Fix the process, not the people", "Use each person's strengths", "Check whether the change worked"],
+      "pitfalls": ["Complaining to the supervisor about your teammates", "Doing everything yourself"]
+    }
+  },
+  {
+    "id": "ct43", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Bad week",
+    "scene": "In one week, you fail a test you studied hard for, your part-time job cuts your hours, and a close friend moves overseas. You have an important assignment due on Friday.",
+    "questions": ["How would you cope with this week?", "How do you know when you need help, and who would you ask?"],
+    "competencies": ["resilience", "self", "problem"],
+    "keyPoints": [
+      ["Acknowledge it is a hard week and that feeling low is normal", "Prioritise: break the assignment into steps, and ask for an extension if needed", "Keep up basics such as sleep, food and exercise, and stay in touch with your friend"],
+      ["Warning signs such as not sleeping, avoiding people, or not being able to focus for days", "Ask family, friends, a teacher, or a counsellor or GP", "Asking early is a strength, not a weakness"]
+    ],
+    "guide": {
+      "approach": ["Show realistic coping, not toughness", "Make a practical plan for the deadline", "Know your warning signs and support people"],
+      "pitfalls": ["Saying you would just push through alone", "Ignoring the deadline"]
+    }
+  },
+  {
+    "id": "ct44", "format": "typed", "kind": "quote", "status": "staging",
+    "title": "Passion or discipline",
+    "scene": "\"Discipline will take you further than passion.\"",
+    "questions": ["Do you agree? Explain your view.", "Describe something you achieved mainly through discipline rather than enthusiasm."],
+    "competencies": ["motivation", "self", "resilience"],
+    "keyPoints": [
+      ["Passion gets you started; discipline keeps you going when interest fades", "Passion still matters: it gives discipline a reason", "Both are needed for long careers such as medicine"],
+      ["A real achievement with a long, unexciting middle", "The habits you used", "What you learnt about yourself"]
+    ],
+    "guide": {
+      "approach": ["Take a nuanced view", "Use a specific example with habits", "Reflect on how you will apply it"],
+      "pitfalls": ["A one-sided answer", "An example with no effort involved"]
+    }
+  }
+]

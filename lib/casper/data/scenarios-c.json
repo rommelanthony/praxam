@@ -6,12 +6,12 @@
     "questions": ["What would you do?", "When is it right to bend a company rule?"],
     "competencies": ["ethics", "empathy", "problem"],
     "keyPoints": [
-      ["Try the customer again and contact support first", "Consider asking support for permission to give it away", "Treat the person with dignity"],
-      ["When the rule's purpose isn't served and no one is harmed", "Be transparent rather than secretive", "Consider consequences for your job"]
+      ["Try the customer again and contact app support, as the rule asks", "Ask support whether you can give the food away instead of throwing it out", "Whatever you decide, treat the person asking with dignity"],
+      ["When the rule's purpose is not served by following it and no one is harmed by bending it", "Be open about what you did rather than secretive", "Consider the consequences for your job and for others"]
     ],
     "guide": {
-      "approach": ["Exhaust the legitimate steps", "Weigh waste and kindness against the rule", "Be open about what you did"],
-      "pitfalls": ["Assuming rules never bend", "Ignoring the person or treating them as a nuisance"]
+      "approach": ["Try the legitimate steps first", "Weigh waste and kindness against the purpose of the rule", "Be transparent about your choice"],
+      "pitfalls": ["Saying rules can never bend", "Treating the person as a nuisance"]
     }
   },
   {
@@ -21,12 +21,12 @@
     "questions": ["What made it difficult?", "What did you do to make the relationship work, and what would you do differently?"],
     "competencies": ["collab", "self", "comm"],
     "keyPoints": [
-      ["Describe behaviour, not personality", "Consider your own contribution", "The impact on the task"],
-      ["Concrete actions: talking it through, clarifying roles", "Result", "Honest reflection"]
+      ["Describe specific behaviour, not their personality", "Consider how you may have contributed", "Explain the effect on the task or team"],
+      ["Concrete actions such as a one-to-one conversation or clarifying roles", "What happened as a result", "An honest reflection on what you would change"]
     ],
     "guide": {
       "approach": ["Be fair to the other person", "Own your part", "Show specific actions and learning"],
-      "pitfalls": ["Painting the other person as the villain", "No action taken"]
+      "pitfalls": ["Making the other person the villain", "Describing no action at all"]
     }
   },
   {
@@ -36,12 +36,12 @@
     "questions": ["What are the pros and cons of this proposal?", "What other ways could rural healthcare be improved?"],
     "competencies": ["equity", "problem", "motivation"],
     "keyPoints": [
-      ["Pro: better access for rural communities", "Con: forced service may harm morale and retention; family obligations", "Fairness to graduates"],
-      ["Rural training pathways and recruiting rural students", "Telehealth, nurse practitioners", "Incentives and support"]
+      ["Pro: rural communities, who often have worse health outcomes, get more doctors", "Con: doctors forced to go may leave as soon as they can, and supervision may be thin", "Con: some graduates have family or caring obligations that make moving very hard"],
+      ["Select and train more students from rural backgrounds, who are more likely to return", "Longer rural placements during training, and incentives such as loan support", "Telehealth, nurse practitioners and visiting specialist clinics"]
     ],
     "guide": {
-      "approach": ["Balance community need with individual rights", "Offer realistic alternatives", "Mention evidence like rural background predicting rural practice"],
-      "pitfalls": ["Dismissing rural needs", "Ignoring graduates' circumstances"]
+      "approach": ["Balance community need against graduates' circumstances", "Offer realistic alternatives", "Think about whether doctors would stay"],
+      "pitfalls": ["Dismissing rural needs", "Ignoring graduates' personal circumstances"]
     }
   },
   {
@@ -51,11 +51,11 @@
     "questions": ["What would you do?", "What responsibilities do healthcare students have online?"],
     "competencies": ["ethics", "comm", "empathy"],
     "keyPoints": [
-      ["Message the friend privately and quickly so they can remove it", "Explain the privacy risk kindly", "If they refuse, consider telling the placement supervisor"],
-      ["Protect patient privacy", "Professional standards apply online", "Think before posting from work"]
+      ["Message your friend privately and quickly so they can delete it", "Explain the privacy risk kindly, assuming they did not notice", "If they refuse, consider telling their placement supervisor"],
+      ["Protect patient privacy in everything they post", "The same professional standards apply online as on the ward", "Think before posting anything from a clinical setting"]
     ],
     "guide": {
-      "approach": ["Act quickly to limit harm", "Approach the friend privately first", "Understand professional responsibility"],
+      "approach": ["Act fast to limit harm", "Approach your friend privately first", "Show you understand professional responsibility"],
       "pitfalls": ["Commenting publicly on the post", "Ignoring it"]
     }
   },
@@ -66,27 +66,27 @@
     "questions": ["Do you agree? Why?", "Describe a mistake you made and what you learnt."],
     "competencies": ["self", "resilience", "ethics"],
     "keyPoints": [
-      ["Learning from mistakes matters", "But some mistakes cause harm regardless of learning", "Taking responsibility"],
-      ["A specific mistake", "Own the impact on others", "Concrete change since"]
+      ["Learning from mistakes is essential to improving", "But some mistakes cause real harm to others whatever we learn, so the quote can sound too comfortable", "Taking responsibility and making amends matter as well as learning"],
+      ["A specific mistake with a real consequence", "Own its effect on others", "A concrete change you have made since"]
     ],
     "guide": {
-      "approach": ["Agree with nuance: harm still matters", "Give a real mistake with consequences", "Show change in behaviour"],
-      "pitfalls": ["Minimising consequences of mistakes", "A trivial example"]
+      "approach": ["Agree with nuance: harm still matters", "Give a real mistake with consequences", "Show a change in behaviour"],
+      "pitfalls": ["Downplaying the harm mistakes can cause", "A trivial example"]
     }
   },
   {
     "id": "ct26", "format": "typed", "kind": "interpersonal", "status": "staging",
-    "title": "Elderly driver at work",
+    "title": "Car park bump",
     "scene": "At your part-time job at a garden centre, an older regular customer reverses into a parked car and drives off. Only you saw it. The damaged car belongs to another customer.",
     "questions": ["What would you do?", "Would your answer change if the older customer was a family friend?"],
     "competencies": ["ethics", "problem", "equity"],
     "keyPoints": [
-      ["Note details and tell the car owner and your manager", "Report honestly", "Consider the older driver's wellbeing; they may not have noticed"],
-      ["Fairness requires the same answer", "May handle it more personally, but still honest", "Recognise the pull of loyalty"]
+      ["Note the details: time, car, number plate if you saw it", "Tell your manager and the owner of the damaged car", "Consider that the older driver may not have noticed, and treat them with respect"],
+      ["The fair answer stays the same", "You might handle it more personally, for example by phoning them first, but still honestly", "Recognise the pull of loyalty and why you resist it"]
     ],
     "guide": {
-      "approach": ["Do the honest thing", "Be fair and kind to both people", "Show consistency"],
-      "pitfalls": ["Staying silent", "Assuming the older driver is malicious"]
+      "approach": ["Do the honest thing", "Be kind to both customers", "Show your principles are consistent"],
+      "pitfalls": ["Staying silent", "Assuming the older driver was being deliberately dishonest"]
     }
   },
   {
@@ -96,12 +96,12 @@
     "questions": ["What was the feedback and how did you initially react?", "What did you do with it?"],
     "competencies": ["self", "resilience", "comm"],
     "keyPoints": [
-      ["Honest initial reaction", "Why it was hard to hear", "Context"],
-      ["Reflected and asked for clarification", "Specific changes made", "Outcome"]
+      ["The specific feedback and who gave it", "Your honest first reaction, even if defensive", "Why it was hard to hear"],
+      ["You reflected and asked questions to understand it", "Specific changes you made", "What happened as a result"]
     ],
     "guide": {
       "approach": ["Be honest about your first reaction", "Show reflection", "Show change"],
-      "pitfalls": ["Claiming you always take criticism well", "No action"]
+      "pitfalls": ["Claiming you always take criticism well", "No action after the feedback"]
     }
   },
   {
@@ -111,12 +111,12 @@
     "questions": ["What would you say?", "How should you respond if they submit it anyway?"],
     "competencies": ["ethics", "comm", "equity"],
     "keyPoints": [
-      ["Tell them honestly it's misleading", "Point out risks: verification, losing the scholarship", "Help them describe real experience strongly"],
-      ["You've done your part by advising them", "Consider the unfairness to other applicants", "Weigh whether reporting is proportionate"]
+      ["Tell them honestly that it is misleading", "Point out the risks: hours may be checked, and the scholarship could be withdrawn", "Help them describe their real experience more strongly"],
+      ["You have done your part by advising them honestly", "It is unfair to other applicants, which you may weigh", "Decide whether reporting is proportionate, and avoid gossip either way"]
     ],
     "guide": {
-      "approach": ["Advise honestly but supportively", "Help them strengthen the truthful version", "Think through your options after"],
-      "pitfalls": ["Going along with 'everyone does it'", "Reporting them immediately"]
+      "approach": ["Advise honestly but supportively", "Help them strengthen the truthful version", "Think through your options afterwards"],
+      "pitfalls": ["Going along with 'everyone does it'", "Reporting them before talking to them"]
     }
   },
   {
@@ -126,12 +126,12 @@
     "questions": ["What are the arguments for and against?", "Is this the best way to improve young people's health? What else could work?"],
     "competencies": ["equity", "problem", "ethics"],
     "keyPoints": [
-      ["For: removes cost barrier; early care", "Against: cost; may not reach those with other barriers", "Opportunity cost"],
-      ["Youth-friendly services, mental health", "School-based clinics", "Targeting those most in need"]
+      ["For: cost stops many young people seeing a GP, and early care prevents bigger problems", "Against: it is expensive, and well-off families gain too", "Against: cost is not the only barrier; transport, appointment times and trust matter"],
+      ["Youth-friendly services, including mental health support", "Clinics in schools and universities", "Target free care at those most in need, and measure who actually uses it"]
     ],
     "guide": {
-      "approach": ["Present balanced arguments", "Recognise barriers beyond cost", "Suggest targeted alternatives"],
-      "pitfalls": ["Only considering cost", "Ignoring who misses out"]
+      "approach": ["Give balanced arguments", "Recognise barriers beyond cost", "Suggest targeted alternatives"],
+      "pitfalls": ["Only considering cost", "Ignoring who would still miss out"]
     }
   },
   {
@@ -141,12 +141,12 @@
     "questions": ["What would you do?", "How do you raise concerns about someone more senior?"],
     "competencies": ["ethics", "comm", "empathy"],
     "keyPoints": [
-      ["Children's wellbeing first", "Speak to the coach privately if safe", "Report to the club's welfare officer or committee"],
-      ["Use facts and specific examples", "Use the proper channels", "Be respectful but persistent"]
+      ["The children's wellbeing comes first; check on the child called useless", "If it feels safe, raise it with the coach privately", "Report it to the club's welfare officer or committee"],
+      ["Use specific, factual examples", "Go through the proper channels", "Stay respectful but keep going if nothing changes"]
     ],
     "guide": {
-      "approach": ["Protect the children", "Raise it via appropriate channels", "Stay professional"],
-      "pitfalls": ["Staying quiet because you're junior", "Confronting the coach in front of the children"]
+      "approach": ["Protect the children", "Raise it through the right channels", "Stay professional"],
+      "pitfalls": ["Staying quiet because you are junior", "Confronting the coach in front of the children"]
     }
   },
   {
@@ -156,12 +156,12 @@
     "questions": ["What was the situation and what did you learn about them?", "What did you learn about yourself?"],
     "competencies": ["equity", "self", "empathy"],
     "keyPoints": [
-      ["Specific situation", "What you learnt about their perspective", "How you adjusted"],
-      ["Assumptions you held", "How your view changed", "Application since"]
+      ["A specific situation", "What you learnt about their perspective, values or experiences", "How you adjusted how you worked or communicated"],
+      ["An assumption you held without realising", "How your view changed", "How you have applied this since"]
     ],
     "guide": {
       "approach": ["Show genuine curiosity", "Recognise your own assumptions", "Show learning in action"],
-      "pitfalls": ["Stereotyping in the description", "Making yourself the hero"]
+      "pitfalls": ["Stereotyping the person while describing them", "Making yourself the hero"]
     }
   },
   {
@@ -171,12 +171,12 @@
     "questions": ["What would you do?", "How do you apply rules fairly when circumstances differ?"],
     "competencies": ["equity", "problem", "comm"],
     "keyPoints": [
-      ["Check if the power cut is verifiable", "Consult the course coordinator", "Respond to the student promptly and kindly"],
-      ["Consistent process for exceptions", "Evidence-based", "Transparent"]
+      ["Reply promptly and kindly, acknowledging the stress", "Check whether there is evidence, such as a reported power cut in their area", "Take it to the course coordinator rather than deciding alone"],
+      ["Have a clear, consistent process for exceptions", "Decisions based on evidence, not on who asks", "Tell students how the process works"]
     ],
     "guide": {
-      "approach": ["Neither automatic zero nor automatic pass", "Check facts and process", "Treat all students consistently"],
-      "pitfalls": ["Making an exception just because they asked", "Rigidly applying zero"]
+      "approach": ["Neither an automatic zero nor an automatic pass", "Check facts and follow the process", "Treat all students consistently"],
+      "pitfalls": ["Making an exception just because they asked", "Rigidly giving zero without looking at the circumstances"]
     }
   },
   {
@@ -186,12 +186,12 @@
     "questions": ["What does this mean to you?", "Describe a time when really listening to someone changed the outcome."],
     "competencies": ["comm", "empathy", "self"],
     "keyPoints": [
-      ["Active listening vs waiting to talk", "Effects on relationships", "Examples"],
-      ["A real example", "What you heard that you'd have missed", "Outcome"]
+      ["Active listening means trying to understand, not waiting for your turn", "When we plan replies, we miss what really matters to the other person", "Be honest about your own habits"],
+      ["A real example", "What you heard that you would otherwise have missed", "How the outcome changed"]
     ],
     "guide": {
       "approach": ["Explain the idea simply", "Use a real example", "Reflect on your own habits"],
-      "pitfalls": ["Generic definition only", "An example with no change in outcome"]
+      "pitfalls": ["A definition only", "An example where nothing changed"]
     }
   },
   {
@@ -201,12 +201,12 @@
     "questions": ["What would you do?", "How can events be planned so cost doesn't exclude people?"],
     "competencies": ["equity", "empathy", "problem"],
     "keyPoints": [
-      ["Respect her privacy", "Discreetly let the teacher know there's a cost barrier without naming her, or ask her permission", "Look for hardship funds"],
-      ["Fundraising, sliding scale, cheaper options", "Ask about cost early and anonymously", "Normalise support"]
+      ["Respect her privacy and thank her for trusting you", "Ask her permission to tell the teacher, or tell the teacher there is a cost barrier without naming her", "Look into hardship funds or cheaper options"],
+      ["Fundraising, a pay-what-you-can option, or a cheaper trip", "Ask about cost early and anonymously", "Make support normal and discreet"]
     ],
     "guide": {
-      "approach": ["Protect dignity", "Find a practical solution", "Design for inclusion"],
-      "pitfalls": ["Telling the class", "Leaving her off without trying"]
+      "approach": ["Protect her dignity", "Find a practical solution", "Design future events for inclusion"],
+      "pitfalls": ["Telling the class", "Leaving her off the list without trying"]
     }
   },
   {
@@ -216,12 +216,12 @@
     "questions": ["What was causing the pressure and how did it affect you?", "What strategies did you use, and which worked best?"],
     "competencies": ["resilience", "self", "motivation"],
     "keyPoints": [
-      ["Specific situation", "Honest about impact", "Stakes"],
-      ["Concrete strategies: planning, support, rest", "What worked and what didn't", "What you'd use again"]
+      ["A specific situation and what was at stake", "Honest effects on sleep, mood or relationships", "What made it hard"],
+      ["Concrete strategies: planning, breaking tasks down, exercise, asking for help", "Which worked and which did not", "What you would use again"]
     ],
     "guide": {
-      "approach": ["Be specific and honest", "Name strategies", "Reflect on effectiveness"],
-      "pitfalls": ["Saying pressure doesn't affect you", "Only listing strategies with no example"]
+      "approach": ["Be specific and honest", "Name real strategies", "Judge which ones worked"],
+      "pitfalls": ["Saying pressure does not affect you", "Listing strategies with no example"]
     }
   },
   {
@@ -231,26 +231,26 @@
     "questions": ["What would you do?", "How can you support a colleague while keeping others safe?"],
     "competencies": ["ethics", "empathy", "comm"],
     "keyPoints": [
-      ["First aid for the cut", "Safety risk: tell the supervisor", "Speak to the colleague kindly about getting help"],
-      ["Employee assistance programmes", "Don't promise secrecy when safety is at risk", "Follow up with care"]
+      ["First aid for the cut", "Explain kindly that you cannot keep this secret, because safety is at risk", "Tell the supervisor and encourage your colleague to speak to them too"],
+      ["Point them to support such as an employee assistance programme", "Be honest rather than promising secrecy", "Check in with them afterwards and treat them with respect"]
     ],
     "guide": {
-      "approach": ["Address immediate safety", "Be honest that you can't keep it secret", "Show compassion"],
-      "pitfalls": ["Keeping the secret", "Reporting without any care for the person"]
+      "approach": ["Deal with the immediate safety issue", "Be honest that you cannot keep it secret", "Show compassion throughout"],
+      "pitfalls": ["Keeping the secret", "Reporting with no care for the person"]
     }
   },
   {
     "id": "ct37", "format": "typed", "kind": "policy", "status": "staging",
-    "title": "AI in healthcare",
+    "title": "AI reading X-rays",
     "scene": "A hospital wants to use an AI tool to read X-rays before a radiologist checks them, to reduce waiting times.",
     "questions": ["What are the benefits and risks?", "What safeguards would you want before it's used?"],
     "competencies": ["problem", "ethics", "equity"],
     "keyPoints": [
-      ["Benefits: speed, consistency", "Risks: errors, bias in training data, over-reliance", "Accountability"],
-      ["Testing on local populations", "Human oversight", "Patient consent and transparency"]
+      ["Benefits: faster results, flagging urgent cases first, and consistency", "Risks: missed findings, and staff trusting the tool too much", "Risk: if trained on data from other populations it may work less well for some groups"],
+      ["Test it on local patients and check accuracy for different groups", "Keep a radiologist responsible for every result", "Tell patients and keep auditing errors after launch"]
     ],
     "guide": {
-      "approach": ["Balanced view", "Identify bias risks for under-represented groups", "Practical safeguards"],
+      "approach": ["Give a balanced view", "Identify bias risks for under-represented groups", "Suggest practical safeguards"],
       "pitfalls": ["Uncritical enthusiasm", "Rejecting technology outright"]
     }
   },
@@ -261,12 +261,12 @@
     "questions": ["Who would you choose and why?", "How would you explain your decision to the student who missed out?"],
     "competencies": ["equity", "problem", "comm"],
     "keyPoints": [
-      ["Consider need, likely benefit and commitment", "Ask why the second student missed sessions", "Transparent criteria"],
-      ["Honest reasons", "Offer alternatives or a waitlist", "Kindness"]
+      ["Weigh need, likely benefit and commitment", "Find out why the second student missed sessions before deciding; there may be a fixable reason", "Use criteria you could explain openly"],
+      ["Give honest reasons in person", "Offer a waitlist or other help", "Be kind and encouraging"]
     ],
     "guide": {
-      "approach": ["Weigh need vs likely benefit", "Get more information before deciding", "Communicate respectfully"],
-      "pitfalls": ["Choosing without reasoning", "Assuming missed sessions mean lack of effort"]
+      "approach": ["Weigh need against likely benefit", "Get more information before deciding", "Communicate respectfully"],
+      "pitfalls": ["Choosing with no reasoning", "Assuming missed sessions mean laziness"]
     }
   },
   {
@@ -276,11 +276,11 @@
     "questions": ["What is it and why did you keep going?", "Was there a time you nearly gave up? What happened?"],
     "competencies": ["motivation", "resilience", "self"],
     "keyPoints": [
-      ["Specific commitment", "Personal reasons", "Duration and effort"],
-      ["A real low point", "What kept you going", "Learning"]
+      ["A specific long-term commitment", "Personal reasons it matters to you", "How long and how much effort"],
+      ["A real low point", "What kept you going: people, purpose or a change of approach", "What it taught you about yourself"]
     ],
     "guide": {
-      "approach": ["Show genuine, sustained commitment", "Be honest about the low point", "Link to who you are"],
+      "approach": ["Show genuine, sustained commitment", "Be honest about the low point", "Link it to who you are"],
       "pitfalls": ["A list of achievements", "No real difficulty"]
     }
   },
@@ -291,11 +291,11 @@
     "questions": ["What would you do?", "How should clinics explain waiting times to patients?"],
     "competencies": ["comm", "empathy", "problem"],
     "keyPoints": [
-      ["Calmly approach, acknowledge his frustration", "Explain triage simply if you can", "Support the receptionist; get a senior staff member"],
-      ["Clear signs about triage", "Regular updates on waits", "Apologise for long waits"]
+      ["Approach calmly and acknowledge his frustration about the wait", "Explain simply that the most urgent patients are seen first, if that is the case", "Support the receptionist and get a senior staff member"],
+      ["Clear signs explaining triage", "Regular updates on expected waits", "Apologise for long waits and check on people who have waited longest"]
     ],
     "guide": {
-      "approach": ["De-escalate with empathy", "Support staff", "Suggest system-level communication fixes"],
+      "approach": ["De-escalate with empathy", "Support staff", "Suggest clearer communication for everyone"],
       "pitfalls": ["Telling him to calm down", "Ignoring the receptionist"]
     }
   }

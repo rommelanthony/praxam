@@ -3,6 +3,12 @@
 import type { CasperAnswer, CasperFeedback } from '@/db/schema';
 import { COMPETENCIES, bandOf, type CompetencyKey, type Scenario } from './content';
 
+function strongExample(sc: Scenario): string {
+  const ex = sc.exemplars?.find((e) => e.level === 'strong');
+  if (!ex) return '';
+  return `ONE EXAMPLE OF A STRONG ANSWER (for calibration only; other approaches can score just as well):\n1: ${ex.answers[0]}\n2: ${ex.answers[1]}\n\n`;
+}
+
 export function buildPrompt(sc: Scenario, answers: CasperAnswer[]): string {
   const comps = sc.competencies
     .map((k) => {
@@ -33,7 +39,7 @@ ${sc.scene}
 
 ${qa}
 
-SCORE THESE ${sc.competencies.length} COMPETENCIES across both answers (integers 1-5; 3 = adequate, 5 = outstanding for an applicant):
+${strongExample(sc)}SCORE THESE ${sc.competencies.length} COMPETENCIES across both answers (integers 1-5; 3 = adequate, 5 = outstanding for an applicant):
 ${comps}
 Return ONLY JSON with exactly these keys:
 {"scores":{${sc.competencies.map((k) => `"${k}":n`).join(',')}},"summary":"2 sentences","per_question":[{"good":"one thing done well in answer 1","fix":"the most important gap in answer 1","try_instead":"a concrete better sentence they could have written or said"},{"good":"...","fix":"...","try_instead":"..."}],"strengths":["2 specific strengths"],"missed_points":["important points not covered"],"model_outline":[["3-4 short bullets for a strong answer to question 1"],["3-4 short bullets for question 2"]]}

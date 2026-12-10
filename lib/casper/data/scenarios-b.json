@@ -6,12 +6,12 @@
     "questions": ["Describe a time you failed at something important to you. What happened?", "What did you do afterwards, and how has it changed how you approach challenges?"],
     "competencies": ["resilience", "self", "motivation"],
     "keyPoints": [
-      ["A specific, genuine failure, not a disguised strength", "Your role in what went wrong", "How it felt"],
-      ["Concrete steps you took to recover", "What you learnt", "Evidence you have applied it since"]
+      ["Choose a real failure with stakes for you, not a disguised strength", "Say plainly what your own part in the outcome was", "Be honest about how it felt at the time"],
+      ["Name the concrete steps you took to recover, such as asking for feedback or changing your preparation", "State the specific lesson, not a general one like 'never give up'", "Give one example of applying that lesson since"]
     ],
     "guide": {
-      "approach": ["Pick a real setback with stakes", "Own your part honestly", "Show a clear before-and-after change in behaviour"],
-      "pitfalls": ["'I work too hard' style answers", "Blaming others for the failure"]
+      "approach": ["Pick a setback that genuinely mattered to you", "Own your part without beating yourself up or blaming others", "Show a clear before-and-after change in what you do"],
+      "pitfalls": ["'I failed because I worked too hard' style answers", "Blaming a teacher, coach or bad luck for the whole outcome"]
     }
   },
   {
@@ -21,12 +21,12 @@
     "questions": ["Do you agree with this statement? Explain your reasoning.", "Describe a situation where being honest and being kind seemed to conflict. What did you do?"],
     "competencies": ["ethics", "empathy", "self"],
     "keyPoints": [
-      ["Kindness and honesty usually work together: honesty can be delivered kindly", "Situations where dishonesty causes later harm", "Possible exceptions, e.g. withholding non-essential hurtful details"],
-      ["A real example", "How you balanced the two", "What you would do the same or differently"]
+      ["Kindness and honesty usually work together: how and when you say something matters", "Dishonesty that spares feelings now can cause harm later, for example a poor decision based on false reassurance", "Possible exception: leaving out a hurtful detail that helps no one, without saying anything false"],
+      ["A specific moment when someone asked for your honest view", "How you delivered the truth kindly: privately, with something positive, with an offer of help", "What happened and what you would repeat or change"]
     ],
     "guide": {
-      "approach": ["Avoid a simple yes or no; explore the tension", "Show that how you say something matters", "Use a specific personal example with reflection"],
-      "pitfalls": ["Arguing lying is fine if it spares feelings", "No real example"]
+      "approach": ["Avoid a flat yes or no; explore the tension", "Show that delivery is how honesty becomes kind", "Use a real example and reflect on its effect"],
+      "pitfalls": ["Arguing lying is fine whenever it spares feelings", "A hypothetical instead of a real example"]
     }
   },
   {
@@ -36,12 +36,12 @@
     "questions": ["What would you do?", "Why might Rachel have behaved this way?"],
     "competencies": ["comm", "collab", "empathy"],
     "keyPoints": [
-      ["Talk to Rachel privately first and calmly", "Explain how it felt and agree how to share credit in future", "If it continues, raise it with the manager using facts"],
-      ["Pressure for promotion or insecurity", "She may not realise how it came across", "Avoid assuming bad intent"]
+      ["Speak to Rachel privately and calmly first, using 'I' statements about how it came across", "Agree how you will present shared work in future, for example both names on the document", "If it keeps happening, raise it with the manager using facts such as drafts and emails, not accusations"],
+      ["Pressure to stand out, perhaps for a promotion", "She may genuinely see her contribution as larger, or not realise how it sounded", "Insecurity or habit; assume good faith until you have spoken"]
     ],
     "guide": {
-      "approach": ["Go to the person first, privately", "Focus on the future working relationship", "Consider several reasons for her behaviour"],
-      "pitfalls": ["Publicly correcting Rachel", "Assuming she is deliberately dishonest"]
+      "approach": ["Go to the person first, privately", "Focus on fixing the working relationship, not winning", "Offer several possible reasons before judging"],
+      "pitfalls": ["Correcting Rachel publicly in the next meeting", "Assuming she is deliberately dishonest"]
     }
   },
   {
@@ -51,12 +51,12 @@
     "questions": ["What are the arguments for and against this policy?", "Who might be unfairly affected, and how could that be reduced?"],
     "competencies": ["equity", "problem", "ethics"],
     "keyPoints": [
-      ["For: may reduce consumption and obesity; funds healthier food", "Against: regressive, hits low-income families most; restricts choice", "Evidence and how you'd measure success"],
-      ["Low-income households and remote communities with fewer options", "Use revenue to subsidise healthy food in those communities", "Consult affected groups"]
+      ["For: higher prices may cut consumption of foods linked to obesity, tooth decay and diabetes", "For: the revenue goes straight to children's nutrition", "Against: it takes a bigger share of income from poorer families, and some see it as limiting personal choice"],
+      ["Low-income households, and rural or remote communities where healthy food is expensive or hard to find", "Spend the revenue first in the communities that pay most of the tax", "Pair it with lower prices for healthy food and consult affected communities"]
     ],
     "guide": {
-      "approach": ["Present both sides fairly", "Identify who carries the cost", "Offer practical ways to make it fairer"],
-      "pitfalls": ["One-sided answer", "Ignoring equity"]
+      "approach": ["Give both sides fairly", "Identify exactly who carries the cost", "Offer practical ways to make it fairer and say how you would judge success"],
+      "pitfalls": ["A one-sided answer", "Ignoring the effect on low-income families"]
     }
   },
   {
@@ -66,12 +66,12 @@
     "questions": ["What would you say to your brother?", "Would you tell anyone else? Explain why or why not."],
     "competencies": ["ethics", "comm", "problem"],
     "keyPoints": [
-      ["Explain the risks to him and the unfairness to others", "Encourage him not to use them", "Listen to why he feels pressured"],
-      ["The school may need to know to keep the test fair", "Encourage him to tell the teacher himself or anonymously", "Consider parents' role"]
+      ["Ask how he feels about it and why he is tempted, without lecturing", "Explain the risks to him: being caught, a cancelled test, and not learning the maths he will need", "Encourage him to delete them and offer to help him study tonight"],
+      ["The test is unfair to students who did not see the answers, so the school may need to know", "The best option is for him or a group of students to tell the teacher, possibly anonymously", "Consider involving your parents if he will not act"]
     ],
     "guide": {
-      "approach": ["Speak to him as a sibling, not a judge", "Think about fairness for the whole class", "Suggest the least harmful way to alert the school"],
-      "pitfalls": ["Ignoring it because 'everyone has them'", "Reporting him to the school without talking to him"]
+      "approach": ["Speak as a supportive sibling, not a judge", "Think about fairness for the whole class", "Choose the least harmful way to alert the school"],
+      "pitfalls": ["Ignoring it because 'everyone has them'", "Reporting him without talking to him first"]
     }
   },
   {
@@ -81,27 +81,27 @@
     "questions": ["What was the decision and why did you disagree?", "How did you respond, and what did you learn?"],
     "competencies": ["comm", "self", "collab"],
     "keyPoints": [
-      ["A specific decision", "Your reasons, and any reasons for the decision you understood later", "Your feelings"],
-      ["Raised it respectfully through the right channel", "Accepted the outcome or helped improve it", "What you'd do again"]
+      ["Name the decision and who made it", "Give your reasons, and any reasons for the decision you only understood later", "Show you can separate your feelings from the facts"],
+      ["You raised it respectfully, at the right time, through the right person", "You accepted the outcome or helped improve it, and did not undermine it", "A clear lesson about disagreeing well"]
     ],
     "guide": {
-      "approach": ["Show you can disagree respectfully", "Acknowledge the decision-maker's perspective", "Show learning"],
-      "pitfalls": ["Portraying the authority figure as foolish", "Undermining the decision behind their back"]
+      "approach": ["Show you can disagree respectfully", "Acknowledge the decision-maker's view and constraints", "Finish with a specific lesson"],
+      "pitfalls": ["Portraying the person in charge as foolish", "Describing undermining the decision behind their back"]
     }
   },
   {
     "id": "ct07", "format": "typed", "kind": "interpersonal", "status": "staging",
-    "title": "Pharmacy queue",
-    "scene": "You work at a pharmacy. A regular customer, who is visibly distressed, asks for an early refill of her strong pain medication. She says she lost her last packet. Your pharmacist manager is on lunch, and policy says early refills need pharmacist approval.",
+    "title": "Pharmacy request",
+    "scene": "You work as a pharmacy assistant. A regular customer, who is visibly distressed, asks for an early refill of her strong pain medication. She says she lost her last packet. Your pharmacist manager is on lunch, and policy says early refills need pharmacist approval.",
     "questions": ["How would you handle this?", "How do you balance compassion with following rules?"],
     "competencies": ["ethics", "empathy", "problem"],
     "keyPoints": [
-      ["Acknowledge her distress and pain", "Explain you can't approve it yourself and why", "Contact the pharmacist or ask her to wait; check she's safe in the meantime"],
-      ["Rules often protect people, including from risks of misuse", "Compassion means finding the fastest legitimate path", "Escalate when the rule causes harm"]
+      ["Acknowledge her pain and distress, and find somewhere private to talk", "Explain kindly that you cannot approve it yourself and why the rule exists", "Phone the pharmacist straight away or ask her to wait; if she seems very unwell, help her get medical care"],
+      ["Rules on strong medicines protect patients, including from risks of misuse and overdose", "Compassion means finding the fastest legitimate route, not bypassing it", "If a rule is causing real harm, raise it with the people who can change it"]
     ],
     "guide": {
-      "approach": ["Stay within your role", "Show real care and act fast", "Explain the purpose of the rule"],
-      "pitfalls": ["Giving the medication to be kind", "Refusing coldly"]
+      "approach": ["Stay within your role", "Show real care and act quickly", "Explain the purpose behind the rule"],
+      "pitfalls": ["Handing over the medication to be kind", "A cold refusal that leaves her with nothing"]
     }
   },
   {
@@ -111,12 +111,12 @@
     "questions": ["Do you agree? Explain your view.", "Describe a time you led others. What did you find hardest?"],
     "competencies": ["self", "collab", "motivation"],
     "keyPoints": [
-      ["Some traits help, but leadership skills can be learnt", "Examples of skills: listening, delegating, decision-making", "Different leadership styles"],
-      ["A real example with a challenge", "How you handled the challenge", "What you'd do differently"]
+      ["Some traits such as confidence may come more naturally, but most leadership skills can be learnt", "Examples of learnable skills: listening, delegating, giving feedback, making decisions under pressure", "Good leadership often looks different in different people"],
+      ["A real situation where others depended on you", "The hardest part, such as a quiet member, conflict or your own habit of doing everything yourself", "What you did about it and what you would do differently"]
     ],
     "guide": {
-      "approach": ["Take a nuanced position", "Use a real leadership moment", "Show self-awareness about your weaknesses as a leader"],
-      "pitfalls": ["Only listing achievements", "Agreeing completely with no nuance"]
+      "approach": ["Take a nuanced position", "Use a real leadership moment, not a title", "Be honest about your weakness as a leader"],
+      "pitfalls": ["Listing positions held with no detail", "Saying nothing was hard"]
     }
   },
   {
@@ -126,12 +126,12 @@
     "questions": ["What would you do on the day?", "How would you improve turnout for the next event?"],
     "competencies": ["problem", "resilience", "collab"],
     "keyPoints": [
-      ["Thank those who came; adjust scope to what is realistic", "Give the parent a child-friendly task", "Stay positive"],
-      ["Reminders, clear times, flexible roles", "Ask no-shows for feedback without blame", "Partner with schools or clubs"]
+      ["Thank the people who came and keep the mood positive", "Shrink the goal to what three people can do well, such as one stretch of beach", "Give the parent a safe, child-friendly task that fits an hour"],
+      ["Send reminders the day before with clear times and what to bring", "Ask those who did not come what got in the way, without blame", "Partner with schools, clubs or workplaces, and offer flexible time slots"]
     ],
     "guide": {
-      "approach": ["Adapt calmly to what you have", "Value the people who came", "Improve the system rather than blame"],
-      "pitfalls": ["Cancelling or complaining", "Shaming no-shows"]
+      "approach": ["Adapt calmly to the people you have", "Value those who came", "Fix the system rather than blame individuals"],
+      "pitfalls": ["Cancelling or complaining on the day", "Shaming the no-shows"]
     }
   },
   {
@@ -141,12 +141,12 @@
     "questions": ["Is this a good policy? Explain your reasoning.", "How should the school handle a student who needs their phone for a medical reason?"],
     "competencies": ["problem", "equity", "comm"],
     "keyPoints": [
-      ["For: focus, less cyberbullying, more face-to-face time", "Against: safety contact with family, learning tools", "Evidence matters"],
-      ["Medical exemptions, e.g. glucose monitoring apps", "Discreet process to protect privacy", "Clear plan agreed with family"]
+      ["For: better focus in class, less cyberbullying during school, more face-to-face time at breaks", "Against: families may need to reach students, and phones can be learning tools", "A good answer weighs these and may suggest a middle ground, such as phones away in class only"],
+      ["Make a clear exemption, for example for a diabetes glucose-monitoring app", "Agree a plan with the student, family and school nurse", "Keep it discreet so the student is not singled out"]
     ],
     "guide": {
-      "approach": ["Weigh benefits and harms", "Make exceptions for genuine need", "Protect the student's privacy"],
-      "pitfalls": ["Absolute views with no exceptions", "Ignoring the medical case"]
+      "approach": ["Weigh benefits and harms", "Build in exceptions for genuine need", "Protect the student's privacy"],
+      "pitfalls": ["An absolute view with no exceptions", "Ignoring the medical case"]
     }
   },
   {
@@ -156,12 +156,12 @@
     "questions": ["Why do you want to work in a helping profession? Be specific to you.", "What parts of the job do you expect to find hardest?"],
     "competencies": ["motivation", "self", "empathy"],
     "keyPoints": [
-      ["A specific experience that shaped your interest", "Why this profession rather than another helping role", "What you've done to test the interest"],
-      ["Realistic difficulties: long hours, distress, uncertainty", "How you'd cope", "Honesty about your limits"]
+      ["A specific experience that shaped your interest", "Why this profession rather than another helping role, such as teaching or social work", "What you have done to test the interest, such as volunteering or talking to people in the job"],
+      ["Realistic difficulties: long hours, seeing distress, uncertainty, mistakes", "How you would cope: support, debriefing, looking after your own health", "Honesty about your own limits"]
     ],
     "guide": {
-      "approach": ["Avoid clichés; tell your own story", "Show you've tested the interest", "Be realistic about the hard parts"],
-      "pitfalls": ["'I want to help people' with nothing specific", "Saying nothing will be hard"]
+      "approach": ["Tell your own story, not a cliché", "Show you have tested the interest", "Be realistic about the hard parts and how you would cope"],
+      "pitfalls": ["'I want to help people' with nothing specific", "Claiming nothing about the job will be hard"]
     }
   },
   {
@@ -171,12 +171,12 @@
     "questions": ["What, if anything, would you do?", "How would you make sure your concern is fair to the teacher?"],
     "competencies": ["equity", "comm", "problem"],
     "keyPoints": [
-      ["Gather evidence: compare marked work fairly", "Ask the teacher for feedback on your marks first", "Raise with the head of department if a pattern remains"],
-      ["Avoid gossip and assumptions", "Give the teacher a chance to explain", "Focus on the process, not the person"]
+      ["Check the facts first: compare marked work against the marking guide, not just grades", "Ask the teacher for feedback on your own marks", "If a pattern remains, raise it with the head of department or dean"],
+      ["Do not spread the rumour or gossip about it", "Give the teacher a fair chance to explain the marking", "Talk about the process and evidence, not the teacher's character"]
     ],
     "guide": {
-      "approach": ["Check facts before acting", "Use the proper channels in order", "Be fair to the person you're concerned about"],
-      "pitfalls": ["Spreading the rumour", "Accusing the teacher directly"]
+      "approach": ["Check facts before acting", "Use the proper channels in order", "Be fair to the person you are worried about"],
+      "pitfalls": ["Spreading the rumour further", "Accusing the teacher directly in class"]
     }
   },
   {
@@ -186,12 +186,12 @@
     "questions": ["What would you do with the tickets?", "Why do workplaces have rules about gifts?"],
     "competencies": ["ethics", "comm", "self"],
     "keyPoints": [
-      ["Politely decline or return them", "Check and follow the gift policy; declare it to your manager", "Thank them without causing offence"],
-      ["Avoid conflicts of interest or the appearance of one", "Fairness to other applicants", "Public trust"]
+      ["Politely decline and return the tickets, thanking them for the thought", "Check the gift policy and tell your manager, even though you returned them", "Keep processing the application exactly as normal"],
+      ["Gifts can create a conflict of interest, or look like one", "Every applicant deserves the same treatment", "Public trust in the council depends on decisions not being bought"]
     ],
     "guide": {
-      "approach": ["Decline gracefully", "Be transparent with your manager", "Explain why perception matters"],
-      "pitfalls": ["Keeping them because it's small", "Accusing the business owner of bribery"]
+      "approach": ["Decline gracefully", "Be open with your manager", "Explain why appearances matter, not just intentions"],
+      "pitfalls": ["Keeping them because they are small", "Accusing the business owner of bribery"]
     }
   },
   {
@@ -201,12 +201,12 @@
     "questions": ["What does this statement mean to you?", "Give an example where treating people the same would be unfair."],
     "competencies": ["equity", "empathy", "problem"],
     "keyPoints": [
-      ["Equality vs equity", "Needs differ due to circumstances", "Limits: how to decide who needs what"],
-      ["Example: wheelchair access, extra tutoring, rural health services", "Why sameness fails here", "How you'd allocate fairly"]
+      ["Equality gives everyone the same; equity gives people what they need to reach a fair outcome", "People start from different places because of health, money, language or where they live", "A limit: deciding who needs what must itself be fair and transparent"],
+      ["A concrete example such as ramps for wheelchair users, extra reading time for a student with dyslexia, or mobile clinics for rural towns", "Why the same treatment would fail those people", "How you would decide fairly who gets extra support"]
     ],
     "guide": {
-      "approach": ["Explain the equality and equity distinction clearly", "Use a concrete example", "Consider the challenges of applying it"],
-      "pitfalls": ["Abstract with no example", "Ignoring practical limits"]
+      "approach": ["Explain equality versus equity clearly", "Use a concrete example", "Acknowledge the practical difficulty of applying it"],
+      "pitfalls": ["Staying abstract with no example", "Ignoring limited resources"]
     }
   },
   {
@@ -216,27 +216,27 @@
     "questions": ["What would you do?", "If speaking to them doesn't work, what next?"],
     "competencies": ["comm", "problem", "empathy"],
     "keyPoints": [
-      ["Introduce yourself and raise it in a friendly way at a calm time", "Explain your situation and suggest a compromise", "Assume good faith"],
-      ["Write a note, involve the landlord or body corporate", "Council noise control as a last resort", "Keep records"]
+      ["Introduce yourself at a calm time, not mid-party", "Explain your situation and ask for something specific, such as quiet after 11 on weeknights", "Assume they may not realise how far the noise carries"],
+      ["Follow up with a friendly note, then involve the landlord or body corporate", "Council noise control as a later step", "Keep a simple record of dates and times"]
     ],
     "guide": {
-      "approach": ["Start with direct, friendly conversation", "Seek a compromise", "Escalate in proportion"],
-      "pitfalls": ["Calling noise control first", "Being passive-aggressive"]
+      "approach": ["Start with a direct, friendly conversation", "Ask for a specific compromise", "Escalate in proportion"],
+      "pitfalls": ["Calling noise control without ever talking to them", "Passive-aggressive notes"]
     }
   },
   {
     "id": "ct16", "format": "typed", "kind": "personal", "status": "staging",
     "title": "Changing your mind",
-    "scene": "Think of a belief or opinion you held strongly that you later changed.",
+    "scene": "Think about a belief or opinion you held strongly that you later changed.",
     "questions": ["What was it, and what changed your mind?", "Why is it important to be open to changing your views?"],
     "competencies": ["self", "comm", "equity"],
     "keyPoints": [
-      ["A specific belief", "What evidence or experience changed it", "How it felt"],
-      ["Learning and growth", "Working with people who differ", "Better decisions"]
+      ["A specific belief that mattered to you", "What changed it: a person, an experience or evidence", "How it felt to admit you had been wrong"],
+      ["You make better decisions when new evidence can change them", "It helps you work with people who see things differently", "In healthcare, guidelines and evidence change, so professionals must update their views"]
     ],
     "guide": {
       "approach": ["Choose a real, meaningful example", "Show the process of reflection", "Link openness to working with others"],
-      "pitfalls": ["A trivial example", "Claiming you've never changed your mind"]
+      "pitfalls": ["A trivial example such as a favourite food", "Claiming you never change your mind"]
     }
   },
   {
@@ -246,11 +246,11 @@
     "questions": ["What would you do?", "How would you speak to your colleague about it?"],
     "competencies": ["ethics", "comm", "collab"],
     "keyPoints": [
-      ["Resident safety first: check on them and report the missed dose to the nurse or manager", "Follow incident procedures", "Don't cover it up"],
-      ["Speak privately and without blame", "Focus on what happened and how to prevent it", "Support them through the process"]
+      ["Resident first: check how they are and tell the nurse or manager about the missed dose now", "Follow the incident reporting process", "Do not give the dose yourself or hide it"],
+      ["Speak to your friend privately and without blame", "Focus on what happened and how to prevent it, such as a sign-off sheet", "Support them through the process"]
     ],
     "guide": {
-      "approach": ["Prioritise the resident", "Be honest even with a friend", "Support the colleague"],
+      "approach": ["Put the resident's safety first", "Be honest even when it involves a friend", "Support your colleague rather than shame them"],
       "pitfalls": ["Hiding it to protect your friend", "Blaming your friend harshly"]
     }
   },
@@ -261,12 +261,12 @@
     "questions": ["What are the ethical arguments for and against opt-out?", "How should the change respect different cultural and religious beliefs?"],
     "competencies": ["ethics", "equity", "comm"],
     "keyPoints": [
-      ["For: more donors, saves lives", "Against: consent concerns, trust, whānau role", "Evidence suggests effect varies"],
-      ["Consult communities, including Māori and Pacific", "Clear and easy opt-out process", "Families' role in decision-making"]
+      ["For: more organs could be available, saving lives, and many people support donation but never register", "Against: silence is not the same as consent, and it could damage trust if people feel their body was taken", "Families' role: in practice families are usually still asked, which affects how much difference it makes"],
+      ["Consult communities early, including Māori, Pacific and faith groups, about views on the body and death", "Make opting out easy, well publicised and available in many languages", "Keep families involved in decisions at the time of death"]
     ],
     "guide": {
-      "approach": ["Weigh autonomy against benefit", "Recognise cultural views on the body", "Show how to implement respectfully"],
-      "pitfalls": ["Ignoring consent", "Treating all cultures as the same"]
+      "approach": ["Weigh autonomy and consent against benefit", "Recognise cultural and religious views on the body", "Show how to introduce it respectfully"],
+      "pitfalls": ["Ignoring consent", "Treating all cultures and faiths as having one view"]
     }
   },
   {
@@ -276,12 +276,12 @@
     "questions": ["What would you do?", "How do you decide what to prioritise when you have too much on?"],
     "competencies": ["self", "resilience", "comm"],
     "keyPoints": [
-      ["Honestly assess capacity", "Politely decline or offer a smaller role", "Suggest someone else who could lead"],
-      ["Priorities based on values and commitments", "Planning tools", "Asking for help"]
+      ["Be honest with yourself and the council about your capacity", "Decline, or offer a smaller role such as advising someone else who leads", "Suggest who else could lead and offer a handover"],
+      ["Rank commitments by your values and what others depend on", "Use a simple plan: a weekly schedule, deadlines first", "Ask for help early, from teachers, family or your employer"]
     ],
     "guide": {
-      "approach": ["Show self-awareness about limits", "Say no constructively", "Describe a real method of prioritising"],
-      "pitfalls": ["Saying yes to everything", "Quitting commitments without notice"]
+      "approach": ["Show self-awareness about your limits", "Say no constructively", "Describe a real method you use to prioritise"],
+      "pitfalls": ["Saying yes to everything", "Quitting other commitments without notice"]
     }
   },
   {
@@ -291,8 +291,8 @@
     "questions": ["What would you do?", "How should a team support someone who may be struggling with their health?"],
     "competencies": ["empathy", "collab", "ethics"],
     "keyPoints": [
-      ["Stop the jokes; don't spread the rumour", "Check on Isla privately and gently", "Tell the coach or a trusted adult if worried about her health"],
-      ["Privacy and dignity", "Inclusive team culture", "Professional support, not team diagnosis"]
+      ["Ask teammates to stop the jokes, and do not repeat the rumour", "Check on Isla privately and gently, about how she is in general rather than the rumour", "Tell the coach or a trusted adult if you are worried about her health"],
+      ["Protect her privacy and dignity", "Build a team culture where people can say they are struggling", "Leave diagnosis to professionals; the team's role is kindness and inclusion"]
     ],
     "guide": {
       "approach": ["Protect Isla's dignity", "Act on the jokes", "Get the right adults involved"],

@@ -5,7 +5,7 @@
 // Results stay in this browser (localStorage).
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { wpm } from '@/lib/casper/content';
+import { wpm } from '@/lib/casper/format';
 
 const PASSAGES = [
   'I would start by speaking with my teammate privately, because I do not yet know why the work was late. There may be a reason I cannot see, such as illness or family pressure. I would ask how they are going, explain how the delay affects the group, and offer to help plan the remaining tasks so we can still meet the deadline together.',
