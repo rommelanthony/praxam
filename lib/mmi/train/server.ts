@@ -87,3 +87,38 @@ export async function countStories(userId: string): Promise<number> {
   const rows = await db.select({ id: schema.mmiStories.id }).from(schema.mmiStories).where(eq(schema.mmiStories.userId, userId));
   return rows.length;
 }
+
+/** Rows for the progress page: recent station responses (AI and self marks), drill rounds and stories. */
+export async function progressRows(userId: string) {
+  const responses = await db
+    .select({ id: schema.mmiResponses.id, stationId: schema.mmiResponses.stationId, aiFeedback: schema.mmiResponses.aiFeedback, createdAt: schema.mmiResponses.createdAt })
+    .from(schema.mmiResponses)
+    .where(eq(schema.mmiResponses.userId, userId))
+    .orderBy(desc(schema.mmiResponses.createdAt))
+    .limit(60);
+  const ids = responses.map((r) => r.id);
+  const marks = ids.length
+    ? await db
+        .select({ responseId: schema.mmiMarks.responseId, scores: schema.mmiMarks.scores })
+        .from(schema.mmiMarks)
+        .where(and(inArray(schema.mmiMarks.responseId, ids), eq(schema.mmiMarks.markerId, userId), eq(schema.mmiMarks.markerType, 'self')))
+    : [];
+  const selfBy = new Map(marks.map((m) => [m.responseId, m.scores]));
+  const drills = await db
+    .select({ drill: schema.mmiDrillAttempts.drill, correct: schema.mmiDrillAttempts.correct, total: schema.mmiDrillAttempts.total, createdAt: schema.mmiDrillAttempts.createdAt })
+    .from(schema.mmiDrillAttempts)
+    .where(eq(schema.mmiDrillAttempts.userId, userId))
+    .orderBy(desc(schema.mmiDrillAttempts.createdAt))
+    .limit(300);
+  const stories = await db.select({ attributes: schema.mmiStories.attributes }).from(schema.mmiStories).where(eq(schema.mmiStories.userId, userId));
+  return {
+    responses: responses.map((r) => ({
+      stationId: r.stationId,
+      aiScores: r.aiFeedback && !r.aiFeedback.error ? r.aiFeedback.scores : null,
+      selfScores: selfBy.get(r.id) ?? null,
+      createdAt: r.createdAt,
+    })),
+    drills,
+    stories,
+  };
+}
