@@ -146,6 +146,8 @@ export function buildRound(drill: DrillKey, bank: Bank, opts: { staging: boolean
     }));
   }
 
+  if (drill === 'personal') return []; // built from the user's story bank on the drill page
+
   if (drill === 'ladder') {
     // One station per round: the ladder itself is the round.
     const pool = ladderStations(bank).map((x) => ({ id: x.st.id, ...x }));
@@ -204,7 +206,7 @@ export type GradedAnswer = { itemId: string; choice: string | number | string[] 
  * index (0 = best rewrite).
  */
 export function gradeRound(drill: DrillKey, bank: Bank, answers: RawAnswer[]): { graded: GradedAnswer[]; correct: number; total: number } | null {
-  if (drill === 'ladder') return null; // AI-marked; saved by /api/mmi/drills/ai
+  if (drill === 'ladder' || drill === 'personal') return null; // AI-marked; saved by /api/mmi/drills/ai
   if (!Array.isArray(answers) || answers.length < 1 || answers.length > ITEMS_PER_ROUND) return null;
   const graded: GradedAnswer[] = [];
   for (const a of answers) {

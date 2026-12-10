@@ -77,3 +77,13 @@ export async function aiCallsToday(userId: string): Promise<number> {
     .where(and(eq(schema.mmiAiCalls.userId, userId), gte(schema.mmiAiCalls.createdAt, since)));
   return rows.length;
 }
+
+/** The user's story bank, newest first. */
+export async function listStories(userId: string) {
+  return db.select().from(schema.mmiStories).where(eq(schema.mmiStories.userId, userId)).orderBy(desc(schema.mmiStories.updatedAt));
+}
+
+export async function countStories(userId: string): Promise<number> {
+  const rows = await db.select({ id: schema.mmiStories.id }).from(schema.mmiStories).where(eq(schema.mmiStories.userId, userId));
+  return rows.length;
+}

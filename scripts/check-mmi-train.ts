@@ -7,7 +7,8 @@ import { FRAMEWORKS } from '../lib/mmi/frameworks';
 
 // Every framework's steps have unique keys.
 for (const f of Object.values(FRAMEWORKS)) assert.equal(new Set(f.steps.map((s) => s.key)).size, f.steps.length, `${f.key} step keys unique`);
-import { cleanLadder, cleanOpening, cleanUnpack, ladderPrompt } from '../lib/mmi/train/prompts';
+import { cleanLadder, cleanOpening, cleanPersonal, cleanTighten, cleanUnpack, ladderPrompt } from '../lib/mmi/train/prompts';
+import { ATTRIBUTE_KEYS, cleanStory, missingParts, PERSONAL_PROMPTS } from '../lib/mmi/train/stories';
 import { deliveryStats } from '../lib/mmi/delivery';
 import pairs from '../lib/mmi/train/pairs.json';
 import lines from '../lib/mmi/train/lines.json';
@@ -46,7 +47,7 @@ for (const edition of ['nz', 'au'] as Edition[]) {
     assert(it.probes.length >= 2 && it.probes.length <= 3, `${edition} ladder ${it.id} has 2-3 follow-ups`);
     assert.equal(gradeRound('ladder', bank, [{ itemId: it.id, choice: null }]), null, 'ladder not self-graded');
   }
-  for (const d of DRILLS.filter((x) => x.key !== 'ladder')) {
+  for (const d of DRILLS.filter((x) => x.key !== 'ladder' && x.key !== 'personal')) {
     for (let r = 0; r < 20; r++) {
       const items = buildRound(d.key, bank, { staging: true, recent: new Set() });
       assert.equal(items.length, ITEMS_PER_ROUND, `${edition} ${d.key} round size`);
@@ -87,4 +88,20 @@ const nz = getBank('nz', { staging: true });
 const lst = ladderStations(nz)[0].st;
 const lp = ladderPrompt(nz, lst, [{ q: lst.question, a: 'answer """ end', usedS: 50, allowedS: 90 }]);
 assert(!lp.includes('answer """ end'), 'student text cannot close the quote block');
+// Story bank.
+const valid = new Set<string>(ATTRIBUTE_KEYS);
+assert.equal(ATTRIBUTE_KEYS.length, 8);
+for (const k of ATTRIBUTE_KEYS) assert(PERSONAL_PROMPTS[k].length >= 2, `personal prompts for ${k}`);
+assert.equal(cleanStory({ title: '  ' }, valid), null, 'title required');
+const cs = cleanStory({ title: 'Club', action: 'x'.repeat(5000), attributes: ['comm', 'team', 'nope', 'comm', 'flex', 'ethics'] }, valid)!;
+assert.equal(cs.action.length, 800);
+assert.deepEqual(cs.attributes, ['comm', 'team', 'flex']);
+assert.deepEqual(missingParts(cs), ['situation', 'result', 'reflection']);
+assert.throws(() => cleanTighten({ notes: [] }));
+const tg = cleanTighten({ spoken: 'S', missing: ['reflection', 'bogus'], notes: ['a', 2, 'b', 'c', 'd'] });
+assert.deepEqual(tg.missing, ['reflection']);
+assert.equal(tg.notes.length, 3);
+const pa = cleanPersonal({ fits: true, parts: { action: true }, reflection: 'deep', comment: 'c' });
+assert(pa.fits && pa.parts.action && !pa.parts.situation && pa.reflection === 'generic');
+assert.throws(() => cleanPersonal({}));
 console.log('mmi train checks passed');
