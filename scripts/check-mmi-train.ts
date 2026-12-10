@@ -1,8 +1,12 @@
 // Sanity checks for MMI Train content and grading. Run: npx tsx scripts/check-mmi-train.ts
 import assert from 'node:assert/strict';
 import { getBank, type Edition } from '../lib/mmi/content';
-import { buildRound, gradeRound, type DrillItem } from '../lib/mmi/train/items';
+import { buildRound, gradeRound, type DrillItem, type RawAnswer } from '../lib/mmi/train/items';
 import { DRILLS, ITEMS_PER_ROUND, stationType } from '../lib/mmi/train/types';
+import { FRAMEWORKS } from '../lib/mmi/frameworks';
+
+// Every framework's steps have unique keys.
+for (const f of Object.values(FRAMEWORKS)) assert.equal(new Set(f.steps.map((s) => s.key)).size, f.steps.length, `${f.key} step keys unique`);
 import { deliveryStats } from '../lib/mmi/delivery';
 import pairs from '../lib/mmi/train/pairs.json';
 import lines from '../lib/mmi/train/lines.json';
@@ -13,9 +17,16 @@ assert(ids(lines.items), 'line ids unique');
 for (const p of pairs.items) assert(p.tag in pairs.tags && (p.better === 'a' || p.better === 'b'), `pair ${p.id}`);
 for (const l of lines.items) assert(l.flaw in lines.flaws && l.options.length === 3, `line ${l.id}`);
 
-function perfect(it: DrillItem) {
+// Answer-length cue: the right answer must not be predictably the longest.
+const longestBest = lines.items.filter((l) => l.options[0].length === Math.max(...l.options.map((o) => o.length))).length;
+assert(longestBest / lines.items.length <= 0.4, `fix-the-line: best rewrite is longest in ${longestBest}/${lines.items.length}`);
+const longerBetter = pairs.items.filter((p) => (p.better === 'a' ? p.a.length > p.b.length : p.b.length > p.a.length)).length;
+assert(longerBetter / pairs.items.length <= 0.65, `pairs: stronger answer is longer in ${longerBetter}/${pairs.items.length}`);
+
+function perfect(it: DrillItem): RawAnswer {
   switch (it.kind) {
     case 'spot': return { itemId: it.id, choice: it.answer };
+    case 'unpack': return { itemId: it.id, choice: it.steps.map((s) => s.key), text: 'x' };
     case 'pairs': return { itemId: it.id, choice: it.better };
     case 'lines': return { itemId: it.id, choice: 0 };
     case 'opening': return { itemId: it.id, choice: ['issue', 'signpost', 'clean'], text: 'x' };

@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Question } from "@/db/schema";
 import YesNoStatements from "@/components/practice/YesNoStatements";
 import { isAnswerCorrect, isYesNo } from "@/lib/questions/yesno";
-const SUBTESTS = [{ key: "verbal_reasoning", label: "Verbal Reasoning", seconds: 280, icon: "📖" }, { key: "decision_making", label: "Decision Making", seconds: 640, icon: "🧩" }, { key: "quantitative_reasoning", label: "Quantitative Reasoning", seconds: 400, icon: "📊" }, { key: "abstract_reasoning", label: "Abstract Reasoning", seconds: 160, icon: "🔷" }, { key: "situational_judgement", label: "Situational Judgement", seconds: 230, icon: "⚖️" }];
+const SUBTESTS = [{ key: "verbal_reasoning", label: "Verbal Reasoning", seconds: 280, icon: "📖" }, { key: "decision_making", label: "Decision Making", seconds: 640, icon: "🧩" }, { key: "quantitative_reasoning", label: "Quantitative Reasoning", seconds: 400, icon: "📊" }, { key: "situational_judgement", label: "Situational Judgement", seconds: 230, icon: "⚖️" }];
 type Phase = "pick" | "playing" | "done";
 export default function ChallengePage() {
   const [phase, setPhase] = useState<Phase>("pick");

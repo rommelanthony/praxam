@@ -3,6 +3,7 @@
 // edit goes through a PR review. Safe to import from client and server.
 import nz from './data/nz.json';
 import au from './data/au.json';
+import type { Guide } from './frameworks';
 
 export type Edition = 'nz' | 'au';
 export type AttributeKey = 'comm' | 'equity' | 'ethics' | 'critical' | 'cultural' | 'team' | 'resilience' | 'flex';
@@ -11,6 +12,13 @@ export type Attribute = {
   label: string;
   description: string;
   levels: { '1': string; '3': string; '5': string };
+};
+
+export type StationTable = {
+  caption: string;
+  columns: string[];
+  rows: (string | number)[][];
+  note?: string;
 };
 
 export type Station = {
@@ -23,6 +31,10 @@ export type Station = {
   question: string;
   keyPoints: string[];
   status: 'staging' | 'live' | 'retired';
+  /** Data stations only: a small table shown with the scenario. */
+  table?: StationTable;
+  /** Answer guide (framework applied, model answer, pitfalls, follow-ups). Added station by station. */
+  guide?: Guide;
 };
 
 export type Bank = {

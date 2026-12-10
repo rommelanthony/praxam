@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { MmiFeedback } from '@/db/schema';
 import { deliveryStats } from '@/lib/mmi/delivery';
+import type { StudyData } from '@/lib/mmi/train/study';
+import StudyPanel from '@/components/mmi/StudyPanel';
+import StationTable from '@/components/mmi/StationTable';
+import type { StationTable as StationTableData } from '@/lib/mmi/content';
 
 export type ResultItem = {
   id: string;
@@ -11,6 +15,7 @@ export type ResultItem = {
   title: string;
   domain: string;
   scenario: string;
+  table: StationTableData | null;
   question: string;
   attributes: Array<{ key: string; label: string; levels: { '1': string; '3': string; '5': string } }>;
   mediaUrl: string | null;
@@ -25,6 +30,9 @@ export type ResultItem = {
   aiFeedback: MmiFeedback | null;
   createdAt: string;
   selfScores: Record<string, number>;
+  study: StudyData | null;
+  /** AI scores from the user's previous marked attempt at the same station, if any. */
+  previous: { scores: Record<string, number>; createdAt: string; attemptId: string } | null;
 };
 
 type Props = {
@@ -126,6 +134,7 @@ export default function ResultsView({ attemptId, edition, kind, expected, starte
                 <div className="text-[13px] text-ink-muted">Station {it.position + 1} · {it.domain} · {it.durationS}s of {it.allowedS}s · {it.wordCount} words</div>
                 <h2 className="text-[1.25rem] font-bold text-navy">{it.title}</h2>
                 <p className="text-[14.5px] text-ink-soft mt-1">{it.question}</p>
+                {it.table && <details className="mt-2"><summary className="cursor-pointer text-[14px] text-teal-deep">Show the data</summary><StationTable table={it.table} /></details>}
               </div>
               {it.aiStatus === 'done' && it.aiFeedback && (
                 <span className="px-3 py-1 rounded-pill text-[13px] font-bold" style={{ background: BAND_STYLE[it.aiFeedback.band]?.bg, color: BAND_STYLE[it.aiFeedback.band]?.fg }}>{it.aiFeedback.band}</span>
@@ -171,7 +180,16 @@ export default function ResultsView({ attemptId, edition, kind, expected, starte
               </div>
             </details>
 
+            {it.previous && it.aiStatus === 'done' && it.aiFeedback && <Compare item={it} />}
+
             {it.transcript && it.wordCount >= 20 && <Delivery item={it} />}
+
+            {it.study && (
+              <details className="mt-3 border-t border-line pt-3">
+                <summary className="cursor-pointer font-semibold text-navy py-1">Study this station</summary>
+                <div className="mt-2"><StudyPanel data={it.study} showModel /></div>
+              </details>
+            )}
 
             <details className="mt-3 border-t border-line pt-3">
               <summary className="cursor-pointer font-semibold text-navy py-1">Your answer{it.answerMode === 'speak' ? ' (transcript)' : ''}</summary>
@@ -180,7 +198,10 @@ export default function ResultsView({ attemptId, edition, kind, expected, starte
             </details>
 
             <div className="mt-4">
+<div className="flex flex-wrap gap-3">
               <Link href={`/app/interview/session?edition=${edition}&station=${encodeURIComponent(it.stationId)}`} className="btn btn-ghost">Try this station again</Link>
+              {it.study && <Link href={`/app/interview/train/station/${encodeURIComponent(it.stationId)}?edition=${edition}`} className="btn btn-ghost">Plan it with the framework first</Link>}
+              </div>
             </div>
           </article>
         ))}
@@ -301,5 +322,31 @@ function Delivery({ item }: { item: ResultItem }) {
       </ul>
       {spoken && <p className="mt-2 text-[12.5px] text-ink-muted">Counted from the automatic transcript, which can miss or mishear fillers.</p>}
     </details>
+  );
+}
+
+/** Pass 3 of the guided loop: this attempt's AI scores next to the last attempt at the same station. */
+function Compare({ item }: { item: ResultItem }) {
+  const prev = item.previous!;
+  const now = item.aiFeedback!.scores;
+  const rows = item.attributes.map((a) => ({ label: a.label, before: prev.scores[a.key], after: now[a.key] })).filter((r) => r.before != null && r.after != null);
+  if (!rows.length) return null;
+  const total = rows.reduce((s, r) => s + (r.after - r.before), 0);
+  return (
+    <div className="mt-3 rounded-md border border-line bg-surface-cool p-4">
+      <p className="font-semibold text-navy mb-2">
+        Compared with your last attempt ({new Date(prev.createdAt).toLocaleDateString('en-NZ', { dateStyle: 'medium' })})
+        <span className={`ml-2 text-[14px] ${total > 0 ? 'text-teal-deep' : total < 0 ? 'text-amber' : 'text-ink-muted'}`}>{total > 0 ? `+${total}` : total} overall</span>
+      </p>
+      <ul className="grid sm:grid-cols-3 gap-2">
+        {rows.map((r) => (
+          <li key={r.label} className="rounded-md bg-surface p-2 text-[14px]">
+            <div className="text-ink-muted text-[12.5px]">{r.label}</div>
+            <div className="font-bold text-navy">{r.before} → {r.after}</div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[12.5px] text-ink-muted">AI practice scores vary a little between attempts; look for a trend over several tries.</p>
+    </div>
   );
 }

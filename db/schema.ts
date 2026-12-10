@@ -1,6 +1,6 @@
 // Database schema. Source of truth for the Postgres tables.
 // Drizzle infers TypeScript types from these definitions.
-import { pgTable, text, integer, jsonb, timestamp, uuid, boolean, date, primaryKey } from 'drizzle-orm/pg-core';
+import { pgTable, text, integer, real, jsonb, timestamp, uuid, boolean, date, primaryKey } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
 // User profile, extending the Supabase auth.users table.
@@ -60,6 +60,11 @@ export const sessions = pgTable('sessions', {
   subtest: text('subtest').notNull(),
   questionIds: text('question_ids').array().notNull(),
   currentIndex: integer('current_index').notNull().default(0),
+  // 'tutor' = answer shown after each question; 'timed' = official pace,
+  // answers at the end; 'mock' = a section of a full mock exam.
+  mode: text('mode', { enum: ['tutor', 'timed', 'mock'] }).notNull().default('tutor'),
+  timeLimitS: integer('time_limit_s'),
+  mockId: uuid('mock_id'),
   startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
   endedAt: timestamp('ended_at', { withTimezone: true }),
 });
@@ -73,6 +78,10 @@ export const answers = pgTable('answers', {
   pickedLetter: text('picked_letter'),
   isCorrect: boolean('is_correct'),
   timeTakenMs: integer('time_taken_ms'),
+  // Marks with partial credit (lib/questions/grading.ts). Null on old rows.
+  marks: real('marks'),
+  maxMarks: real('max_marks'),
+  flagged: boolean('flagged').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -208,7 +217,7 @@ export type MmiDrillAnswer = { itemId: string; choice: string | number | string[
 export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  drill: text('drill', { enum: ['spot', 'pairs', 'lines', 'opening'] }).notNull(),
+  drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening'] }).notNull(),
   edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
   itemIds: text('item_ids').array().notNull(),
   answers: jsonb('answers').$type<MmiDrillAnswer[]>().notNull().default(sql`'[]'::jsonb`),

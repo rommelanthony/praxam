@@ -1,10 +1,11 @@
 // MMI Train: build a drill round and grade it. Pure functions; the caller
 // supplies the RNG and the bank. Grading re-derives correctness on the server
 // from item ids, so a client can't post a made-up score.
-import type { Bank, Station } from '../content';
+import type { Bank, Station, StationTable } from '../content';
 import pairsData from './pairs.json';
 import linesData from './lines.json';
-import { ITEMS_PER_ROUND, OPENING_CHECKS, TYPE_INFO, stationType, typeLabel, type DrillKey, type StationType } from './types';
+import { ITEMS_PER_ROUND, OPENING_CHECKS, stationType, stepRoute, typeLabel, type DrillKey, type StationType } from './types';
+import { FRAMEWORKS, type StepKey } from '../frameworks';
 
 type Status = 'staging' | 'live' | 'retired';
 type PairRow = { id: string; prompt: string; a: string; b: string; better: 'a' | 'b'; tag: string; why: string; status: Status };
@@ -13,11 +14,24 @@ type LineRow = { id: string; context: string; weak: string; flaw: string; option
 const PAIRS = pairsData as { tags: Record<string, string>; items: PairRow[] };
 const LINES = linesData as { flaws: Record<string, string>; items: LineRow[] };
 
-export type SpotItem = { kind: 'spot'; id: string; title: string; scenario: string; question: string; options: Array<{ key: StationType; label: string }>; answer: StationType; cue: string; steps: string };
+export type SpotItem = { kind: 'spot'; id: string; title: string; scenario: string; table: StationTable | null; question: string; options: Array<{ key: StationType; label: string }>; answer: StationType; cue: string; steps: string };
 export type PairItem = { kind: 'pairs'; id: string; prompt: string; sides: Array<{ key: 'a' | 'b'; text: string }>; better: 'a' | 'b'; tagLabel: string; why: string };
 export type LineItem = { kind: 'lines'; id: string; context: string; weak: string; flawLabel: string; options: Array<{ idx: number; text: string }>; why: string };
+export type UnpackItem = {
+  kind: 'unpack';
+  id: string;
+  title: string;
+  scenario: string;
+  question: string;
+  typeLabel: string;
+  steps: Array<{ key: StepKey; label: string; ask: string }>;
+  /** The station guide's plan per step, when the station has a guide. */
+  plan: Array<{ key: StepKey; say: string }> | null;
+  keyPoints: string[];
+  timePlan: string;
+};
 export type OpeningItem = { kind: 'opening'; id: string; title: string; scenario: string; question: string; typeLabel: string; steps: string };
-export type DrillItem = SpotItem | PairItem | LineItem | OpeningItem;
+export type DrillItem = SpotItem | UnpackItem | PairItem | LineItem | OpeningItem;
 
 function shuffle<T>(arr: T[], rand: () => number): T[] {
   const a = arr.slice();
@@ -33,6 +47,17 @@ function pickFresh<T extends { id: string }>(pool: T[], recent: Set<string>, n: 
   const fresh = shuffle(pool.filter((x) => !recent.has(x.id)), rand);
   const seen = shuffle(pool.filter((x) => recent.has(x.id)), rand);
   return fresh.concat(seen).slice(0, n);
+}
+
+/** Types whose stations overlap enough that either label could be fair. */
+const CONFUSABLE: StationType[][] = [
+  ['equity', 'issue', 'indigenous'],
+  ['insight', 'career', 'experience'],
+  ['communicate', 'badnews'],
+  ['ethics', 'communicate'],
+];
+function confusable(a: StationType, b: StationType): boolean {
+  return CONFUSABLE.some((g) => g.includes(a) && g.includes(b));
 }
 
 function contentVisible(status: Status, staging: boolean) {
@@ -64,19 +89,40 @@ export function buildRound(drill: DrillKey, bank: Bank, opts: { staging: boolean
     }
     const allTypes = Array.from(new Set(pool.map((x) => x.t)));
     return picked.map(({ st, t }) => {
-      const distractors = shuffle(allTypes.filter((k) => k !== t), rand).slice(0, 3);
+      // Never offer a type that could also fairly describe this station.
+      const distractors = shuffle(allTypes.filter((k) => k !== t && !confusable(t, k)), rand).slice(0, 3);
       return {
         kind: 'spot',
         id: st.id,
         title: st.title,
         scenario: st.scenario,
+        table: st.table ?? null,
         question: st.question,
         options: shuffle([t, ...distractors], rand).map((k) => ({ key: k, label: typeLabel(k, edition) })),
         answer: t,
-        cue: TYPE_INFO[t].cue,
-        steps: TYPE_INFO[t].steps,
+        cue: FRAMEWORKS[t].whenToUse,
+        steps: stepRoute(t),
       };
     });
+  }
+
+  if (drill === 'unpack') {
+    // Prefer stations that already have a written guide, so the reveal is a full plan.
+    const all = typedStations(bank).filter((x) => x.st.style === 'core').map((x) => ({ id: x.st.id, ...x }));
+    const guided = all.filter((x) => x.st.guide);
+    const pool = guided.length >= n ? guided : all;
+    return pickFresh(pool, opts.recent, n, rand).map(({ st, t }) => ({
+      kind: 'unpack',
+      id: st.id,
+      title: st.title,
+      scenario: st.scenario,
+      question: st.question,
+      typeLabel: typeLabel(t, edition),
+      steps: FRAMEWORKS[t].steps,
+      plan: st.guide?.type === t ? st.guide.steps : null,
+      keyPoints: st.keyPoints,
+      timePlan: FRAMEWORKS[t].timePlan,
+    }));
   }
 
   if (drill === 'pairs') {
@@ -118,7 +164,7 @@ export function buildRound(drill: DrillKey, bank: Bank, opts: { staging: boolean
     scenario: st.scenario,
     question: st.question,
     typeLabel: typeLabel(t, edition),
-    steps: TYPE_INFO[t].steps,
+    steps: stepRoute(t),
   }));
 }
 
@@ -141,6 +187,15 @@ export function gradeRound(drill: DrillKey, bank: Bank, answers: RawAnswer[]): {
       if (!st) return null;
       const choice = typeof a.choice === 'string' ? a.choice.slice(0, 20) : null;
       graded.push({ itemId: id, choice, correct: choice === stationType(st) });
+    } else if (drill === 'unpack') {
+      const st = bank.stations.find((s) => s.id === id);
+      const t = st ? stationType(st) : null;
+      if (!st || !t) return null;
+      const valid = new Set<string>(FRAMEWORKS[t].steps.map((x) => x.key));
+      const ticks = Array.isArray(a.choice) ? Array.from(new Set(a.choice.filter((c): c is string => typeof c === 'string' && valid.has(c)))) : [];
+      const text = typeof a.text === 'string' ? a.text.slice(0, 2000) : '';
+      // Self-marked: counts when at least half the framework's steps were covered.
+      graded.push({ itemId: id, choice: ticks, correct: ticks.length >= Math.ceil(valid.size / 2), text });
     } else if (drill === 'pairs') {
       const p = PAIRS.items.find((x) => x.id === id);
       if (!p) return null;

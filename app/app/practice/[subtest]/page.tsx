@@ -1,15 +1,20 @@
 'use client';
-import { useEffect, useState, useCallback } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useEffect, useState, useCallback, useRef } from 'react';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import type { Question } from '@/db/schema';
 import ChartPassage from '@/components/practice/ChartPassage';
 import QuestionImages from '@/components/practice/QuestionImages';
 import ExplanationBody from '@/components/practice/ExplanationBody';
 import YesNoStatements from '@/components/practice/YesNoStatements';
 import { isAnswerCorrect, isYesNo } from '@/lib/questions/yesno';
-import { sjPartial } from '@/lib/questions/sj';
+import { gradeAnswer } from '@/lib/questions/grading';
 import { openPaywall } from '@/components/PaywallModal';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
+import ExamRunner, { type ExamItem } from '@/components/exam/ExamRunner';
+import Calculator from '@/components/exam/Calculator';
+import PracticeSetup, { type PracticeConfig } from '@/components/exam/PracticeSetup';
+import { isActiveSubtest } from '@/lib/questions/active';
+import { hasCalculator, isTimedSubtest, timeBudgetSeconds } from '@/lib/exam/pace';
 
 type PaywallState = {
   reason: string;
@@ -39,18 +44,33 @@ type QuestionState = 'unanswered' | 'correct' | 'wrong';
 export default function SubtestPage() {
   const { subtest } = useParams<{ subtest: string }>();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const label = SUBTEST_LABELS[subtest] ?? subtest;
+  const subtestKey = SLUG_TO_KEY[subtest];
+
+  // Setup screen first, unless the URL already says what to run
+  // (?mode=timed&n=20, used by "Practice again").
+  const [config, setConfig] = useState<PracticeConfig | null>(() => {
+    const m = searchParams.get('mode');
+    const n = parseInt(searchParams.get('n') ?? '', 10);
+    if ((m === 'tutor' || m === 'timed') && n > 0 && n <= 80) return { mode: m, count: n };
+    return null;
+  });
+  const [timeLimitS, setTimeLimitS] = useState(0);
+  const [calcOpen, setCalcOpen] = useState(false);
+  const pendingAnswer = useRef<Promise<unknown> | null>(null);
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [state, setState] = useState<QuestionState>('unanswered');
   const [score, setScore] = useState({ correct: 0, wrong: 0 });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [startMs, setStartMs] = useState(Date.now());
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState(false);
   const [paywall, setPaywall] = useState<PaywallState | null>(null);
+  const [retired, setRetired] = useState(false);
 
   // Fire the paywall modal with practice-specific copy. Used by both
   // fetchQuestions (when the bulk fetch returns the paywall arm) and the
@@ -63,13 +83,20 @@ export default function SubtestPage() {
     });
   }, []);
 
-  const fetchQuestions = useCallback(async () => {
+  const fetchQuestions = useCallback(async (cfg: PracticeConfig) => {
     setLoading(true);
     setSessionError(false);
     setPaywall(null);
     const key = SLUG_TO_KEY[subtest];
-    const res = await fetch(`/api/questions?subtest=${key}&limit=20`);
+    const res = await fetch(`/api/questions?subtest=${key}&limit=${cfg.count}`);
     const data = await res.json();
+
+    // Abstract Reasoning left the UCAT in 2025 and is no longer served.
+    if (data.retired) {
+      setRetired(true);
+      setLoading(false);
+      return;
+    }
 
     // Free user hit the 10-per-subtest hard-stop. Show lock state + fire
     // the paywall modal. Don't try to create a session — there are no
@@ -83,12 +110,21 @@ export default function SubtestPage() {
 
     const qs: Question[] = data.questions ?? [];
     setQuestions(qs);
+    // Budget from the questions actually served (whole passage sets can run
+    // a little over the requested count).
+    const limitS = cfg.mode === 'timed' && isTimedSubtest(key) ? timeBudgetSeconds(key, qs.length) : 0;
+    setTimeLimitS(limitS);
     if (qs.length > 0) {
       try {
         const sres = await fetch('/api/sessions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subtest: key, questionIds: qs.map((q) => q.id) }),
+          body: JSON.stringify({
+            subtest: key,
+            questionIds: qs.map((q) => q.id),
+            mode: cfg.mode,
+            timeLimitS: limitS || undefined,
+          }),
         });
         const sdata = await sres.json();
         if (sres.ok && sdata.id) {
@@ -105,12 +141,26 @@ export default function SubtestPage() {
     setStartMs(Date.now());
   }, [subtest, triggerPaywallModal]);
 
-  useEffect(() => { fetchQuestions(); }, [fetchQuestions]);
+  useEffect(() => { if (config) fetchQuestions(config); }, [config, fetchQuestions]);
+
+  const submitTimed = useCallback(async (items: ExamItem[]) => {
+    const res = await fetch('/api/answers/batch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId, items }),
+    });
+    if (!res.ok) throw new Error('submit failed');
+    router.push(`/app/practice/${subtest}/results?session=${sessionId}`);
+  }, [router, sessionId, subtest]);
 
   const current = questions[index];
   const isLast = index === questions.length - 1;
   // SJ scale items: one step from the key earns partial credit (UCAT rule).
-  const sjGrade = current && state !== 'unanswered' ? sjPartial(current, picked) : null;
+  // Uses the shared grading rule (lib/questions/grading.ts) so display and marks agree.
+  const sjGrade =
+    current && state !== 'unanswered' && !isYesNo(current) && gradeAnswer(current, picked).partial
+      ? 'partial'
+      : null;
   const progress = questions.length > 0 ? (index / questions.length) * 100 : 0;
 
   function pick(letter: string) {
@@ -123,7 +173,7 @@ export default function SubtestPage() {
       correct: s.correct + (correct ? 1 : 0),
       wrong: s.wrong + (correct ? 0 : 1),
     }));
-    fetch('/api/answers', {
+    pendingAnswer.current = fetch('/api/answers', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -136,9 +186,11 @@ export default function SubtestPage() {
     });
   }
 
-  function next() {
+  async function next() {
     if (isLast) {
-      router.push(`/app/practice?finished=1&correct=${score.correct}&total=${questions.length}`);
+      // Make sure the last answer is saved before the results page reads it.
+      await pendingAnswer.current?.catch(() => null);
+      router.push(`/app/practice/${subtest}/results?session=${sessionId}`);
       return;
     }
     setIndex((i) => i + 1);
@@ -147,7 +199,15 @@ export default function SubtestPage() {
     setStartMs(Date.now());
   }
 
-  if (loading) return (
+  if (!config && isActiveSubtest(subtestKey)) return (
+    <PracticeSetup
+      label={label}
+      subtest={subtestKey}
+      onStart={setConfig}
+    />
+  );
+
+  if (loading || (config && !sessionId && !sessionError && !paywall && !retired && questions.length > 0)) return (
     <div className="container-px py-16 flex items-center justify-center">
       <div className="text-ink-soft text-sm animate-pulse">Loading questions…</div>
     </div>
@@ -181,6 +241,19 @@ export default function SubtestPage() {
     </div>
   );
 
+  if (retired || !isActiveSubtest(subtestKey)) return (
+    <div className="container-px py-16 max-w-2xl mx-auto text-center">
+      <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-bold tracking-tight text-navy mb-3">
+        Abstract Reasoning is no longer in the UCAT
+      </h1>
+      <p className="text-ink-soft mb-6">
+        UCAT removed Abstract Reasoning from 2025. The test now has four subtests: Verbal Reasoning,
+        Decision Making, Quantitative Reasoning and Situational Judgement.
+      </p>
+      <button onClick={() => router.push('/app/practice')} className="btn btn-teal">Choose a subtest</button>
+    </div>
+  );
+
   if (!current) return (
     <div className="container-px py-16 text-center">
       <p className="text-ink-soft mb-4">No questions available for this subtest yet.</p>
@@ -188,13 +261,36 @@ export default function SubtestPage() {
     </div>
   );
 
+  if (config?.mode === 'timed' && sessionId) return (
+    <ExamRunner
+      title={`${label} · Timed`}
+      subtest={subtestKey}
+      questions={questions}
+      timeLimitS={timeLimitS}
+      onSubmit={submitTimed}
+    />
+  );
+
   return (
     <div className="container-px py-8 max-w-3xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep">{label}</p>
-        <span className="text-[13px] text-ink-muted font-mono">{index + 1} / {questions.length}</span>
+        <div className="flex items-center gap-3">
+          {hasCalculator(subtestKey) && (
+            <button
+              type="button"
+              onClick={() => setCalcOpen((o) => !o)}
+              aria-pressed={calcOpen}
+              className="px-2.5 py-1 rounded-md border border-line text-[12px] font-semibold text-navy hover:border-teal-soft"
+            >
+              Calculator
+            </button>
+          )}
+          <span className="text-[13px] text-ink-muted font-mono">{index + 1} / {questions.length}</span>
+        </div>
       </div>
+      {calcOpen && <Calculator onClose={() => setCalcOpen(false)} />}
 
       {/* Progress bar */}
       <div className="w-full bg-line rounded-full h-1 mb-8">

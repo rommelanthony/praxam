@@ -38,7 +38,7 @@
    "flaw": "assumption",
    "options": [
     "I don't know yet how he came to be drinking, so I'd start by making sure he's safe and then find out more.",
-    "He's made bad choices, but he still deserves care.",
+    "He's a teenager at a party, so it's pretty obvious what happened here, and I'd make sure he understands how dangerous binge drinking is before we do anything else.",
     "Teenagers often drink at parties, so it's probably that."
    ],
    "why": "The rewrite avoids inventing a backstory and puts safety first.",
@@ -52,7 +52,7 @@
    "options": [
     "Visitors help patients recover, so I'd keep visiting where I could, with limits on wards where flu would be most dangerous.",
     "Patients should usually be allowed visitors, no matter what.",
-    "Visitors should never be allowed during flu season."
+    "Patients should always be allowed visitors because their families have a right to see them, and it's cruel to stop people seeing loved ones, whatever the infection risk."
    ],
    "why": "The rewrite keeps the value of visits but allows for real risk.",
    "status": "staging"
@@ -78,7 +78,7 @@
    "options": [
     "Tutoring Year 9 maths, I learned to ask students to explain a step back to me, because nodding didn't mean they'd understood.",
     "Yes, everyone tells me I'm an excellent communicator.",
-    "Yes, communication is one of my many strengths."
+    "Yes, I would definitely describe myself as an excellent communicator, because everyone I know says I'm easy to talk to and I've always been a natural people person."
    ],
    "why": "The rewrite shows the skill with evidence instead of claiming it.",
    "status": "staging"
@@ -91,7 +91,7 @@
    "options": [
     "We missed the deadline. Looking back, I noticed two people had gone quiet and didn't check in with them early enough.",
     "It failed because of others, but I learned to work with difficult people.",
-    "It wasn't my fault; I did my part well."
+    "It wasn't really my fault, because I did my part well and on time, but two others didn't pull their weight, so there wasn't much more I could have done."
    ],
    "why": "The rewrite owns your part of the outcome.",
    "status": "staging"
@@ -117,7 +117,7 @@
    "options": [
     "It's completely understandable to feel nervous. Can you tell me what's worrying you most?",
     "Don't worry, everyone has this done.",
-    "You'll be fine; just try to relax."
+    "Honestly there's really nothing at all to worry about; it's an extremely routine and simple procedure that we do every single day, so just try your best to relax."
    ],
    "why": "The rewrite acknowledges the feeling and asks before reassuring.",
    "status": "staging"
@@ -129,7 +129,7 @@
    "flaw": "jargon",
    "options": [
     "Your blood test shows your sugar levels have been higher than we'd like over the last few months.",
-    "Your HbA1c is high, which is bad for your glycaemia.",
+    "Your HbA1c result is elevated, which indicates suboptimal glycaemic control over the preceding three months, so we'll need to optimise your management going forward.",
     "Your test was abnormal, so we'll need to change things."
    ],
    "why": "The rewrite uses plain words and keeps the meaning.",
@@ -155,7 +155,7 @@
    "flaw": "noreflect",
    "options": [
     "I forgot to submit an assignment and got a zero. Since then I put every deadline in my calendar with a reminder two days out, and I haven't missed one.",
-    "I forgot an assignment, but it was only worth 5%.",
+    "I forgot to submit an assignment and got a zero, but it was only worth five percent of the final grade, so in the end it didn't really affect my overall result much.",
     "I forgot an assignment, which was very disappointing."
    ],
    "why": "The rewrite shows what changed because of the mistake.",
@@ -168,7 +168,7 @@
    "flaw": "judgemental",
    "options": [
     "I'd ask what concerns them, since most hesitant parents want the best for their child, and then share clear information.",
-    "These parents are misinformed and need to be educated.",
+    "Parents who refuse vaccines are misinformed and putting other children at risk, so I'd explain the science clearly and firmly until they understand they're wrong.",
     "Their child is at risk, so the parent should be overruled."
    ],
    "why": "The rewrite treats the parent as someone with reasons, not a label.",
@@ -195,7 +195,7 @@
    "options": [
     "I'd target funding at primary care in under-served areas, because catching problems early costs less than hospital care later.",
     "The health system needs a lot more money from somewhere.",
-    "More money is always the answer in healthcare."
+    "The health system clearly needs a lot more money from the government, because more funding would fix waiting lists, staffing and pretty much every other problem we have."
    ],
    "why": "The rewrite says where the money goes and why.",
    "status": "staging"
@@ -208,7 +208,7 @@
    "options": [
     "A good doctor listens before deciding. The GP I shadowed asked one more question that changed a 'sore back' into a kidney problem.",
     "A good doctor is very caring, compassionate and extremely hard-working.",
-    "A good doctor has all the qualities patients expect."
+    "A good doctor is caring, compassionate, hard-working, dedicated, empathetic and resilient, and has all of the qualities that patients and their families would expect."
    ],
    "why": "The rewrite picks one quality and shows it in action.",
    "status": "staging"
@@ -234,7 +234,7 @@
    "options": [
     "I'd look at what he can manage and what support would make home safer, rather than judging by age.",
     "Some old people can look after themselves, but most can't.",
-    "He's old, so his family should decide."
+    "Many older people really can't look after themselves safely, so it's usually best for the family to decide, since they know him well and want what's best for him."
    ],
    "why": "The rewrite judges the situation, not the age group.",
    "status": "staging"
@@ -247,7 +247,7 @@
    "options": [
     "I'd explain why antibiotics won't help, suggest what will, and tell them which signs mean they should come back.",
     "I'd say no, because antibiotics cause resistance.",
-    "I'd give them antibiotics to keep them happy."
+    "I'd probably just give them the antibiotics they asked for, because it keeps them happy, avoids an argument, and the course is unlikely to do any real harm."
    ],
    "why": "The rewrite says no with an explanation and a plan.",
    "status": "staging"
@@ -273,7 +273,7 @@
    "options": [
     "Rural people often face real barriers: distance, cost of travel, and fewer appointments.",
     "Rural people are less health-conscious than city people.",
-    "Rural people prefer to tough things out."
+    "People in rural areas generally prefer to tough things out and don't like to make a fuss, so they tend to leave things far too late before seeing anyone."
    ],
    "why": "The rewrite explains the barriers instead of blaming people.",
    "status": "staging"
@@ -286,7 +286,7 @@
    "options": [
     "I'm sorry you've waited so long. Let me find out where you are in the queue and whether anything's changed for you.",
     "Hospitals are busy; everyone has to wait.",
-    "There's nothing I can do about the wait."
+    "Unfortunately there's nothing I can do about the wait, because the hospital is very busy today and everyone in the waiting room is in exactly the same situation."
    ],
    "why": "The rewrite apologises and takes a practical step.",
    "status": "staging"
@@ -311,7 +311,7 @@
    "flaw": "noreflect",
    "options": [
     "I told the coordinator straight away, we fixed it, and I now double-check the list before every shift.",
-    "Nobody noticed, so it was fine.",
+    "Nobody noticed at the time and it didn't affect anyone, so I didn't think it was worth bringing up, and I just made sure I was more careful from then on.",
     "It was a small mistake, so I didn't mention it."
    ],
    "why": "The rewrite shows honesty and a change in practice.",
@@ -324,7 +324,7 @@
    "flaw": "judgemental",
    "options": [
     "The daughter is clearly worried about her mum. I'd listen to what's upset her before responding.",
-    "The daughter is being difficult, but I'd stay calm.",
+    "The daughter is being quite difficult with the nurses, but I would stay calm, stay professional and explain that the team is doing everything they possibly can.",
     "The nurses are probably right and she's overreacting."
    ],
    "why": "The rewrite sees the worry behind the anger.",
@@ -350,7 +350,7 @@
    "flaw": "jargon",
    "options": [
     "We'd like to take a small sample of the fluid around your spine with a fine needle in your lower back, to check for infection.",
-    "We'll do an LP to get CSF.",
+    "We're going to perform an LP, which means obtaining a sample of CSF from the subarachnoid space for microscopy, culture and biochemical analysis in the lab.",
     "We'll do a quick spinal test."
    ],
    "why": "The rewrite says what, where and why in plain words.",
@@ -364,7 +364,7 @@
    "options": [
     "Noticing when someone's struggling. At the rest home I saw a resident stop eating and told the nurse; she had a tooth abscess.",
     "I'm extremely empathetic and caring.",
-    "Empathy, which is vital for doctors."
+    "My greatest strength is definitely my empathy, which I think is vital for doctors, because I genuinely care about people and always want to help them however I can."
    ],
    "why": "The rewrite shows the strength through an example.",
    "status": "staging"
@@ -390,7 +390,7 @@
    "options": [
     "I'd say I'm not qualified to advise, but if they're worried they should see their GP soon.",
     "I'd guess, but say I might be wrong.",
-    "I'd ignore the question."
+    "I'd give them my best guess about what it probably is, but make it clear that I'm only a student and might be wrong, so they shouldn't rely on it completely."
    ],
    "why": "The rewrite stays within your role and still points them to help.",
    "status": "staging"
@@ -403,7 +403,7 @@
    "options": [
     "Lots of people feel that way. Would it help to lie down, look away, or have someone with you?",
     "It's just a small prick, so you'll be fine.",
-    "You'll have to get used to needles."
+    "Everyone feels like that at first, but you'll have to get used to needles eventually, so it's best to just get it over with quickly and not think about it."
    ],
    "why": "The rewrite normalises the fear and offers choices.",
    "status": "staging"
@@ -429,7 +429,7 @@
    "options": [
     "Our system can be hard to navigate, so I'd check whether an interpreter, reminders or transport help would make a difference.",
     "They should make more effort to attend.",
-    "They probably don't value healthcare."
+    "Some people from other countries just don't value healthcare in the same way we do, so they might not see appointments as important as they should."
    ],
    "why": "The rewrite puts the onus on the service to be accessible.",
    "status": "staging"
@@ -441,7 +441,7 @@
    "flaw": "vague",
    "options": [
     "Our four-person science project nearly stalled until we split tasks by strength and met every Tuesday; we placed second regionally.",
-    "We worked really well together as a strong team.",
+    "We worked really well together as a strong, supportive team, everyone contributed equally, and in the end we achieved all of the goals that we set for ourselves.",
     "We achieved all our goals through great teamwork."
    ],
    "why": "The rewrite gives details: who, what, how, result.",
@@ -468,7 +468,7 @@
    "options": [
     "Weight has many drivers, including income, stress, sleep and genetics, so I'd ask what they think would help and what's realistic.",
     "They need to try harder with diet and exercise.",
-    "It's their responsibility to lose weight."
+    "At the end of the day it's their own responsibility to lose weight, so I'd tell them clearly that they need to eat less and exercise more if they want to be healthy."
    ],
    "why": "The rewrite recognises complexity and involves the patient.",
    "status": "staging"
@@ -481,7 +481,7 @@
    "options": [
     "I learned that being on time and remembering names mattered more to residents than any skill I brought.",
     "I learned a lot about myself and others.",
-    "It was a great learning experience."
+    "It was a really great learning experience overall, and I learned so much about myself, about other people, and about what it means to care for someone."
    ],
    "why": "The rewrite names one specific lesson.",
    "status": "staging"
@@ -507,7 +507,7 @@
    "options": [
     "I'd ask what's making it hard and whether anything else is going on, then help them find support, like a tutor or student services.",
     "I'd tell them everyone struggles sometimes.",
-    "I'd let them copy my notes."
+    "I'd let them borrow my notes and maybe copy a few of my answers this once, because they're a good friend and they're clearly struggling at the moment."
    ],
    "why": "The rewrite explores the cause and finds real support.",
    "status": "staging"
@@ -520,7 +520,7 @@
    "options": [
     "Your blood pressure is higher than it should be, which over time raises the chance of heart attack and stroke.",
     "You have hypertension, which is bad for your heart.",
-    "Your BP is high, so you're at risk."
+    "Your BP readings indicate stage one hypertension, which significantly increases your cardiovascular risk profile, so we'll want to start you on an antihypertensive."
    ],
    "why": "The rewrite is plain and explains the consequence.",
    "status": "staging"
@@ -546,7 +546,7 @@
    "options": [
     "I'd arrange a professional interpreter rather than relying on family, and check understanding as we go.",
     "I'd use their child to translate since it's quicker.",
-    "I'd use simple words and hope they get it."
+    "I'd use simple words, speak slowly and clearly, and ask a family member who speaks better English to help, because that's quicker than waiting for an interpreter."
    ],
    "why": "The rewrite uses an interpreter and checks understanding.",
    "status": "staging"
@@ -558,7 +558,7 @@
    "flaw": "dismissive",
    "options": [
     "I'd ask what 'natural' means to them and what worries them about the usual treatment, then see where we can meet.",
-    "I'd say they're making a mistake.",
+    "I'd explain that natural remedies aren't evidence-based and could be dangerous, and tell them they're making a mistake if they don't follow the doctor's advice.",
     "I'd agree with whatever they want."
    ],
    "why": "The rewrite opens a conversation instead of closing it.",
@@ -585,7 +585,7 @@
    "options": [
     "Self-harm is often a way of coping with distress, so I'd take it seriously, check their safety, and help them reach support.",
     "Even if it's attention-seeking, we should help.",
-    "I'd tell their parents right away."
+    "I'd tell their parents straight away, because self-harm in young people is often attention-seeking, and the parents need to know so they can keep an eye on them."
    ],
    "why": "The rewrite takes it seriously and focuses on safety.",
    "status": "staging"
@@ -598,7 +598,7 @@
    "options": [
     "Some groups have worse health because of differences in income, housing, access to care, and experiences of racism in the system.",
     "Some groups make worse health choices.",
-    "Some groups are just unlucky."
+    "Some groups are just less lucky with their health, and some make worse lifestyle choices, so better education about diet and exercise would probably help the most."
    ],
    "why": "The rewrite points to structural causes.",
    "status": "staging"
@@ -623,7 +623,7 @@
    "flaw": "assumption",
    "options": [
     "Even without names, details like age, town and condition can identify someone, so I'd be cautious and ask whether consent was given.",
-    "It's fine as long as it's educational.",
+    "It's fine as long as the post is educational and there are no names, because then nobody could possibly work out who the patient was from the story.",
     "It's never acceptable to post anything about patients."
    ],
    "why": "The rewrite spots that a patient can be identified without a name.",
@@ -637,7 +637,7 @@
    "options": [
     "Curious, steady, and a good listener: I'm the friend people call when they need to think something through.",
     "Very hard-working, very passionate, very caring.",
-    "Driven, motivated, ambitious."
+    "I'd say I'm driven, motivated and ambitious, because I've always set high goals for myself and I work extremely hard until I achieve every one of them."
    ],
    "why": "The rewrite picks less generic words and backs them up.",
    "status": "staging"
@@ -662,7 +662,7 @@
    "flaw": "judgemental",
    "options": [
     "It might reduce misuse, but it could also deter people who really need help but aren't sure, so I'd look at better phone triage first.",
-    "Fines are a great idea for time-wasters.",
+    "Fines sound like a great idea, because they'd quickly stop the time-wasters who call ambulances for minor things, which would free up crews for real emergencies.",
     "Ambulances should be free for everyone, always."
    ],
    "why": "The rewrite considers the people who might be harmed.",
@@ -676,7 +676,7 @@
    "options": [
     "Leaving work at work. I tend to replay things, so I'm practising debriefing with someone I trust after hard days.",
     "The long hours, but I'll manage.",
-    "Nothing, I'm well prepared."
+    "I don't think anything will be too hard for me, because I'm very well prepared, I've done a lot of research, and I've always coped well with pressure."
    ],
    "why": "The rewrite shows honest insight and a plan.",
    "status": "staging"
@@ -702,7 +702,7 @@
    "options": [
     "That's a reasonable request; I'd help arrange it and make sure the records go with her.",
     "The first doctor knows best.",
-    "She should trust the system."
+    "She should really trust the system and the doctor she's seen, because asking for a second opinion could come across as insulting to the first doctor's expertise."
    ],
    "why": "The rewrite supports the patient's right to more information.",
    "status": "staging"
@@ -714,7 +714,7 @@
    "flaw": "honesty",
    "options": [
     "Yes: patients have a right to know what happened, an apology, and what's being done so it doesn't happen again.",
-    "Only if it caused serious harm.",
+    "Only if the mistake caused serious harm, because telling patients about every small error would worry them unnecessarily and could damage their trust in us.",
     "It's up to the hospital lawyers."
    ],
    "why": "The rewrite shows openness about errors.",
@@ -740,7 +740,7 @@
    "flaw": "assumption",
    "options": [
     "That's an important question. Can you tell me what's making you think about it, and what you've been told so far?",
-    "I can't answer that.",
+    "I'm not really able to answer that question, so you'd need to ask the doctor, but please try not to worry too much, because I'm sure you'll be absolutely fine.",
     "Everyone dies eventually."
    ],
    "why": "The rewrite avoids false reassurance and explores.",
@@ -754,7 +754,7 @@
    "options": [
     "I coach an under-10s football team on Saturdays; working with nervous kids has taught me patience.",
     "Lots of activities that make me well-rounded.",
-    "Sport, music, volunteering and clubs."
+    "I do lots of things outside school, including sport, music, volunteering and several clubs, which I think makes me a very well-rounded and busy person."
    ],
    "why": "The rewrite picks one activity and what it taught you.",
    "status": "staging"
@@ -779,7 +779,7 @@
    "flaw": "absolute",
    "options": [
     "I'd use clear clinical criteria, such as who is most likely to benefit, applied the same way to everyone, and review it openly.",
-    "Younger patients should always get priority.",
+    "Younger patients should always get priority, because they have more years of life ahead of them, so treating them first gives the greatest overall benefit.",
     "Doctors should decide case by case however they think best."
    ],
    "why": "The rewrite uses a consistent, transparent basis.",
@@ -792,7 +792,7 @@
    "flaw": "vague",
    "options": [
     "So, on balance, I'd talk to her first and escalate only if needed, because her safety and her trust both matter.",
-    "So yeah, I think that's it.",
+    "So yeah, I think that's basically everything I wanted to say, I hope that answered the question okay, and thank you very much for listening to me.",
     "That's my answer; I hope it was OK."
    ],
    "why": "The rewrite ends by answering the question in one line.",

@@ -4,6 +4,7 @@
 import 'server-only';
 import type { MmiFeedback } from '@/db/schema';
 import { bandOf, countWords, type Bank, type Station } from './content';
+import { tableAsText } from './table';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
 // Haiku 5.5 is ~20x cheaper than Sonnet 5.5 and is plenty for rubric marking.
@@ -32,7 +33,7 @@ HOW THIS INTERVIEW IS MARKED
 - They should use most of the response time and finish their thought before time runs out.
 STATION
 Domain: ${st.domain}
-Scenario: ${st.scenario}
+Scenario: ${st.scenario}${st.table ? `\nData shown to the applicant (fictional):\n${tableAsText(st.table)}` : ''}
 Question: ${st.question}
 Points a strong answer might cover (not a checklist; credit other sound points):
 ${st.keyPoints.map((k) => '- ' + k).join('\n')}
