@@ -1,0 +1,322 @@
+[
+  {
+    "id": "cv01", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "The borrowed notes",
+    "role": "You are Sam, a university student.",
+    "scene": "In the library, your classmate Jordan holds up a printed assignment.\nJordan: \"I used some of your lab notes from the shared drive for my report. Hope that's okay. It's due in an hour.\"\nYou glance at it. Whole paragraphs match your own submitted report word for word.\nJordan: \"Honestly, I was drowning this week. My mum's been in hospital.\"",
+    "questions": ["What would you say to Jordan right now?", "Your course has a strict academic integrity policy. How do you balance loyalty to a friend with honesty?"],
+    "competencies": ["ethics", "empathy", "comm"],
+    "keyPoints": [
+      ["Acknowledge Jordan's stress and ask about their mum before anything else", "Be clear that submitting copied paragraphs puts both of you at risk of misconduct", "Suggest options: ask the lecturer for an extension citing the family situation, or rewrite in their own words"],
+      ["Being a good friend includes stopping a friend from harming themselves", "Integrity protects fairness for every other student", "If Jordan submits anyway, consider telling the lecturer, ideally after encouraging Jordan to self-report"]
+    ],
+    "guide": {
+      "approach": ["Open with empathy for the hospital situation, then name the problem plainly", "Steer Jordan to the legitimate route: extensions and compassionate consideration exist for exactly this", "Show you see both loyalty and fairness, and explain where you land and why"],
+      "pitfalls": ["Reporting Jordan immediately without speaking to them", "Letting it slide because the reason is sad, ignoring the risk to both students"]
+    }
+  },
+  {
+    "id": "cv02", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Shift swap",
+    "role": "You are a supervisor at a busy café.",
+    "scene": "Mere, a reliable barista, approaches you at the counter.\nMere: \"Can I swap my Saturday shift with Liam? My cousin's tangi is this weekend.\"\nLiam, overhearing, frowns.\nLiam: \"I already swapped with someone last week. It's always me who has to cover. It's not fair.\"",
+    "questions": ["How would you respond to Mere and Liam in this moment?", "How would you make shift swaps fairer for the whole team in future?"],
+    "competencies": ["equity", "empathy", "problem"],
+    "keyPoints": [
+      ["Offer condolences to Mere and treat attending a tangi as a priority", "Take Liam's concern seriously rather than dismissing it", "Look for another cover option, including covering the shift yourself, so Liam isn't forced"],
+      ["Keep a visible record of swaps so load is shared", "Set a simple process: ask a pool, not the same person", "Recognise cultural and family obligations in the policy"]
+    ],
+    "guide": {
+      "approach": ["Hold two needs at once: Mere's bereavement and Liam's fairness concern", "Find a practical fix today without pressuring Liam", "Fix the system so one person doesn't always carry the load"],
+      "pitfalls": ["Telling Liam to just cover because Mere's reason is more important", "Refusing Mere's request to avoid conflict"]
+    }
+  },
+  {
+    "id": "cv03", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "The group chat",
+    "role": "You are a member of a student volunteering club.",
+    "scene": "At a club meeting, Priya shows you her phone.\nPriya: \"Look what Ethan posted in the group chat about the new member. He says she 'only joined to pad her CV' and everyone's laughing.\"\nThe new member, Aroha, is sitting across the room. She looks upset and is staring at her phone.",
+    "questions": ["What would you do next?", "What responsibility do group members have when someone is being mocked online?"],
+    "competencies": ["empathy", "collab", "ethics"],
+    "keyPoints": [
+      ["Check in with Aroha privately and kindly", "Speak to Ethan directly about the impact, without public shaming", "Involve the club leader if it continues"],
+      ["Silence can look like agreement", "Members share responsibility for an inclusive culture", "Respond proportionately and protect the person targeted first"]
+    ],
+    "guide": {
+      "approach": ["Put the person who was hurt first", "Address the behaviour with Ethan directly and privately", "Show you understand bystander responsibility without being preachy"],
+      "pitfalls": ["Replying angrily in the group chat and escalating", "Assuming Ethan meant no harm and doing nothing"]
+    }
+  },
+  {
+    "id": "cv04", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Wrong change",
+    "role": "You are working at a supermarket checkout.",
+    "scene": "An elderly customer hands you a fifty-dollar note for a twelve-dollar purchase. You give change and she leaves.\nYour co-worker Ben leans over.\nBen: \"You gave her change for twenty. She won't notice. Your till will be up, so no one gets in trouble.\"\nThe customer is walking slowly toward the exit.",
+    "questions": ["What do you do?", "Ben says it is 'no big deal'. How would you respond to him?"],
+    "competencies": ["ethics", "comm", "problem"],
+    "keyPoints": [
+      ["Go after the customer straight away and give the correct change with an apology", "If she has gone, record the overage and tell the manager", "Act quickly: the longer it waits, the harder to fix"],
+      ["Respectfully disagree: it is her money and she may rely on it", "Small dishonesty erodes trust", "Avoid lecturing; explain your own reason"]
+    ],
+    "guide": {
+      "approach": ["Fix the mistake now, not later", "Name honesty and the customer's welfare as reasons", "Disagree with Ben calmly and keep the working relationship"],
+      "pitfalls": ["Planning to 'sort it out at the end of shift'", "Moralising at Ben instead of explaining your view"]
+    }
+  },
+  {
+    "id": "cv05", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Dad's appointment",
+    "role": "You are an adult child at your father's GP appointment.",
+    "scene": "The GP has just explained that your father needs to stop driving because of his eyesight.\nDad: \"Rubbish. I've driven for fifty years. I'm not giving up my licence.\"\nHe turns to you.\nDad: \"Back me up here. You know I'm fine.\"\nYou have noticed him miss stop signs twice this month.",
+    "questions": ["What would you say to your father?", "How do you respect someone's independence while keeping them and others safe?"],
+    "competencies": ["empathy", "comm", "ethics"],
+    "keyPoints": [
+      ["Acknowledge how much driving means to him: independence, identity", "Be honest about the stop signs, gently and privately if possible", "Offer practical support: lifts, transport options, a second opinion"],
+      ["Autonomy matters but has limits when others could be harmed", "Involve the person in the plan rather than deciding for them", "Look for the least restrictive safe option"]
+    ],
+    "guide": {
+      "approach": ["Lead with understanding of what he stands to lose", "Be honest rather than siding with him to keep the peace", "Offer concrete ways to keep his independence"],
+      "pitfalls": ["Agreeing with Dad to avoid conflict", "Being blunt or dismissive of his feelings"]
+    }
+  },
+  {
+    "id": "cv06", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Tryouts",
+    "role": "You are the volunteer coach of an under-14 netball team.",
+    "scene": "After selections, a parent, Mrs Tupou, approaches you.\nMrs Tupou: \"My daughter didn't make the A team but the club president's daughter did. Everyone knows she's not as good. Is this how the club works?\"\nYou did not pick the team alone; a panel of three did.",
+    "questions": ["How would you respond to Mrs Tupou?", "How should clubs make selection decisions so families trust them?"],
+    "competencies": ["comm", "equity", "empathy"],
+    "keyPoints": [
+      ["Listen and acknowledge the disappointment without getting defensive", "Explain the panel process honestly; don't speak for others' reasons you don't know", "Offer to arrange feedback for her daughter and a path to improve"],
+      ["Transparent, published criteria", "Panel members declare conflicts of interest and step out", "Give every player specific feedback"]
+    ],
+    "guide": {
+      "approach": ["Stay calm and curious, not defensive", "Neither confirm nor dismiss the bias claim without facts; offer to look into it", "Suggest process fixes like conflict-of-interest declarations"],
+      "pitfalls": ["Defending the president's daughter or criticising her", "Promising to change the team on the spot"]
+    }
+  },
+  {
+    "id": "cv07", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Flatmate's rent",
+    "role": "You share a flat with two others.",
+    "scene": "Your flatmate Kofi knocks on your door.\nKofi: \"I'm short on rent again this month. Can you cover me? I'll pay you back, promise.\"\nHe still owes you for last month. Your other flatmate texted you yesterday saying she's sick of Kofi 'never paying his share'.",
+    "questions": ["What would you say to Kofi?", "How would you handle the tension among the three flatmates?"],
+    "competencies": ["comm", "problem", "empathy"],
+    "keyPoints": [
+      ["Ask what is going on: job loss, debt, other stress", "Be honest about the money already owed and your own limits", "Suggest a repayment plan or point him to support services"],
+      ["Get everyone together to talk openly rather than through texts", "Agree clear rules: due dates, what happens if someone is short", "Stay respectful and avoid ganging up"]
+    ],
+    "guide": {
+      "approach": ["Balance kindness with clear boundaries", "Seek the reason behind the pattern", "Move the flat conversation into the open, fairly"],
+      "pitfalls": ["Paying again with no conversation", "Joining the other flatmate in complaining behind Kofi's back"]
+    }
+  },
+  {
+    "id": "cv08", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "The late project partner",
+    "role": "You are a high school student on a science fair team.",
+    "scene": "The project is due tomorrow. Your partner Mia has not sent her section.\nYou call her.\nMia: \"I'm so sorry. I've been working extra shifts because Dad lost his job. I haven't started.\"\nYour teacher has said both partners get the same grade.",
+    "questions": ["What would you say to Mia?", "Would you tell your teacher? Why or why not?"],
+    "competencies": ["collab", "empathy", "problem"],
+    "keyPoints": [
+      ["Show care for Mia's family situation", "Make a realistic plan for tonight: split what's left, simplify the scope", "Offer to help, without taking over entirely if she can still contribute"],
+      ["Encourage Mia to speak to the teacher herself about an extension", "Honesty about contribution may matter, but privacy about her family also matters", "Teachers can only help if they know"]
+    ],
+    "guide": {
+      "approach": ["Respond to Mia as a person first, then the deadline", "Problem-solve together with a concrete plan", "Weigh privacy versus honesty with the teacher and explain your choice"],
+      "pitfalls": ["Doing all the work silently and resenting it", "Telling the teacher about Mia's family without her permission"]
+    }
+  },
+  {
+    "id": "cv09", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Overheard diagnosis",
+    "role": "You are volunteering at a hospital information desk.",
+    "scene": "In the lift, two staff members are talking loudly.\nStaff member: \"...yeah, the guy in bed 4 is the mayor's brother. Liver failure from drinking, apparently. Wild.\"\nThe lift is full of visitors. One of them looks shocked.",
+    "questions": ["What, if anything, would you do?", "Why does confidentiality matter so much in healthcare?"],
+    "competencies": ["ethics", "comm", "self"],
+    "keyPoints": [
+      ["Consider a quiet, respectful word after the lift, or tell your volunteer coordinator", "Don't confront them publicly in front of visitors", "Don't repeat the information"],
+      ["Patients must trust that their information is safe to tell the truth", "Breaches cause stigma and harm", "Confidentiality is a legal and professional duty"]
+    ],
+    "guide": {
+      "approach": ["Recognise the breach and that you, as a volunteer, still have a role", "Choose a proportionate, private way to raise it", "Explain trust as the core reason confidentiality matters"],
+      "pitfalls": ["Saying it's not your place as a volunteer", "Publicly calling out staff in the lift"]
+    }
+  },
+  {
+    "id": "cv10", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Language barrier",
+    "role": "You are a receptionist at a community medical centre.",
+    "scene": "A man who speaks limited English is at the desk with his ten-year-old daughter.\nDaughter: \"My dad wants to see the doctor about his chest. I can translate.\"\nThe waiting room is busy. A patient behind them sighs loudly.\nPatient: \"Some of us have appointments, you know.\"",
+    "questions": ["How would you handle this situation?", "Should children be used as interpreters in healthcare? Explain your view."],
+    "competencies": ["equity", "comm", "empathy"],
+    "keyPoints": [
+      ["Treat chest symptoms as possibly urgent; alert a nurse", "Arrange a professional interpreter (phone services exist) rather than relying on the child", "Politely reassure the waiting patient without dismissing either person"],
+      ["Children may be distressed by or misunderstand medical information", "It can compromise the father's privacy and accuracy", "In emergencies a family member may be the only option short term"]
+    ],
+    "guide": {
+      "approach": ["Spot the possible urgency first", "Use proper interpreting services; explain why", "Manage the impatient patient with courtesy"],
+      "pitfalls": ["Telling them to come back with an adult interpreter", "Ignoring the safety signal of chest symptoms"]
+    }
+  },
+  {
+    "id": "cv11", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Team captain's choice",
+    "role": "You are captain of a school debating team.",
+    "scene": "Your best friend Lucas has been on the team for two years. A new student, Anjali, debated brilliantly at the last practice.\nCoach: \"I want you to choose the final three for the regional competition. It's your call.\"\nLucas texts you: \"You've got my back for regionals, right?\"",
+    "questions": ["How would you decide who to pick?", "How would you tell the person who is not selected?"],
+    "competencies": ["equity", "ethics", "comm"],
+    "keyPoints": [
+      ["Use clear criteria: recent performance, preparation, team fit", "Declare the friendship to the coach or ask for a second opinion", "Don't let loyalty decide alone"],
+      ["Tell them in person, before the list is public", "Give specific reasons and a way forward", "Acknowledge their disappointment"]
+    ],
+    "guide": {
+      "approach": ["Recognise the conflict of interest", "Use fair, explainable criteria", "Deliver bad news with respect and next steps"],
+      "pitfalls": ["Picking Lucas out of loyalty without reflection", "Avoiding the conversation or letting the list speak for you"]
+    }
+  },
+  {
+    "id": "cv12", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "The broken laptop",
+    "role": "You are a student borrowing a school laptop.",
+    "scene": "You return a borrowed laptop. The IT technician opens it and sees a cracked screen.\nTechnician: \"This wasn't like this when it went out. That's a $400 repair.\"\nYou know the crack was there when you got it, but you didn't report it at the time.",
+    "questions": ["What would you say to the technician?", "Tell us about a time you were blamed for something you did not do. How did you handle it?"],
+    "competencies": ["comm", "ethics", "resilience"],
+    "keyPoints": [
+      ["Stay calm and explain honestly that it was cracked when you received it", "Own your part: you should have reported it", "Suggest ways to verify, such as the previous borrower log"],
+      ["A specific, real example", "How you kept calm and gathered facts", "What you learnt and would do differently"]
+    ],
+    "guide": {
+      "approach": ["Be honest and calm, not defensive", "Own the small part that was yours", "Use a real example with reflection for the personal question"],
+      "pitfalls": ["Getting angry or accusing the technician", "A vague example with no learning"]
+    }
+  },
+  {
+    "id": "cv13", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Sports injury",
+    "role": "You are a team trainer for a club rugby side.",
+    "scene": "In the second half, a player, Tama, takes a heavy knock to the head. He gets up, wobbly.\nTama: \"I'm fine, I'm fine. Don't take me off, the selectors are watching.\"\nThe head coach shouts from the sideline: \"Is he right to go? We need him!\"",
+    "questions": ["What do you do?", "How would you explain your decision to the coach and to Tama afterwards?"],
+    "competencies": ["ethics", "comm", "resilience"],
+    "keyPoints": [
+      ["Remove him from play: suspected concussion needs assessment", "Player safety outweighs the game and selection", "Monitor him and arrange medical review"],
+      ["Explain the risks of a second head injury plainly", "Acknowledge his disappointment about the selectors", "Stand firm under pressure while staying respectful"]
+    ],
+    "guide": {
+      "approach": ["Make the safe call quickly and clearly", "Hold firm under pressure from coach and player", "Show empathy for what Tama stands to lose"],
+      "pitfalls": ["Letting him play on because he says he is fine", "Lecturing without acknowledging the selectors"]
+    }
+  },
+  {
+    "id": "cv14", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Neighbour's dog",
+    "role": "You live next door to an older woman, Mrs Clarke.",
+    "scene": "For a week you've heard Mrs Clarke's dog barking day and night. Her mail is piling up.\nAnother neighbour, Dev, says: \"Not our business. She probably went away and forgot the dog.\"\nYou haven't seen her in over a week.",
+    "questions": ["What would you do?", "When should we get involved in other people's private lives?"],
+    "competencies": ["problem", "empathy", "ethics"],
+    "keyPoints": [
+      ["Knock and check on her; look for signs she may be unwell", "If no answer, contact family if known or police for a welfare check", "Consider the dog's welfare too"],
+      ["When there is a real risk of harm", "Respect privacy when people are safe", "Start with the least intrusive step"]
+    ],
+    "guide": {
+      "approach": ["Read the signals of possible risk", "Escalate step by step: knock, family, welfare check", "Weigh privacy against harm"],
+      "pitfalls": ["Agreeing with Dev and waiting", "Breaking in immediately"]
+    }
+  },
+  {
+    "id": "cv15", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Doctor's mistake",
+    "role": "You are a medical student on placement.",
+    "scene": "You watch a junior doctor, Dr Patel, write up a medication dose that looks ten times higher than usual.\nYou mention it quietly.\nDr Patel: \"I've been on for thirteen hours. Are you questioning me? I know what I'm doing.\"\nThe nurse is about to collect the chart.",
+    "questions": ["What do you do now?", "How can healthcare teams make it easier for junior people to speak up?"],
+    "competencies": ["ethics", "comm", "collab"],
+    "keyPoints": [
+      ["Patient safety first: politely but clearly ask to double-check before the dose is given", "Involve the nurse or senior doctor if Dr Patel won't check", "Stay respectful and focus on the dose, not the person"],
+      ["Leaders invite questions", "Use structured tools for speaking up", "No-blame culture for raising concerns"]
+    ],
+    "guide": {
+      "approach": ["Escalate proportionately but don't let it go", "Keep the tone respectful and fact-focused", "Show insight into hierarchy and fatigue"],
+      "pitfalls": ["Backing down because you are 'just a student'", "Accusing Dr Patel in front of others"]
+    }
+  },
+  {
+    "id": "cv16", "format": "video", "kind": "personal", "status": "staging",
+    "title": "Interview nerves",
+    "role": "You are waiting outside a job interview with another applicant.",
+    "scene": "The other applicant, Leah, is shaking.\nLeah: \"I really need this job. My scholarship got cut. I think I'm going to throw up.\"\nYou are competing for the same single position.",
+    "questions": ["What would you say to Leah?", "Tell us about a time you helped someone even though it did not benefit you."],
+    "competencies": ["empathy", "self", "motivation"],
+    "keyPoints": [
+      ["Offer genuine reassurance and practical calming tips", "Competing doesn't stop you being kind", "Don't overpromise or pry"],
+      ["Specific example", "Why you chose to help", "What it taught you"]
+    ],
+    "guide": {
+      "approach": ["Show kindness that doesn't depend on self-interest", "Keep it real and brief", "Reflect honestly in the personal example"],
+      "pitfalls": ["Treating her as competition", "A generic example with no reflection"]
+    }
+  },
+  {
+    "id": "cv17", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Online review",
+    "role": "You are the owner of a small bakery.",
+    "scene": "Your employee Nina shows you a one-star online review.\nNina: \"This customer says I was rude and 'clearly didn't want to serve someone like her'. That's not true. She was yelling at me because we'd run out of gluten-free bread.\"\nThe review is getting lots of comments.",
+    "questions": ["How would you handle this with Nina?", "How would you respond to the customer?"],
+    "competencies": ["comm", "equity", "collab"],
+    "keyPoints": [
+      ["Listen to Nina and support her", "Gather facts; don't assume either side", "Consider whether there's anything to learn"],
+      ["Reply publicly with a calm, non-defensive tone", "Take the bias concern seriously and invite private contact", "Don't argue or reveal details online"]
+    ],
+    "guide": {
+      "approach": ["Support your staff while staying open to the complaint", "Respond publicly with respect", "Take any perception of discrimination seriously"],
+      "pitfalls": ["Defending Nina publicly by attacking the customer", "Blaming Nina without hearing her"]
+    }
+  },
+  {
+    "id": "cv18", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Exam stress",
+    "role": "You are a Year 13 student.",
+    "scene": "Your friend Hemi messages you at midnight before an exam.\nHemi: \"I can't do this anymore. Everyone expects me to get into med. I don't even know if I want it. I just want everything to stop.\"",
+    "questions": ["How would you respond to Hemi?", "What would you do after tonight?"],
+    "competencies": ["empathy", "comm", "ethics"],
+    "keyPoints": [
+      ["Take 'I want everything to stop' seriously: ask directly if he's safe", "If he may be at risk, contact an adult or emergency help; don't stay alone with it", "Listen without judgement"],
+      ["Check in the next day", "Encourage him to talk to a counsellor or trusted adult", "Look after your own wellbeing too"]
+    ],
+    "guide": {
+      "approach": ["Recognise possible risk and respond to it", "Listen and stay with him while getting help", "Follow up and know your limits"],
+      "pitfalls": ["Only talking about exam tips", "Promising to keep it secret if he's at risk"]
+    }
+  },
+  {
+    "id": "cv19", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Charity fundraiser",
+    "role": "You are treasurer of a student charity group.",
+    "scene": "After a bake sale, you count the cash. It's $80 short of the sales record.\nThe president, Oliver, says: \"I borrowed it for my bus pass. I'll put it back next week. Just don't mention it, it's embarrassing.\"",
+    "questions": ["What do you do?", "What does it mean to be trustworthy with other people's money?"],
+    "competencies": ["ethics", "comm", "problem"],
+    "keyPoints": [
+      ["Tell Oliver clearly it isn't okay, even if he plans to repay", "Ask him to repay before the accounts are reported, or disclose it to the group adviser", "Record the shortfall accurately"],
+      ["Donors trust money goes to the cause", "Transparency even when it's uncomfortable", "Clear rules for handling cash"]
+    ],
+    "guide": {
+      "approach": ["Be kind but firm about honesty", "Give Oliver the chance to put it right himself", "Explain trust in terms of donors and the cause"],
+      "pitfalls": ["Covering for him", "Going straight to the whole group to shame him"]
+    }
+  },
+  {
+    "id": "cv20", "format": "video", "kind": "interpersonal", "status": "staging",
+    "title": "Bus stop",
+    "role": "You are waiting at a bus stop.",
+    "scene": "A teenager is shouting at an older man who has dropped his groceries.\nTeenager: \"Watch where you're going, old man!\"\nThe man looks shaken and is struggling to pick up his things. Other people are looking at their phones.",
+    "questions": ["What would you do?", "Why do you think bystanders often don't help, and what can change that?"],
+    "competencies": ["empathy", "problem", "self"],
+    "keyPoints": [
+      ["Help the older man pick up his things and check he's okay", "Keep yourself safe; don't escalate with the teenager", "Call for help if the situation becomes threatening"],
+      ["Diffusion of responsibility: everyone assumes someone else will act", "Being the first to act makes others join in", "Small actions matter"]
+    ],
+    "guide": {
+      "approach": ["Help the person in need first", "Stay safe and de-escalate", "Show insight into bystander behaviour"],
+      "pitfalls": ["Confronting the teenager aggressively", "Doing nothing because others aren't"]
+    }
+  }
+]

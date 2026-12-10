@@ -25,6 +25,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/app/progress" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Progress</Link>
             <Link href="/app/training/speed-reading" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Training</Link>
             <Link href="/app/interview" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Interview</Link>
+            <Link href="/app/casper" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Casper</Link>
             <Link href="/app/account" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Account</Link>
           </div>
           <div className="flex gap-3 items-center">
