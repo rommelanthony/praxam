@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { COMPETENCY_KEYS, allScenarios, breakPoints, pickScenarios, wpm, type Scenario } from '../lib/casper/content';
+import { COMPETENCY_KEYS, EXEMPLAR_LEVELS, allScenarios, breakPoints, pickScenarios, wpm, type Scenario } from '../lib/casper/content';
 import { buildPrompt, cleanFeedback } from '../lib/casper/prompt';
 
 const all = allScenarios();
@@ -19,7 +19,8 @@ test('scenario bank is well formed', () => {
     if (s.format === 'video') assert.ok(s.role, `${s.id} needs a role`);
     assert.ok(!/acuity/i.test(JSON.stringify(s)), `${s.id} mentions Acuity`);
   }
-  assert.ok(all.filter((s) => s.format === 'video').length >= 8);
+  assert.ok(all.filter((s) => s.format === 'video').length >= 20);
+  assert.equal(all.length, 66);
   assert.ok(all.filter((s) => s.format === 'typed').length >= 14);
   // every competency is practised somewhere
   for (const k of COMPETENCY_KEYS) assert.ok(all.some((s) => s.competencies.includes(k)), k);
@@ -64,4 +65,37 @@ test('prompt includes both questions and answers', () => {
   ]);
   assert.ok(p.includes(s.questions[0]) && p.includes(s.questions[1]));
   assert.ok(p.includes('first answer') && p.includes('second answer'));
+});
+
+test('every scenario has weak, fair, good and strong example answers to both questions', () => {
+  for (const s of all) {
+    assert.ok(s.exemplars, `${s.id} has no exemplars`);
+    assert.deepEqual(s.exemplars!.map((e) => e.level), EXEMPLAR_LEVELS, s.id);
+    for (const e of s.exemplars!) {
+      assert.equal(e.answers.length, 2, `${s.id} ${e.level}`);
+      assert.ok(e.answers.every((x) => x.trim().length > 0) && e.why.trim(), `${s.id} ${e.level}`);
+    }
+    // a strong typed pair must be writable in 3.5 minutes at about 40 wpm
+    if (s.format === 'typed') {
+      const words = s.exemplars![3].answers.join(' ').split(/\s+/).length;
+      assert.ok(words <= 150, `${s.id} strong typed answer is ${words} words`);
+    }
+  }
+});
+
+test('no orphan exemplars', async () => {
+  const ids = new Set(all.map((s) => s.id));
+  for (const f of ['exemplars-1', 'exemplars-2', 'exemplars-3']) {
+    const data = (await import(`../lib/casper/data/${f}.json`, { with: { type: 'json' } })).default as Record<string, unknown>;
+    for (const k of Object.keys(data)) assert.ok(ids.has(k), `${f} has unknown id ${k}`);
+  }
+});
+
+test('prompt includes the strong example for calibration', () => {
+  const s = all.find((x) => x.exemplars)!;
+  const p = buildPrompt(s, [
+    { text: 'a', words: 1, durationS: 1, allowedS: 60, mediaPath: null, mime: null, bytes: null },
+    { text: 'b', words: 1, durationS: 1, allowedS: 60, mediaPath: null, mime: null, bytes: null },
+  ]);
+  assert.ok(p.includes(s.exemplars![3].answers[0]));
 });
