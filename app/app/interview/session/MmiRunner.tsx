@@ -9,6 +9,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useMmiRecorder, type RecordMode } from '@/lib/mmi/useMmiRecorder';
 import { LiveTranscript, readAloud, speechRecognitionSupported, stopReading } from '@/lib/mmi/speech';
 import type { Edition, Preset, Station } from '@/lib/mmi/content';
+import StationTable from '@/components/mmi/StationTable';
 
 type Phase = 'intro' | 'check' | 'read' | 'prep' | 'resp' | 'trans' | 'finishing';
 type Props = {
@@ -377,6 +378,7 @@ export default function MmiRunner({ userId, edition, lang, kind, preset, station
           </div>
           <h1 className="text-[clamp(1.4rem,2.4vw,1.9rem)] font-bold text-navy">{station.title}</h1>
           <p className="text-[17px] leading-relaxed text-ink">{station.scenario}</p>
+          {station.table && <StationTable table={station.table} />}
           <p className="text-[17px] font-semibold text-navy border-l-4 border-teal pl-4">{station.question}</p>
           <label className="block">
             <span className="text-[13px] text-ink-muted">Notes (on the day, use paper)</span>

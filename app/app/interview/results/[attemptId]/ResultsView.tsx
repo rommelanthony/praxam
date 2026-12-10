@@ -5,6 +5,8 @@ import type { MmiFeedback } from '@/db/schema';
 import { deliveryStats } from '@/lib/mmi/delivery';
 import type { StudyData } from '@/lib/mmi/train/study';
 import StudyPanel from '@/components/mmi/StudyPanel';
+import StationTable from '@/components/mmi/StationTable';
+import type { StationTable as StationTableData } from '@/lib/mmi/content';
 
 export type ResultItem = {
   id: string;
@@ -13,6 +15,7 @@ export type ResultItem = {
   title: string;
   domain: string;
   scenario: string;
+  table: StationTableData | null;
   question: string;
   attributes: Array<{ key: string; label: string; levels: { '1': string; '3': string; '5': string } }>;
   mediaUrl: string | null;
@@ -131,6 +134,7 @@ export default function ResultsView({ attemptId, edition, kind, expected, starte
                 <div className="text-[13px] text-ink-muted">Station {it.position + 1} · {it.domain} · {it.durationS}s of {it.allowedS}s · {it.wordCount} words</div>
                 <h2 className="text-[1.25rem] font-bold text-navy">{it.title}</h2>
                 <p className="text-[14.5px] text-ink-soft mt-1">{it.question}</p>
+                {it.table && <details className="mt-2"><summary className="cursor-pointer text-[14px] text-teal-deep">Show the data</summary><StationTable table={it.table} /></details>}
               </div>
               {it.aiStatus === 'done' && it.aiFeedback && (
                 <span className="px-3 py-1 rounded-pill text-[13px] font-bold" style={{ background: BAND_STYLE[it.aiFeedback.band]?.bg, color: BAND_STYLE[it.aiFeedback.band]?.fg }}>{it.aiFeedback.band}</span>

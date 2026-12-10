@@ -8,6 +8,7 @@ import type { DrillItem, LineItem, OpeningItem, PairItem, SpotItem, UnpackItem }
 import { OPENING_CHECKS, OPENING_READ_S, OPENING_WRITE_S, UNPACK_S, type DrillInfo } from '@/lib/mmi/train/types';
 import { deliveryStats } from '@/lib/mmi/delivery';
 import { openPaywall } from '@/components/PaywallModal';
+import StationTable from '@/components/mmi/StationTable';
 
 type Answer = { itemId: string; choice: string | number | string[] | null; correct: boolean; text?: string };
 type Props = { drill: DrillInfo; edition: Edition; items: DrillItem[]; roundsLeft: number | null };
@@ -170,6 +171,7 @@ function Spot({ item, answer, onAnswer }: ItemProps<SpotItem>) {
     <div>
       <Prompt label={item.title}>
         <p className="text-ink mb-2">{item.scenario}</p>
+        {item.table && <StationTable table={item.table} />}
         <p className="font-semibold text-navy">{item.question}</p>
       </Prompt>
       <p className="font-semibold text-navy mb-3">What type of station is this?</p>

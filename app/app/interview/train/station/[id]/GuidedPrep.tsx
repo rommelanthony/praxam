@@ -6,8 +6,10 @@ import { useEffect, useState } from 'react';
 import type { Edition } from '@/lib/mmi/content';
 import type { StudyData } from '@/lib/mmi/train/study';
 import StudyPanel from '@/components/mmi/StudyPanel';
+import StationTable from '@/components/mmi/StationTable';
+import type { StationTable as StationTableData } from '@/lib/mmi/content';
 
-type Props = { edition: Edition; station: { id: string; title: string; domain: string; scenario: string; question: string }; data: StudyData };
+type Props = { edition: Edition; station: { id: string; title: string; domain: string; scenario: string; question: string; table: StationTableData | null }; data: StudyData };
 
 export default function GuidedPrep({ edition, station, data }: Props) {
   const storeKey = `mmi-guided:${edition}:${station.id}`;
@@ -42,6 +44,7 @@ export default function GuidedPrep({ edition, station, data }: Props) {
       <div className="rounded-lg border border-line bg-surface-cool p-5 mb-6">
         <div className="text-[12.5px] font-semibold uppercase tracking-wider text-ink-muted mb-1">{station.domain}</div>
         <p className="text-ink mb-2">{station.scenario}</p>
+        {station.table && <StationTable table={station.table} />}
         <p className="font-semibold text-navy">{station.question}</p>
       </div>
 
