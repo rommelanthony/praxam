@@ -7,6 +7,7 @@ import QuestionImages from '@/components/practice/QuestionImages';
 import ExplanationBody from '@/components/practice/ExplanationBody';
 import YesNoStatements from '@/components/practice/YesNoStatements';
 import { isAnswerCorrect, isYesNo } from '@/lib/questions/yesno';
+import { gradeAnswer } from '@/lib/questions/grading';
 import { openPaywall } from '@/components/PaywallModal';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
 import ExamRunner, { type ExamItem } from '@/components/exam/ExamRunner';
@@ -154,6 +155,12 @@ export default function SubtestPage() {
 
   const current = questions[index];
   const isLast = index === questions.length - 1;
+  // SJ scale items: one step from the key earns partial credit (UCAT rule).
+  // Uses the shared grading rule (lib/questions/grading.ts) so display and marks agree.
+  const sjGrade =
+    current && state !== 'unanswered' && !isYesNo(current) && gradeAnswer(current, picked).partial
+      ? 'partial'
+      : null;
   const progress = questions.length > 0 ? (index / questions.length) * 100 : 0;
 
   function pick(letter: string) {
@@ -332,6 +339,8 @@ export default function SubtestPage() {
             cls += 'border-line hover:border-teal-soft hover:bg-teal-50/30 bg-surface cursor-pointer';
           } else if (isCorrect) {
             cls += 'border-green-400 bg-green-50 text-green-900 cursor-default';
+          } else if (isPicked && !isCorrect && sjGrade === 'partial') {
+            cls += 'border-amber-400 bg-amber-50 text-amber-900 cursor-default';
           } else if (isPicked && !isCorrect) {
             cls += 'border-red-400 bg-red-50 text-red-900 cursor-default';
           } else {
@@ -359,9 +368,17 @@ export default function SubtestPage() {
         <div className={`rounded-lg p-4 mb-6 text-[14px] leading-relaxed border ${
           state === 'correct'
             ? 'bg-green-50 border-green-200 text-green-900'
-            : 'bg-red-50 border-red-200 text-red-900'
+            : sjGrade === 'partial'
+              ? 'bg-amber-50 border-amber-200 text-amber-900'
+              : 'bg-red-50 border-red-200 text-red-900'
         }`}>
-          <p className="font-semibold mb-1">{state === 'correct' ? '✓ Correct' : '✗ Incorrect'}</p>
+          <p className="font-semibold mb-1">
+            {state === 'correct'
+              ? '✓ Correct'
+              : sjGrade === 'partial'
+                ? '≈ Close: partial credit (one step from the best answer)'
+                : '✗ Incorrect'}
+          </p>
           <ExplanationBody text={current.explanation} isCorrect={state === 'correct'} />
         </div>
       )}
