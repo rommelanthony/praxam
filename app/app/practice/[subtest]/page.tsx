@@ -50,6 +50,7 @@ export default function SubtestPage() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState(false);
   const [paywall, setPaywall] = useState<PaywallState | null>(null);
+  const [retired, setRetired] = useState(false);
 
   // Fire the paywall modal with practice-specific copy. Used by both
   // fetchQuestions (when the bulk fetch returns the paywall arm) and the
@@ -69,6 +70,13 @@ export default function SubtestPage() {
     const key = SLUG_TO_KEY[subtest];
     const res = await fetch(`/api/questions?subtest=${key}&limit=20`);
     const data = await res.json();
+
+    // Abstract Reasoning left the UCAT in 2025 and is no longer served.
+    if (data.retired) {
+      setRetired(true);
+      setLoading(false);
+      return;
+    }
 
     // Free user hit the 10-per-subtest hard-stop. Show lock state + fire
     // the paywall modal. Don't try to create a session — there are no
@@ -175,6 +183,19 @@ export default function SubtestPage() {
       >
         Upgrade to Pro
       </button>
+    </div>
+  );
+
+  if (retired) return (
+    <div className="container-px py-16 max-w-2xl mx-auto text-center">
+      <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-bold tracking-tight text-navy mb-3">
+        Abstract Reasoning is no longer in the UCAT
+      </h1>
+      <p className="text-ink-soft mb-6">
+        UCAT removed Abstract Reasoning from 2025. The test now has four subtests: Verbal Reasoning,
+        Decision Making, Quantitative Reasoning and Situational Judgement.
+      </p>
+      <button onClick={() => router.push('/app/practice')} className="btn btn-teal">Choose a subtest</button>
     </div>
   );
 

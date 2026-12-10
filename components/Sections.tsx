@@ -9,9 +9,9 @@ export function Stats() {
     <div className="border-y border-line bg-surface-cool">
       <div className="container-px grid grid-cols-2 sm:grid-cols-4 py-9">
         {[
-          { num: '4,000+', label: 'Practice questions', accent: true },
-          { num: '5', label: 'UCAT subtests covered' },
-          { num: '15+', label: 'Full mock exams' },
+          { num: '3,600+', label: 'Practice questions', accent: true },
+          { num: '4', label: 'UCAT subtests covered' },
+          { num: '260+', label: 'SJ scenarios' },
           { num: '£0', label: 'To get started', accent: true },
         ].map((s, i) => (
           <div key={i} className="text-center px-3 border-r border-dashed border-line-strong last:border-r-0 sm:[&:nth-child(2)]:border-r-0 sm:[&:nth-child(2)]:border-r">
@@ -36,11 +36,11 @@ export function Features() {
   const features = [
     {
       title: 'Real questions, decoded',
-      body: 'Every question comes with a full worked explanation written by people who scored in the top decile. We teach the pattern — not just the answer.',
+      body: 'Every question comes with a worked explanation. We teach the pattern — not just the answer.',
     },
     {
-      title: 'Track your weak spots',
-      body: 'Honest analytics by subtest, sub-topic and question type. We show you what to drill next — not just an overall percentage that hides everything.',
+      title: 'See where you stand',
+      body: 'Track your accuracy by subtest, keep a daily streak, and test your pace with timed 10-question Challenges.',
     },
     {
       title: 'Built for the train',
@@ -79,7 +79,7 @@ export function SampleSection() {
       <div className="container-px">
         <div className="max-w-3xl mb-14">
           <div className="section-eyebrow">Try it</div>
-          <h2 className="section-title">A real Verbal Reasoning question.</h2>
+          <h2 className="section-title">A sample Verbal Reasoning question.</h2>
           <p className="section-sub">Pick an answer. We&apos;ll show you the reasoning — not just whether you got it right.</p>
         </div>
         <div className="rounded-xl p-8 md:p-16 border border-line" style={{ background: 'linear-gradient(180deg, var(--paper) 0%, var(--surface-cool) 100%)' }}>
@@ -109,7 +109,7 @@ export function Pricing() {
             <div className="text-[2.6rem] font-extrabold tracking-tight leading-none text-navy">£0<span className="text-[0.95rem] font-medium text-ink-muted"> / forever</span></div>
             <p className="text-[14.5px] text-ink-soft mt-3 mb-7 min-h-[40px]">Enough to know if PracXAM clicks for you.</p>
             <ul className="flex-grow mb-7 list-none">
-              {['50 practice questions across all subtests', 'Worked explanations on every question', 'Basic progress tracking', 'One free mock exam'].map((t) => (
+              {['Free questions in all 4 UCAT subtests', 'Served as full passage sets, like the real test', 'Worked explanations on every question', 'Basic progress tracking'].map((t) => (
                 <li key={t} className="flex gap-2.5 items-start py-2 text-[14.5px] text-ink-soft">
                   <span className="flex-shrink-0 mt-0.5">{tierCheck('#1B9D9D')}</span>
                   {t}
@@ -124,7 +124,7 @@ export function Pricing() {
             <div className="text-[2.6rem] font-extrabold tracking-tight leading-none text-white">£9<span className="text-[0.95rem] font-medium text-white/65"> / month</span></div>
             <p className="text-[14.5px] text-white/80 mt-3 mb-7 min-h-[40px]">Everything you need to get the score you actually want.</p>
             <ul className="flex-grow mb-7 list-none">
-              {['Full library — 4,000+ questions across all 5 subtests', '15+ full-length mock exams under exam conditions', 'Per-topic analytics with weak-spot drills', 'Strategy guides for each subtest', 'Cancel anytime — no minimum term'].map((t) => (
+              {['Full library — 3,600+ questions across all 4 UCAT subtests', 'No repeats until you have seen the whole bank', 'Timed 10-question Challenges', 'Full MMI interview drills (NZ and AU)', 'Cancel anytime — no minimum term'].map((t) => (
                 <li key={t} className="flex gap-2.5 items-start py-2 text-[14.5px] text-white/95">
                   <span className="flex-shrink-0 mt-0.5">{tierCheck('white')}</span>
                   {t}
@@ -141,11 +141,11 @@ export function Pricing() {
 
 const faqs = [
   { q: 'When should I start UCAT prep?', a: 'Most successful candidates start 8-12 weeks before their test date. You don’t need 6 months — you need consistent, focused practice. PracXAM is designed for short daily sessions on your phone, which works far better than weekend cramming.' },
-  { q: 'How is this different from Medify or MedEntry?', a: 'Two things. First, our explanations actually teach you the underlying pattern, not just confirm the answer. Second, our analytics are honest — we tell you exactly which sub-topics you’re weak in, not a single useless overall score. The library size is comparable; the difference is what you do with it.' },
+  { q: 'How is this different from Medify or MedEntry?', a: 'Our explanations teach the underlying pattern, not just confirm the answer, and practice is built for short daily sessions on your phone. We also cover MMI interview practice for NZ and Australian medical schools.' },
   { q: 'Can I cancel anytime?', a: 'Yes. You can cancel from your account settings in two clicks, and you’ll keep Pro access until the end of your billing month. We don’t lock you into annual plans or anything that requires a phone call to cancel.' },
-  { q: 'Do you cover Situational Judgement?', a: 'Yes — SJT is fully covered with 200+ scenarios and detailed reasoning for each appropriateness rating. SJT is the most under-prepared subtest, which makes it the easiest place to gain marks.' },
+  { q: 'Do you cover Situational Judgement?', a: 'Yes. Situational Judgement has 260+ scenarios with reasoning for each rating. It is often the least-prepared subtest, which makes it a good place to gain marks.' },
   { q: 'Can I use this on my phone?', a: 'Yes. PracXAM is mobile-first, not "responsive as an afterthought" — you’ll do most of your practice on the bus or between lessons.' },
-  { q: 'What if my test is in 2 weeks?', a: 'Use it. Our crash-course mode prioritises the highest-yield questions and the topics where most candidates lose the most marks. It won’t fix months of avoidance — but it will materially improve your score in 14 days.' },
+  { q: 'What if my test is in 2 weeks?', a: 'Use it. Do a set every day in each subtest and read the explanation for every question you miss. Timed Challenges help you get used to the pace.' },
 ];
 
 export function Faq() {

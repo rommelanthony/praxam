@@ -12,6 +12,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import { getNextQuestionsForUser } from '@/lib/questions/gating';
+import { isActiveSubtest } from '@/lib/questions/active';
 
 export async function GET(req: NextRequest) {
   const subtest = req.nextUrl.searchParams.get('subtest');
@@ -19,6 +20,10 @@ export async function GET(req: NextRequest) {
 
   if (!subtest) {
     return NextResponse.json({ error: 'subtest required' }, { status: 400 });
+  }
+  // Abstract Reasoning left the UCAT in 2025: hidden, not deleted.
+  if (!isActiveSubtest(subtest)) {
+    return NextResponse.json({ questions: [], retired: true });
   }
 
   const supabase = await createClient();
@@ -30,10 +35,8 @@ export async function GET(req: NextRequest) {
   const profile = await getOrCreateProfile(user.id, user.email!);
   const plan = profile.plan as 'free' | 'pro';
 
-  // alreadyAttempted intentionally unset — bulk fetch at session start
-  // doesn't dedupe against prior sessions. The Pro path stays
-  // byte-identical to the pre-PR response shape (no paywall key).
-  // pickNextQuestion (C4) is where recent-dedup is wanted.
+  // Serves whole passage sets. Pro skips questions already answered in
+  // earlier sessions (recycles once the pool is exhausted).
   const result = await getNextQuestionsForUser({
     userId: user.id,
     subtest,
