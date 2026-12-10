@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import PraxamMark from '@/components/PraxamMark';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+// Self-hosted (app/fonts) so builds don't fetch Google Fonts, which failed
+// intermittently on Vercel. Same families, weights and CSS variables as before.
+const inter = localFont({
+  src: './fonts/inter-latin-wght.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const jetbrains = localFont({
+  src: './fonts/jetbrains-mono-latin-wght.woff2',
+  weight: '100 800',
   variable: '--font-jetbrains',
   display: 'swap',
 });
