@@ -17,7 +17,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <nav className="app-nav">
         <div className="container-px flex items-center justify-between py-4">
           <Logo href="/app" />
-          <div className="hidden md:flex gap-5 lg:gap-7 items-center">
+          <div className="hidden md:flex gap-4 lg:gap-5 xl:gap-7 items-center whitespace-nowrap">
             <Link href="/app" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Dashboard</Link>
             <Link href="/app/practice" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Practice</Link>
             <Link href="/app/mock" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Mock exam</Link>
@@ -29,7 +29,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/app/account" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Account</Link>
           </div>
           <div className="flex gap-3 items-center">
-            <span className="hidden sm:inline text-[13px] text-ink-muted">{user?.email}</span>
+            <span className="hidden 2xl:inline text-[13px] text-ink-muted">{user?.email}</span>
             <form action={signOut}>
               <button type="submit" className="btn btn-ghost">Sign out</button>
             </form>
