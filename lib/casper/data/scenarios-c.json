@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ct21", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "The wrong address",
+    "scene": "You deliver food for an app. The customer's address is wrong and they don't answer the phone. The app says to dispose of undeliverable food. A person sleeping rough nearby asks if they can have it.",
+    "questions": ["What would you do?", "When is it right to bend a company rule?"],
+    "competencies": ["ethics", "empathy", "problem"],
+    "keyPoints": [
+      ["Try the customer again and contact support first", "Consider asking support for permission to give it away", "Treat the person with dignity"],
+      ["When the rule's purpose isn't served and no one is harmed", "Be transparent rather than secretive", "Consider consequences for your job"]
+    ],
+    "guide": {
+      "approach": ["Exhaust the legitimate steps", "Weigh waste and kindness against the rule", "Be open about what you did"],
+      "pitfalls": ["Assuming rules never bend", "Ignoring the person or treating them as a nuisance"]
+    }
+  },
+  {
+    "id": "ct22", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Working with someone difficult",
+    "scene": "Think of someone you found difficult to work with.",
+    "questions": ["What made it difficult?", "What did you do to make the relationship work, and what would you do differently?"],
+    "competencies": ["collab", "self", "comm"],
+    "keyPoints": [
+      ["Describe behaviour, not personality", "Consider your own contribution", "The impact on the task"],
+      ["Concrete actions: talking it through, clarifying roles", "Result", "Honest reflection"]
+    ],
+    "guide": {
+      "approach": ["Be fair to the other person", "Own your part", "Show specific actions and learning"],
+      "pitfalls": ["Painting the other person as the villain", "No action taken"]
+    }
+  },
+  {
+    "id": "ct23", "format": "typed", "kind": "policy", "status": "staging",
+    "title": "Rural doctors",
+    "scene": "Rural towns struggle to recruit doctors. One proposal: medical graduates must work two years in a rural area before practising in cities.",
+    "questions": ["What are the pros and cons of this proposal?", "What other ways could rural healthcare be improved?"],
+    "competencies": ["equity", "problem", "motivation"],
+    "keyPoints": [
+      ["Pro: better access for rural communities", "Con: forced service may harm morale and retention; family obligations", "Fairness to graduates"],
+      ["Rural training pathways and recruiting rural students", "Telehealth, nurse practitioners", "Incentives and support"]
+    ],
+    "guide": {
+      "approach": ["Balance community need with individual rights", "Offer realistic alternatives", "Mention evidence like rural background predicting rural practice"],
+      "pitfalls": ["Dismissing rural needs", "Ignoring graduates' circumstances"]
+    }
+  },
+  {
+    "id": "ct24", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Social media post",
+    "scene": "A friend who is a nursing student posts a selfie from a hospital ward on social media. In the background, a patient's name is visible on a whiteboard.",
+    "questions": ["What would you do?", "What responsibilities do healthcare students have online?"],
+    "competencies": ["ethics", "comm", "empathy"],
+    "keyPoints": [
+      ["Message the friend privately and quickly so they can remove it", "Explain the privacy risk kindly", "If they refuse, consider telling the placement supervisor"],
+      ["Protect patient privacy", "Professional standards apply online", "Think before posting from work"]
+    ],
+    "guide": {
+      "approach": ["Act quickly to limit harm", "Approach the friend privately first", "Understand professional responsibility"],
+      "pitfalls": ["Commenting publicly on the post", "Ignoring it"]
+    }
+  },
+  {
+    "id": "ct25", "format": "typed", "kind": "quote", "status": "staging",
+    "title": "Mistakes",
+    "scene": "\"The only real mistake is the one from which we learn nothing.\"",
+    "questions": ["Do you agree? Why?", "Describe a mistake you made and what you learnt."],
+    "competencies": ["self", "resilience", "ethics"],
+    "keyPoints": [
+      ["Learning from mistakes matters", "But some mistakes cause harm regardless of learning", "Taking responsibility"],
+      ["A specific mistake", "Own the impact on others", "Concrete change since"]
+    ],
+    "guide": {
+      "approach": ["Agree with nuance: harm still matters", "Give a real mistake with consequences", "Show change in behaviour"],
+      "pitfalls": ["Minimising consequences of mistakes", "A trivial example"]
+    }
+  },
+  {
+    "id": "ct26", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Elderly driver at work",
+    "scene": "At your part-time job at a garden centre, an older regular customer reverses into a parked car and drives off. Only you saw it. The damaged car belongs to another customer.",
+    "questions": ["What would you do?", "Would your answer change if the older customer was a family friend?"],
+    "competencies": ["ethics", "problem", "equity"],
+    "keyPoints": [
+      ["Note details and tell the car owner and your manager", "Report honestly", "Consider the older driver's wellbeing; they may not have noticed"],
+      ["Fairness requires the same answer", "May handle it more personally, but still honest", "Recognise the pull of loyalty"]
+    ],
+    "guide": {
+      "approach": ["Do the honest thing", "Be fair and kind to both people", "Show consistency"],
+      "pitfalls": ["Staying silent", "Assuming the older driver is malicious"]
+    }
+  },
+  {
+    "id": "ct27", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Receiving criticism",
+    "scene": "Think of a time you received critical feedback.",
+    "questions": ["What was the feedback and how did you initially react?", "What did you do with it?"],
+    "competencies": ["self", "resilience", "comm"],
+    "keyPoints": [
+      ["Honest initial reaction", "Why it was hard to hear", "Context"],
+      ["Reflected and asked for clarification", "Specific changes made", "Outcome"]
+    ],
+    "guide": {
+      "approach": ["Be honest about your first reaction", "Show reflection", "Show change"],
+      "pitfalls": ["Claiming you always take criticism well", "No action"]
+    }
+  },
+  {
+    "id": "ct28", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "The scholarship form",
+    "scene": "A friend asks you to read their scholarship application. You notice they've exaggerated their volunteering hours by a lot. They say, \"Everyone does it.\"",
+    "questions": ["What would you say?", "How should you respond if they submit it anyway?"],
+    "competencies": ["ethics", "comm", "equity"],
+    "keyPoints": [
+      ["Tell them honestly it's misleading", "Point out risks: verification, losing the scholarship", "Help them describe real experience strongly"],
+      ["You've done your part by advising them", "Consider the unfairness to other applicants", "Weigh whether reporting is proportionate"]
+    ],
+    "guide": {
+      "approach": ["Advise honestly but supportively", "Help them strengthen the truthful version", "Think through your options after"],
+      "pitfalls": ["Going along with 'everyone does it'", "Reporting them immediately"]
+    }
+  },
+  {
+    "id": "ct29", "format": "typed", "kind": "policy", "status": "staging",
+    "title": "Free GP visits",
+    "scene": "A government proposes making GP visits free for everyone under 25, funded by higher taxes.",
+    "questions": ["What are the arguments for and against?", "Is this the best way to improve young people's health? What else could work?"],
+    "competencies": ["equity", "problem", "ethics"],
+    "keyPoints": [
+      ["For: removes cost barrier; early care", "Against: cost; may not reach those with other barriers", "Opportunity cost"],
+      ["Youth-friendly services, mental health", "School-based clinics", "Targeting those most in need"]
+    ],
+    "guide": {
+      "approach": ["Present balanced arguments", "Recognise barriers beyond cost", "Suggest targeted alternatives"],
+      "pitfalls": ["Only considering cost", "Ignoring who misses out"]
+    }
+  },
+  {
+    "id": "ct30", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Coach shouting",
+    "scene": "You're a junior assistant coach for a children's swimming club. The head coach often shouts at the kids and calls one child \"useless\". Parents haven't noticed.",
+    "questions": ["What would you do?", "How do you raise concerns about someone more senior?"],
+    "competencies": ["ethics", "comm", "empathy"],
+    "keyPoints": [
+      ["Children's wellbeing first", "Speak to the coach privately if safe", "Report to the club's welfare officer or committee"],
+      ["Use facts and specific examples", "Use the proper channels", "Be respectful but persistent"]
+    ],
+    "guide": {
+      "approach": ["Protect the children", "Raise it via appropriate channels", "Stay professional"],
+      "pitfalls": ["Staying quiet because you're junior", "Confronting the coach in front of the children"]
+    }
+  },
+  {
+    "id": "ct31", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Someone different from you",
+    "scene": "Think about a time you worked with or helped someone whose background, culture or beliefs were very different from yours.",
+    "questions": ["What was the situation and what did you learn about them?", "What did you learn about yourself?"],
+    "competencies": ["equity", "self", "empathy"],
+    "keyPoints": [
+      ["Specific situation", "What you learnt about their perspective", "How you adjusted"],
+      ["Assumptions you held", "How your view changed", "Application since"]
+    ],
+    "guide": {
+      "approach": ["Show genuine curiosity", "Recognise your own assumptions", "Show learning in action"],
+      "pitfalls": ["Stereotyping in the description", "Making yourself the hero"]
+    }
+  },
+  {
+    "id": "ct32", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Late assignment rule",
+    "scene": "You're a tutor marking first-year assignments. One student submitted two hours late with no extension. The rule is a zero for late work. The student emails saying their internet failed during a power cut.",
+    "questions": ["What would you do?", "How do you apply rules fairly when circumstances differ?"],
+    "competencies": ["equity", "problem", "comm"],
+    "keyPoints": [
+      ["Check if the power cut is verifiable", "Consult the course coordinator", "Respond to the student promptly and kindly"],
+      ["Consistent process for exceptions", "Evidence-based", "Transparent"]
+    ],
+    "guide": {
+      "approach": ["Neither automatic zero nor automatic pass", "Check facts and process", "Treat all students consistently"],
+      "pitfalls": ["Making an exception just because they asked", "Rigidly applying zero"]
+    }
+  },
+  {
+    "id": "ct33", "format": "typed", "kind": "quote", "status": "staging",
+    "title": "Listening",
+    "scene": "\"Most people do not listen with the intent to understand; they listen with the intent to reply.\"",
+    "questions": ["What does this mean to you?", "Describe a time when really listening to someone changed the outcome."],
+    "competencies": ["comm", "empathy", "self"],
+    "keyPoints": [
+      ["Active listening vs waiting to talk", "Effects on relationships", "Examples"],
+      ["A real example", "What you heard that you'd have missed", "Outcome"]
+    ],
+    "guide": {
+      "approach": ["Explain the idea simply", "Use a real example", "Reflect on your own habits"],
+      "pitfalls": ["Generic definition only", "An example with no change in outcome"]
+    }
+  },
+  {
+    "id": "ct34", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Group trip",
+    "scene": "You're organising a class trip. One student says she can't afford the $150 cost but asks you not to tell anyone. The teacher has asked for a final list of who is going.",
+    "questions": ["What would you do?", "How can events be planned so cost doesn't exclude people?"],
+    "competencies": ["equity", "empathy", "problem"],
+    "keyPoints": [
+      ["Respect her privacy", "Discreetly let the teacher know there's a cost barrier without naming her, or ask her permission", "Look for hardship funds"],
+      ["Fundraising, sliding scale, cheaper options", "Ask about cost early and anonymously", "Normalise support"]
+    ],
+    "guide": {
+      "approach": ["Protect dignity", "Find a practical solution", "Design for inclusion"],
+      "pitfalls": ["Telling the class", "Leaving her off without trying"]
+    }
+  },
+  {
+    "id": "ct35", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Pressure",
+    "scene": "Think about a time you were under a lot of pressure.",
+    "questions": ["What was causing the pressure and how did it affect you?", "What strategies did you use, and which worked best?"],
+    "competencies": ["resilience", "self", "motivation"],
+    "keyPoints": [
+      ["Specific situation", "Honest about impact", "Stakes"],
+      ["Concrete strategies: planning, support, rest", "What worked and what didn't", "What you'd use again"]
+    ],
+    "guide": {
+      "approach": ["Be specific and honest", "Name strategies", "Reflect on effectiveness"],
+      "pitfalls": ["Saying pressure doesn't affect you", "Only listing strategies with no example"]
+    }
+  },
+  {
+    "id": "ct36", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "A colleague's drinking",
+    "scene": "You work in a hospital kitchen. Twice this month, a colleague has come to work smelling of alcohol. Today, they cut themselves and say, \"Don't tell anyone, I'll lose my job.\"",
+    "questions": ["What would you do?", "How can you support a colleague while keeping others safe?"],
+    "competencies": ["ethics", "empathy", "comm"],
+    "keyPoints": [
+      ["First aid for the cut", "Safety risk: tell the supervisor", "Speak to the colleague kindly about getting help"],
+      ["Employee assistance programmes", "Don't promise secrecy when safety is at risk", "Follow up with care"]
+    ],
+    "guide": {
+      "approach": ["Address immediate safety", "Be honest that you can't keep it secret", "Show compassion"],
+      "pitfalls": ["Keeping the secret", "Reporting without any care for the person"]
+    }
+  },
+  {
+    "id": "ct37", "format": "typed", "kind": "policy", "status": "staging",
+    "title": "AI in healthcare",
+    "scene": "A hospital wants to use an AI tool to read X-rays before a radiologist checks them, to reduce waiting times.",
+    "questions": ["What are the benefits and risks?", "What safeguards would you want before it's used?"],
+    "competencies": ["problem", "ethics", "equity"],
+    "keyPoints": [
+      ["Benefits: speed, consistency", "Risks: errors, bias in training data, over-reliance", "Accountability"],
+      ["Testing on local populations", "Human oversight", "Patient consent and transparency"]
+    ],
+    "guide": {
+      "approach": ["Balanced view", "Identify bias risks for under-represented groups", "Practical safeguards"],
+      "pitfalls": ["Uncritical enthusiasm", "Rejecting technology outright"]
+    }
+  },
+  {
+    "id": "ct38", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Who gets the last spot",
+    "scene": "You run a free after-school tutoring programme with one spot left. Two students apply: one has high grades but wants to improve further; the other is failing but has missed several sessions before.",
+    "questions": ["Who would you choose and why?", "How would you explain your decision to the student who missed out?"],
+    "competencies": ["equity", "problem", "comm"],
+    "keyPoints": [
+      ["Consider need, likely benefit and commitment", "Ask why the second student missed sessions", "Transparent criteria"],
+      ["Honest reasons", "Offer alternatives or a waitlist", "Kindness"]
+    ],
+    "guide": {
+      "approach": ["Weigh need vs likely benefit", "Get more information before deciding", "Communicate respectfully"],
+      "pitfalls": ["Choosing without reasoning", "Assuming missed sessions mean lack of effort"]
+    }
+  },
+  {
+    "id": "ct39", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Commitment",
+    "scene": "Think about something you have kept doing for a long time, even when it was hard.",
+    "questions": ["What is it and why did you keep going?", "Was there a time you nearly gave up? What happened?"],
+    "competencies": ["motivation", "resilience", "self"],
+    "keyPoints": [
+      ["Specific commitment", "Personal reasons", "Duration and effort"],
+      ["A real low point", "What kept you going", "Learning"]
+    ],
+    "guide": {
+      "approach": ["Show genuine, sustained commitment", "Be honest about the low point", "Link to who you are"],
+      "pitfalls": ["A list of achievements", "No real difficulty"]
+    }
+  },
+  {
+    "id": "ct40", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Clinic waiting room",
+    "scene": "You volunteer at a free health clinic. A man who has waited three hours starts shouting at the receptionist, saying people who arrived after him are being seen first. The receptionist is close to tears.",
+    "questions": ["What would you do?", "How should clinics explain waiting times to patients?"],
+    "competencies": ["comm", "empathy", "problem"],
+    "keyPoints": [
+      ["Calmly approach, acknowledge his frustration", "Explain triage simply if you can", "Support the receptionist; get a senior staff member"],
+      ["Clear signs about triage", "Regular updates on waits", "Apologise for long waits"]
+    ],
+    "guide": {
+      "approach": ["De-escalate with empathy", "Support staff", "Suggest system-level communication fixes"],
+      "pitfalls": ["Telling him to calm down", "Ignoring the receptionist"]
+    }
+  }
+]

@@ -308,3 +308,50 @@ export const mockExams = pgTable('mock_exams', {
   completedAt: timestamp('completed_at', { withTimezone: true }),
 });
 export type MockExam = typeof mockExams.$inferSelect;
+
+// Casper-style practice (see db/migrations/0010_casper.sql and lib/casper/).
+export type CasperAnswer = {
+  text: string;
+  words: number;
+  durationS: number;
+  allowedS: number;
+  mediaPath: string | null;
+  mime: string | null;
+  bytes: number | null;
+  transcribedBy?: string;
+};
+export type CasperFeedback = {
+  scores: Record<string, number>;
+  band: 'Strong' | 'Competent' | 'Developing' | 'Limited';
+  summary: string;
+  perQuestion: Array<{ good: string; fix: string; tryInstead: string }>;
+  strengths: string[];
+  missed: string[];
+  outline: string[][];
+  model?: string;
+  error?: string;
+};
+export const casperAttempts = pgTable('casper_attempts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  kind: text('kind', { enum: ['full', 'half', 'single'] }).notNull(),
+  scenarioIds: text('scenario_ids').array().notNull(),
+  recordMode: text('record_mode', { enum: ['video', 'audio', 'none'] }).notNull().default('video'),
+  startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+});
+export const casperResponses = pgTable('casper_responses', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  attemptId: uuid('attempt_id').notNull().references(() => casperAttempts.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  scenarioId: text('scenario_id').notNull(),
+  position: integer('position').notNull(),
+  format: text('format', { enum: ['video', 'typed'] }).notNull(),
+  answers: jsonb('answers').$type<CasperAnswer[]>().notNull().default(sql`'[]'::jsonb`),
+  mediaPurged: boolean('media_purged').notNull().default(false),
+  aiStatus: text('ai_status', { enum: ['pending', 'done', 'error', 'skipped'] }).notNull().default('pending'),
+  aiFeedback: jsonb('ai_feedback').$type<CasperFeedback>(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+export type CasperAttempt = typeof casperAttempts.$inferSelect;
+export type CasperResponse = typeof casperResponses.$inferSelect;

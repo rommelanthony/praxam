@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ct01", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "A time you failed",
+    "scene": "Think about something you tried hard at but did not succeed.",
+    "questions": ["Describe a time you failed at something important to you. What happened?", "What did you do afterwards, and how has it changed how you approach challenges?"],
+    "competencies": ["resilience", "self", "motivation"],
+    "keyPoints": [
+      ["A specific, genuine failure, not a disguised strength", "Your role in what went wrong", "How it felt"],
+      ["Concrete steps you took to recover", "What you learnt", "Evidence you have applied it since"]
+    ],
+    "guide": {
+      "approach": ["Pick a real setback with stakes", "Own your part honestly", "Show a clear before-and-after change in behaviour"],
+      "pitfalls": ["'I work too hard' style answers", "Blaming others for the failure"]
+    }
+  },
+  {
+    "id": "ct02", "format": "typed", "kind": "quote", "status": "staging",
+    "title": "Kind or honest",
+    "scene": "\"It is better to be kind than to be honest.\"",
+    "questions": ["Do you agree with this statement? Explain your reasoning.", "Describe a situation where being honest and being kind seemed to conflict. What did you do?"],
+    "competencies": ["ethics", "empathy", "self"],
+    "keyPoints": [
+      ["Kindness and honesty usually work together: honesty can be delivered kindly", "Situations where dishonesty causes later harm", "Possible exceptions, e.g. withholding non-essential hurtful details"],
+      ["A real example", "How you balanced the two", "What you would do the same or differently"]
+    ],
+    "guide": {
+      "approach": ["Avoid a simple yes or no; explore the tension", "Show that how you say something matters", "Use a specific personal example with reflection"],
+      "pitfalls": ["Arguing lying is fine if it spares feelings", "No real example"]
+    }
+  },
+  {
+    "id": "ct03", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Credit taken",
+    "scene": "You and a colleague, Rachel, worked on a proposal for your manager. At the team meeting, Rachel presents it as mostly her own idea. Your manager praises Rachel. Afterwards, Rachel says, \"Thanks for your help with that.\"",
+    "questions": ["What would you do?", "Why might Rachel have behaved this way?"],
+    "competencies": ["comm", "collab", "empathy"],
+    "keyPoints": [
+      ["Talk to Rachel privately first and calmly", "Explain how it felt and agree how to share credit in future", "If it continues, raise it with the manager using facts"],
+      ["Pressure for promotion or insecurity", "She may not realise how it came across", "Avoid assuming bad intent"]
+    ],
+    "guide": {
+      "approach": ["Go to the person first, privately", "Focus on the future working relationship", "Consider several reasons for her behaviour"],
+      "pitfalls": ["Publicly correcting Rachel", "Assuming she is deliberately dishonest"]
+    }
+  },
+  {
+    "id": "ct04", "format": "typed", "kind": "policy", "status": "staging",
+    "title": "Junk food tax",
+    "scene": "A government proposes a tax on sugary drinks and fast food, using the money to fund healthy school lunches.",
+    "questions": ["What are the arguments for and against this policy?", "Who might be unfairly affected, and how could that be reduced?"],
+    "competencies": ["equity", "problem", "ethics"],
+    "keyPoints": [
+      ["For: may reduce consumption and obesity; funds healthier food", "Against: regressive, hits low-income families most; restricts choice", "Evidence and how you'd measure success"],
+      ["Low-income households and remote communities with fewer options", "Use revenue to subsidise healthy food in those communities", "Consult affected groups"]
+    ],
+    "guide": {
+      "approach": ["Present both sides fairly", "Identify who carries the cost", "Offer practical ways to make it fairer"],
+      "pitfalls": ["One-sided answer", "Ignoring equity"]
+    }
+  },
+  {
+    "id": "ct05", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "The cheating sibling",
+    "scene": "Your younger brother shows you he has the answers to tomorrow's maths test, which a friend shared in a group chat. He says everyone in the class has them.",
+    "questions": ["What would you say to your brother?", "Would you tell anyone else? Explain why or why not."],
+    "competencies": ["ethics", "comm", "problem"],
+    "keyPoints": [
+      ["Explain the risks to him and the unfairness to others", "Encourage him not to use them", "Listen to why he feels pressured"],
+      ["The school may need to know to keep the test fair", "Encourage him to tell the teacher himself or anonymously", "Consider parents' role"]
+    ],
+    "guide": {
+      "approach": ["Speak to him as a sibling, not a judge", "Think about fairness for the whole class", "Suggest the least harmful way to alert the school"],
+      "pitfalls": ["Ignoring it because 'everyone has them'", "Reporting him to the school without talking to him"]
+    }
+  },
+  {
+    "id": "ct06", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Disagreeing with a decision",
+    "scene": "Think of a time someone in charge made a decision you strongly disagreed with.",
+    "questions": ["What was the decision and why did you disagree?", "How did you respond, and what did you learn?"],
+    "competencies": ["comm", "self", "collab"],
+    "keyPoints": [
+      ["A specific decision", "Your reasons, and any reasons for the decision you understood later", "Your feelings"],
+      ["Raised it respectfully through the right channel", "Accepted the outcome or helped improve it", "What you'd do again"]
+    ],
+    "guide": {
+      "approach": ["Show you can disagree respectfully", "Acknowledge the decision-maker's perspective", "Show learning"],
+      "pitfalls": ["Portraying the authority figure as foolish", "Undermining the decision behind their back"]
+    }
+  },
+  {
+    "id": "ct07", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Pharmacy queue",
+    "scene": "You work at a pharmacy. A regular customer, who is visibly distressed, asks for an early refill of her strong pain medication. She says she lost her last packet. Your pharmacist manager is on lunch, and policy says early refills need pharmacist approval.",
+    "questions": ["How would you handle this?", "How do you balance compassion with following rules?"],
+    "competencies": ["ethics", "empathy", "problem"],
+    "keyPoints": [
+      ["Acknowledge her distress and pain", "Explain you can't approve it yourself and why", "Contact the pharmacist or ask her to wait; check she's safe in the meantime"],
+      ["Rules often protect people, including from risks of misuse", "Compassion means finding the fastest legitimate path", "Escalate when the rule causes harm"]
+    ],
+    "guide": {
+      "approach": ["Stay within your role", "Show real care and act fast", "Explain the purpose of the rule"],
+      "pitfalls": ["Giving the medication to be kind", "Refusing coldly"]
+    }
+  },
+  {
+    "id": "ct08", "format": "typed", "kind": "quote", "status": "staging",
+    "title": "Leaders",
+    "scene": "\"Good leaders are born, not made.\"",
+    "questions": ["Do you agree? Explain your view.", "Describe a time you led others. What did you find hardest?"],
+    "competencies": ["self", "collab", "motivation"],
+    "keyPoints": [
+      ["Some traits help, but leadership skills can be learnt", "Examples of skills: listening, delegating, decision-making", "Different leadership styles"],
+      ["A real example with a challenge", "How you handled the challenge", "What you'd do differently"]
+    ],
+    "guide": {
+      "approach": ["Take a nuanced position", "Use a real leadership moment", "Show self-awareness about your weaknesses as a leader"],
+      "pitfalls": ["Only listing achievements", "Agreeing completely with no nuance"]
+    }
+  },
+  {
+    "id": "ct09", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Volunteer no-show",
+    "scene": "You organise a weekend beach clean-up. Ten volunteers signed up; three arrive. One of them, a parent with two young children, says they can only stay an hour.",
+    "questions": ["What would you do on the day?", "How would you improve turnout for the next event?"],
+    "competencies": ["problem", "resilience", "collab"],
+    "keyPoints": [
+      ["Thank those who came; adjust scope to what is realistic", "Give the parent a child-friendly task", "Stay positive"],
+      ["Reminders, clear times, flexible roles", "Ask no-shows for feedback without blame", "Partner with schools or clubs"]
+    ],
+    "guide": {
+      "approach": ["Adapt calmly to what you have", "Value the people who came", "Improve the system rather than blame"],
+      "pitfalls": ["Cancelling or complaining", "Shaming no-shows"]
+    }
+  },
+  {
+    "id": "ct10", "format": "typed", "kind": "policy", "status": "staging",
+    "title": "Phones in schools",
+    "scene": "A school bans students from using mobile phones during the school day, including breaks.",
+    "questions": ["Is this a good policy? Explain your reasoning.", "How should the school handle a student who needs their phone for a medical reason?"],
+    "competencies": ["problem", "equity", "comm"],
+    "keyPoints": [
+      ["For: focus, less cyberbullying, more face-to-face time", "Against: safety contact with family, learning tools", "Evidence matters"],
+      ["Medical exemptions, e.g. glucose monitoring apps", "Discreet process to protect privacy", "Clear plan agreed with family"]
+    ],
+    "guide": {
+      "approach": ["Weigh benefits and harms", "Make exceptions for genuine need", "Protect the student's privacy"],
+      "pitfalls": ["Absolute views with no exceptions", "Ignoring the medical case"]
+    }
+  },
+  {
+    "id": "ct11", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Why helping",
+    "scene": "Many applicants say they want to work in healthcare to help people.",
+    "questions": ["Why do you want to work in a helping profession? Be specific to you.", "What parts of the job do you expect to find hardest?"],
+    "competencies": ["motivation", "self", "empathy"],
+    "keyPoints": [
+      ["A specific experience that shaped your interest", "Why this profession rather than another helping role", "What you've done to test the interest"],
+      ["Realistic difficulties: long hours, distress, uncertainty", "How you'd cope", "Honesty about your limits"]
+    ],
+    "guide": {
+      "approach": ["Avoid clichés; tell your own story", "Show you've tested the interest", "Be realistic about the hard parts"],
+      "pitfalls": ["'I want to help people' with nothing specific", "Saying nothing will be hard"]
+    }
+  },
+  {
+    "id": "ct12", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Teacher's favourite",
+    "scene": "A classmate tells you a teacher marks students from one sports team more generously. You've noticed you and your friends tend to get lower marks for similar work.",
+    "questions": ["What, if anything, would you do?", "How would you make sure your concern is fair to the teacher?"],
+    "competencies": ["equity", "comm", "problem"],
+    "keyPoints": [
+      ["Gather evidence: compare marked work fairly", "Ask the teacher for feedback on your marks first", "Raise with the head of department if a pattern remains"],
+      ["Avoid gossip and assumptions", "Give the teacher a chance to explain", "Focus on the process, not the person"]
+    ],
+    "guide": {
+      "approach": ["Check facts before acting", "Use the proper channels in order", "Be fair to the person you're concerned about"],
+      "pitfalls": ["Spreading the rumour", "Accusing the teacher directly"]
+    }
+  },
+  {
+    "id": "ct13", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Free tickets",
+    "scene": "You work in a small council office. A local business owner who is applying for a council permit drops off two free concert tickets as \"a thank you for your help\". You have been processing their application.",
+    "questions": ["What would you do with the tickets?", "Why do workplaces have rules about gifts?"],
+    "competencies": ["ethics", "comm", "self"],
+    "keyPoints": [
+      ["Politely decline or return them", "Check and follow the gift policy; declare it to your manager", "Thank them without causing offence"],
+      ["Avoid conflicts of interest or the appearance of one", "Fairness to other applicants", "Public trust"]
+    ],
+    "guide": {
+      "approach": ["Decline gracefully", "Be transparent with your manager", "Explain why perception matters"],
+      "pitfalls": ["Keeping them because it's small", "Accusing the business owner of bribery"]
+    }
+  },
+  {
+    "id": "ct14", "format": "typed", "kind": "quote", "status": "staging",
+    "title": "Fair isn't equal",
+    "scene": "\"Fairness doesn't mean everyone gets the same; it means everyone gets what they need.\"",
+    "questions": ["What does this statement mean to you?", "Give an example where treating people the same would be unfair."],
+    "competencies": ["equity", "empathy", "problem"],
+    "keyPoints": [
+      ["Equality vs equity", "Needs differ due to circumstances", "Limits: how to decide who needs what"],
+      ["Example: wheelchair access, extra tutoring, rural health services", "Why sameness fails here", "How you'd allocate fairly"]
+    ],
+    "guide": {
+      "approach": ["Explain the equality and equity distinction clearly", "Use a concrete example", "Consider the challenges of applying it"],
+      "pitfalls": ["Abstract with no example", "Ignoring practical limits"]
+    }
+  },
+  {
+    "id": "ct15", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Late-night noise",
+    "scene": "You're studying for exams. Your new neighbours have loud parties most nights until 2 am. Other neighbours have complained to you but say they don't want to be involved.",
+    "questions": ["What would you do?", "If speaking to them doesn't work, what next?"],
+    "competencies": ["comm", "problem", "empathy"],
+    "keyPoints": [
+      ["Introduce yourself and raise it in a friendly way at a calm time", "Explain your situation and suggest a compromise", "Assume good faith"],
+      ["Write a note, involve the landlord or body corporate", "Council noise control as a last resort", "Keep records"]
+    ],
+    "guide": {
+      "approach": ["Start with direct, friendly conversation", "Seek a compromise", "Escalate in proportion"],
+      "pitfalls": ["Calling noise control first", "Being passive-aggressive"]
+    }
+  },
+  {
+    "id": "ct16", "format": "typed", "kind": "personal", "status": "staging",
+    "title": "Changing your mind",
+    "scene": "Think of a belief or opinion you held strongly that you later changed.",
+    "questions": ["What was it, and what changed your mind?", "Why is it important to be open to changing your views?"],
+    "competencies": ["self", "comm", "equity"],
+    "keyPoints": [
+      ["A specific belief", "What evidence or experience changed it", "How it felt"],
+      ["Learning and growth", "Working with people who differ", "Better decisions"]
+    ],
+    "guide": {
+      "approach": ["Choose a real, meaningful example", "Show the process of reflection", "Link openness to working with others"],
+      "pitfalls": ["A trivial example", "Claiming you've never changed your mind"]
+    }
+  },
+  {
+    "id": "ct17", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Missing medication",
+    "scene": "You're a support worker at a residential home. You notice a resident's evening tablets are still in the pill organiser from yesterday. Your colleague, who did yesterday's shift, is a close friend.",
+    "questions": ["What would you do?", "How would you speak to your colleague about it?"],
+    "competencies": ["ethics", "comm", "collab"],
+    "keyPoints": [
+      ["Resident safety first: check on them and report the missed dose to the nurse or manager", "Follow incident procedures", "Don't cover it up"],
+      ["Speak privately and without blame", "Focus on what happened and how to prevent it", "Support them through the process"]
+    ],
+    "guide": {
+      "approach": ["Prioritise the resident", "Be honest even with a friend", "Support the colleague"],
+      "pitfalls": ["Hiding it to protect your friend", "Blaming your friend harshly"]
+    }
+  },
+  {
+    "id": "ct18", "format": "typed", "kind": "policy", "status": "staging",
+    "title": "Organ donation opt-out",
+    "scene": "A country is considering changing organ donation from opt-in (you choose to be a donor) to opt-out (everyone is a donor unless they say no).",
+    "questions": ["What are the ethical arguments for and against opt-out?", "How should the change respect different cultural and religious beliefs?"],
+    "competencies": ["ethics", "equity", "comm"],
+    "keyPoints": [
+      ["For: more donors, saves lives", "Against: consent concerns, trust, whānau role", "Evidence suggests effect varies"],
+      ["Consult communities, including Māori and Pacific", "Clear and easy opt-out process", "Families' role in decision-making"]
+    ],
+    "guide": {
+      "approach": ["Weigh autonomy against benefit", "Recognise cultural views on the body", "Show how to implement respectfully"],
+      "pitfalls": ["Ignoring consent", "Treating all cultures as the same"]
+    }
+  },
+  {
+    "id": "ct19", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Overloaded",
+    "scene": "You're on a student council, playing sport, and working part-time. Your grades are slipping. The council asks you to lead a new project because \"you're the most reliable\".",
+    "questions": ["What would you do?", "How do you decide what to prioritise when you have too much on?"],
+    "competencies": ["self", "resilience", "comm"],
+    "keyPoints": [
+      ["Honestly assess capacity", "Politely decline or offer a smaller role", "Suggest someone else who could lead"],
+      ["Priorities based on values and commitments", "Planning tools", "Asking for help"]
+    ],
+    "guide": {
+      "approach": ["Show self-awareness about limits", "Say no constructively", "Describe a real method of prioritising"],
+      "pitfalls": ["Saying yes to everything", "Quitting commitments without notice"]
+    }
+  },
+  {
+    "id": "ct20", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "title": "Rumour about a teammate",
+    "scene": "A rumour spreads in your sports team that one player, Isla, has an eating disorder. Some teammates are making jokes about her lunches.",
+    "questions": ["What would you do?", "How should a team support someone who may be struggling with their health?"],
+    "competencies": ["empathy", "collab", "ethics"],
+    "keyPoints": [
+      ["Stop the jokes; don't spread the rumour", "Check on Isla privately and gently", "Tell the coach or a trusted adult if worried about her health"],
+      ["Privacy and dignity", "Inclusive team culture", "Professional support, not team diagnosis"]
+    ],
+    "guide": {
+      "approach": ["Protect Isla's dignity", "Act on the jokes", "Get the right adults involved"],
+      "pitfalls": ["Confronting Isla about the rumour", "Doing nothing"]
+    }
+  }
+]
