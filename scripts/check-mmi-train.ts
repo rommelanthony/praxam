@@ -133,6 +133,8 @@ assert.throws(() => cleanPersonal({}));
   // No scores: shaky free drill first, then an untried one.
   const dr: DrillRow[] = [{ drill: 'lines', correct: 2, total: 5, createdAt: day(0) }, { drill: 'lines', correct: 3, total: 5, createdAt: day(1) }];
   assert.equal(nextBest({ attrs: attributeStats([]), drills: drillStatsFrom(dr), stories: [], bank: nzb, seen: new Set(), pro: false, label: lab }).drill, 'lines');
+  // One weak round is enough to flag a drill.
+  assert.equal(nextBest({ attrs: attributeStats([]), drills: drillStatsFrom([{ drill: 'spot', correct: 1, total: 5, createdAt: day(0) }]), stories: [], bank: nzb, seen: new Set(), pro: false, label: lab }).drill, 'spot');
   const nb4 = nextBest({ attrs: attributeStats([]), drills: drillStatsFrom([]), stories: [], bank: nzb, seen: new Set(), pro: false, label: lab });
   assert(nb4.kind === 'drill' && DRILLS.find((d) => d.key === nb4.drill)!.free, 'free users only steered to free drills');
   for (const k of ATTRIBUTE_KEYS) assert(stationFor(nzb, k, new Set()), `a station tests ${k}`);

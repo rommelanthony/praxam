@@ -90,7 +90,7 @@ export function stationFor(bank: Bank, attr: AttributeKey, seen: Set<string>, ra
  * The one thing to do next, in priority order:
  * 1. the weakest attribute with enough scores (AI marks first, else self marks) → its drill and a station;
  * 2. personal attributes weak or untested and no stories yet → story bank;
- * 3. a drill under 70% over its last 5 rounds (at least 2 rounds) → that drill;
+ * 3. a drill under 70% over its last 5 rounds → that drill (one 5-item round is enough to flag it);
  * 4. a drill never tried → that drill;
  * 5. otherwise a guided station.
  * Free users are steered only to drills they can open.
@@ -122,8 +122,8 @@ export function nextBest(input: {
     if (st) return { kind: 'station', stationId: st.id, attribute: weakest.key, reason: `${label(weakest.key)} is your lowest attribute in ${src} (${score(weakest)} / 5). Practise it in a full station.` };
   }
 
-  const shaky = drills.filter((d) => open(d.key) && d.rounds >= 2 && d.recentPct !== null && d.recentPct < 70 && d.key !== 'ladder' && d.key !== 'personal').sort((a, b) => (a.recentPct as number) - (b.recentPct as number))[0];
-  if (shaky) return { kind: 'drill', drill: shaky.key, reason: `Your last rounds of ${DRILLS.find((d) => d.key === shaky.key)?.title} averaged ${shaky.recentPct}%.` };
+  const shaky = drills.filter((d) => open(d.key) && d.rounds >= 1 && d.recentPct !== null && d.recentPct < 70 && d.key !== 'ladder' && d.key !== 'personal').sort((a, b) => (a.recentPct as number) - (b.recentPct as number))[0];
+  if (shaky) return { kind: 'drill', drill: shaky.key, reason: `${DRILLS.find((d) => d.key === shaky.key)?.title} is your weakest drill so far (${shaky.recentPct}% recently). Another round will help.` };
 
   const untried = DRILLS.find((d) => open(d.key) && !drills.find((x) => x.key === d.key)?.rounds);
   if (untried) return { kind: 'drill', drill: untried.key, reason: `You haven’t tried ${untried.title} yet. It trains ${untried.skill.toLowerCase()}.` };
