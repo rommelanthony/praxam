@@ -3,6 +3,10 @@
 // Yes / No buttons. The student answers every row, then submits. Once
 // `submitted` is set the rows lock and show right/wrong per statement.
 // Mount with key={question.id} so the draft resets between questions.
+//
+// Exam mode (Timed / Mock): pass `value` + `onChange` instead of `onSubmit`.
+// Each click reports the whole answer string ('-' for unanswered rows), no
+// submit button and no right/wrong reveal.
 import { useState } from 'react';
 import { gradeYesNo, yesNoWord } from '@/lib/questions/yesno';
 
@@ -15,6 +19,8 @@ export default function YesNoStatements({
   onSubmit,
   disabled = false,
   compact = false,
+  value,
+  onChange,
 }: {
   choices: Choice[];
   answerKey: string;
@@ -22,15 +28,26 @@ export default function YesNoStatements({
   onSubmit?: (answer: string) => void;
   disabled?: boolean;
   compact?: boolean;
+  value?: string | null;
+  onChange?: (answer: string) => void;
 }) {
   const [draft, setDraft] = useState<string[]>(() => choices.map(() => ''));
-  const locked = submitted != null || disabled || !onSubmit;
-  const values = submitted != null ? submitted.split('') : draft;
+  const examMode = !!onChange;
+  const locked = submitted != null || disabled || (!onSubmit && !examMode);
+  const values = submitted != null
+    ? submitted.split('')
+    : examMode
+      ? choices.map((_, i) => (value?.[i] === 'Y' || value?.[i] === 'N' ? value[i] : ''))
+      : draft;
   const complete = draft.every((v) => v === 'Y' || v === 'N');
   const grade = submitted != null ? gradeYesNo(submitted, answerKey) : null;
 
   function set(i: number, v: 'Y' | 'N') {
     if (locked) return;
+    if (examMode) {
+      onChange!(values.map((x, j) => (j === i ? v : x || '-')).join(''));
+      return;
+    }
     setDraft((d) => d.map((x, j) => (j === i ? v : x)));
   }
 

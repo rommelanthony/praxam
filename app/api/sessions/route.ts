@@ -12,6 +12,12 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const subtest: string = body.subtest;
     const questionIds: string[] = body.questionIds;
+    // Mock sections are created by the mock route, not here.
+    const mode: 'tutor' | 'timed' = body.mode === 'timed' ? 'timed' : 'tutor';
+    const timeLimitS =
+      mode === 'timed' && Number.isFinite(body.timeLimitS) && body.timeLimitS > 0
+        ? Math.round(body.timeLimitS)
+        : null;
 
     if (!subtest || !Array.isArray(questionIds) || questionIds.length === 0) {
       return NextResponse.json({ error: 'Invalid body' }, { status: 400 });
@@ -24,6 +30,8 @@ export async function POST(req: NextRequest) {
         subtest,
         questionIds,
         currentIndex: 0,
+        mode,
+        timeLimitS,
       })
       .returning({ id: sessions.id });
 
