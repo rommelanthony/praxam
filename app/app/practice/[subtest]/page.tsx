@@ -50,7 +50,13 @@ export default function SubtestPage() {
 
   // Setup screen first, unless the URL already says what to run
   // (?mode=timed&n=20, used by "Practice again").
+  // ?review=1 = "Retry my misses": due questions from the review queue,
+  // always in Tutor mode so the explanation shows straight away.
+  const isReview = searchParams.get('review') === '1';
+  // ?topic=… = "Drill this" from Progress (Pro).
+  const topic = searchParams.get('topic');
   const [config, setConfig] = useState<PracticeConfig | null>(() => {
+    if (isReview) return { mode: 'tutor', count: 20 };
     const m = searchParams.get('mode');
     const n = parseInt(searchParams.get('n') ?? '', 10);
     if ((m === 'tutor' || m === 'timed') && n > 0 && n <= 80) return { mode: m, count: n };
@@ -88,7 +94,11 @@ export default function SubtestPage() {
     setSessionError(false);
     setPaywall(null);
     const key = SLUG_TO_KEY[subtest];
-    const res = await fetch(`/api/questions?subtest=${key}&limit=${cfg.count}`);
+    const res = await fetch(
+      isReview
+        ? `/api/review?subtest=${key}&limit=${cfg.count}`
+        : `/api/questions?subtest=${key}&limit=${cfg.count}${topic ? `&topic=${encodeURIComponent(topic)}` : ''}`,
+    );
     const data = await res.json();
 
     // Abstract Reasoning left the UCAT in 2025 and is no longer served.
@@ -139,7 +149,7 @@ export default function SubtestPage() {
     }
     setLoading(false);
     setStartMs(Date.now());
-  }, [subtest, triggerPaywallModal]);
+  }, [isReview, subtest, topic, triggerPaywallModal]);
 
   useEffect(() => { if (config) fetchQuestions(config); }, [config, fetchQuestions]);
 
@@ -256,7 +266,9 @@ export default function SubtestPage() {
 
   if (!current) return (
     <div className="container-px py-16 text-center">
-      <p className="text-ink-soft mb-4">No questions available for this subtest yet.</p>
+      <p className="text-ink-soft mb-4">
+        {isReview ? 'Nothing due for review in this subtest right now. Nice work.' : 'No questions available for this subtest yet.'}
+      </p>
       <button onClick={() => router.back()} className="text-teal-deep underline text-sm">Go back</button>
     </div>
   );
@@ -275,7 +287,9 @@ export default function SubtestPage() {
     <div className="container-px py-8 max-w-3xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
-        <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep">{label}</p>
+        <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep">
+          {label}{isReview ? ' · Retry my misses' : topic ? ` · ${topic.replace(/_/g, ' ')}` : ''}
+        </p>
         <div className="flex items-center gap-3">
           {hasCalculator(subtestKey) && (
             <button

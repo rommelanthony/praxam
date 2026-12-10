@@ -48,8 +48,10 @@ export async function getNextQuestionsForUser(input: {
   limit: number;
   // Extra IDs to exclude (e.g. questions already served in this session).
   alreadyAttempted?: Set<string>;
+  // Pro only: restrict to one topic (Progress "Drill this"). Ignored on free.
+  topic?: string;
 }): Promise<GatingResult> {
-  const { userId, subtest, plan, limit, alreadyAttempted } = input;
+  const { userId, subtest, plan, limit, alreadyAttempted, topic } = input;
 
   if (plan === 'free') {
     // 1. The user's attempted live free-question IDs in this subtest.
@@ -100,6 +102,7 @@ export async function getNextQuestionsForUser(input: {
     userId,
     excludeAnswered: true,
     excludeIds: alreadyAttempted,
+    topic,
   });
   return { questions: rows };
 }

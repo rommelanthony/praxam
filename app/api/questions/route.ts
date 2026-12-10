@@ -16,7 +16,8 @@ import { isActiveSubtest } from '@/lib/questions/active';
 
 export async function GET(req: NextRequest) {
   const subtest = req.nextUrl.searchParams.get('subtest');
-  const limit = parseInt(req.nextUrl.searchParams.get('limit') ?? '20');
+  const limit = Math.min(80, Math.max(1, parseInt(req.nextUrl.searchParams.get('limit') ?? '20') || 20));
+  const topic = req.nextUrl.searchParams.get('topic') || undefined;
 
   if (!subtest) {
     return NextResponse.json({ error: 'subtest required' }, { status: 400 });
@@ -42,6 +43,7 @@ export async function GET(req: NextRequest) {
     subtest,
     plan,
     limit,
+    topic,
   });
 
   if ('paywall' in result) {

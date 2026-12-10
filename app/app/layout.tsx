@@ -17,10 +17,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <nav className="app-nav">
         <div className="container-px flex items-center justify-between py-4">
           <Logo href="/app" />
-          <div className="hidden md:flex gap-8 items-center">
+          <div className="hidden md:flex gap-5 lg:gap-7 items-center">
             <Link href="/app" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Dashboard</Link>
             <Link href="/app/practice" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Practice</Link>
             <Link href="/app/mock" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Mock exam</Link>
+            <Link href="/app/review" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Review</Link>
+            <Link href="/app/progress" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Progress</Link>
             <Link href="/app/training/speed-reading" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Training</Link>
             <Link href="/app/interview" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Interview</Link>
             <Link href="/app/account" className="text-[14.5px] font-medium text-ink-soft hover:text-navy">Account</Link>

@@ -25,6 +25,8 @@ export type PickSetsInput = {
   excludeAnswered?: boolean;
   // Extra question IDs to exclude (e.g. sets already used in this mock).
   excludeIds?: Iterable<string>;
+  // Only rows with this topic ("Drill this" from Progress).
+  topic?: string;
   // When excludeAnswered leaves nothing, fall back to the full pool
   // (so a Pro user who has seen everything starts again). Default true.
   recycleWhenExhausted?: boolean;
@@ -93,6 +95,7 @@ function buildWhere(input: PickSetsInput, applyAnswered: boolean): SQL {
     excludeHiddenFlags(questions.flags),
   ];
   if (input.pool === 'free') parts.push(sql`${questions.isFree} = true`);
+  if (input.topic) parts.push(sql`${questions.topic} = ${input.topic}`);
   if (applyAnswered && input.excludeAnswered && input.userId) {
     parts.push(sql`NOT EXISTS (
       SELECT 1 FROM ${answers}
