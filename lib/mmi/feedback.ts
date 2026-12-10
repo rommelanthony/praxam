@@ -138,18 +138,30 @@ async function callOpenAI(model: string, prompt: string): Promise<string> {
   return data.choices?.[0]?.message?.content ?? '';
 }
 
-export async function generateFeedback(bank: Bank, st: Station, r: { transcript: string; durationS: number; allowedS: number; answerMode: 'speak' | 'type' }): Promise<MmiFeedback> {
+/** The model used for MMI AI calls (feedback and Train drills). */
+export function feedbackModel(provider: Provider): string {
+  return process.env.MMI_FEEDBACK_MODEL || (provider === 'anthropic' ? DEFAULT_MODEL : DEFAULT_OPENAI_MODEL);
+}
+
+/**
+ * Send one prompt and parse a JSON reply with `clean`. Retries once on bad JSON.
+ * Throws 'not_configured' when no provider key is set, or 'bad_json'.
+ */
+export async function completeJson<T>(prompt: string, clean: (raw: unknown) => T): Promise<T & { model: string }> {
   const provider = feedbackProvider();
   if (!provider) throw new Error('not_configured');
-  const model = process.env.MMI_FEEDBACK_MODEL || (provider === 'anthropic' ? DEFAULT_MODEL : DEFAULT_OPENAI_MODEL);
-  const prompt = buildPrompt(bank, st, r);
+  const model = feedbackModel(provider);
   for (let attempt = 0; attempt < 2; attempt++) {
     const text = provider === 'anthropic' ? await callAnthropic(model, prompt) : await callOpenAI(model, prompt);
     try {
-      return { ...cleanFeedback(extractJson(text), st.attributes), model };
+      return { ...clean(extractJson(text)), model };
     } catch {
       // bad JSON: retry once
     }
   }
   throw new Error('bad_json');
+}
+
+export async function generateFeedback(bank: Bank, st: Station, r: { transcript: string; durationS: number; allowedS: number; answerMode: 'speak' | 'type' }): Promise<MmiFeedback> {
+  return completeJson(buildPrompt(bank, st, r), (raw) => cleanFeedback(raw, st.attributes));
 }

@@ -27,7 +27,7 @@ export function stepRoute(t: StationType): string {
   return FRAMEWORKS[t].steps.map((s) => s.label).join(' → ');
 }
 
-export type DrillKey = 'spot' | 'unpack' | 'pairs' | 'lines' | 'opening';
+export type DrillKey = 'spot' | 'unpack' | 'pairs' | 'lines' | 'opening' | 'ladder';
 
 export type DrillInfo = {
   key: DrillKey;
@@ -51,6 +51,12 @@ export const UNPACK_S = 30;
 /** Opening sprint timings (seconds). */
 export const OPENING_READ_S = 10;
 export const OPENING_WRITE_S = 20;
+/** Follow-up ladder timings (seconds): read and prep, main answer, each follow-up. */
+export const LADDER_PREP_S = 30;
+export const LADDER_MAIN_S = 90;
+export const LADDER_PROBE_S = 45;
+/** Default per-user cap on AI drill checks in a rolling 24 hours (env MMI_TRAIN_AI_DAILY). */
+export const AI_DAILY_DEFAULT = 40;
 /** Free plan: rounds per day across the free drills. */
 export const FREE_ROUNDS_PER_DAY = 3;
 
@@ -60,6 +66,7 @@ export const DRILLS: DrillInfo[] = [
   { key: 'pairs', letter: 'C', title: 'Strong or weak?', blurb: 'Two answers to the same prompt. Pick the one an assessor would mark higher, and see why.', skill: 'Knowing what assessors reward', minutes: 4, free: false },
   { key: 'lines', letter: 'D', title: 'Fix the line', blurb: 'A weak sentence from an answer. Pick the rewrite that fixes it.', skill: 'Wording: fair, specific, professional', minutes: 3, free: true },
   { key: 'opening', letter: 'E', title: 'Opening sprint', blurb: '10 seconds to read, 20 seconds to write your first two sentences. Train yourself to start strong.', skill: 'Starting straight away', minutes: 3, free: true },
+  { key: 'ladder', letter: 'F', title: 'Follow-up ladder', blurb: 'Answer a station in 90 seconds, then face the follow-up questions one at a time, 45 seconds each. AI feedback on depth, consistency and flexibility.', skill: 'Handling the interviewer’s probes', minutes: 6, free: false },
 ];
 
 export function getDrill(key: string): DrillInfo | undefined {

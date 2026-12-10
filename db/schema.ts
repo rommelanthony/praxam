@@ -217,12 +217,22 @@ export type MmiDrillAnswer = { itemId: string; choice: string | number | string[
 export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening'] }).notNull(),
+  drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening', 'ladder'] }).notNull(),
   edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
   itemIds: text('item_ids').array().notNull(),
   answers: jsonb('answers').$type<MmiDrillAnswer[]>().notNull().default(sql`'[]'::jsonb`),
   correct: integer('correct').notNull().default(0),
   total: integer('total').notNull(),
+  /** AI drill feedback: the ladder's feedback, or per-item checks keyed by item id. */
+  aiFeedback: jsonb('ai_feedback').$type<Record<string, unknown>>(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** One row per AI drill check, for the per-user daily cap. */
+export const mmiAiCalls = pgTable('mmi_ai_calls', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  kind: text('kind', { enum: ['unpack', 'opening', 'ladder'] }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

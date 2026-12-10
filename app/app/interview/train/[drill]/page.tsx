@@ -8,6 +8,7 @@ import { buildRound } from '@/lib/mmi/train/items';
 import { drillAccess, recentItemIds } from '@/lib/mmi/train/server';
 import ProLink from '../ProLink';
 import DrillRunner from './DrillRunner';
+import LadderRunner from './LadderRunner';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,5 +45,7 @@ export default async function DrillPage({ params, searchParams }: { params: Prom
   const items = buildRound(info.key, bank, { staging: includeStaging(), recent: await recentItemIds(user.id, info.key) });
   if (!items.length) notFound();
 
-  return <DrillRunner drill={info} edition={edition} items={items} roundsLeft={access.roundsLeft} />;
+  const first = items[0];
+  if (first.kind === 'ladder') return <LadderRunner drill={info} edition={edition} item={first} />;
+  return <DrillRunner drill={info} edition={edition} items={items} roundsLeft={access.roundsLeft} pro={access.plan === 'pro'} />;
 }
