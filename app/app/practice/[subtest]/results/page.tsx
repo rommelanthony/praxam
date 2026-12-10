@@ -256,7 +256,7 @@ export default function ResultsPage() {
     <div className="container-px py-8 max-w-3xl">
       {/* Header */}
       <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-1">{label}</p>
-      <h1 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy mb-8">{isTimed ? 'Timed set results' : 'Session results'}</h1>
+      <h1 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy mb-8">{summary?.mode === 'mock' ? 'Mock section review' : isTimed ? 'Timed set results' : 'Session results'}</h1>
 
       {/* Score card */}
       <div className="bg-surface border border-line rounded-xl p-6 mb-6 flex flex-col sm:flex-row items-center gap-6">
