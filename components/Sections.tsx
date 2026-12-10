@@ -40,7 +40,7 @@ export function Features() {
     },
     {
       title: 'See where you stand',
-      body: 'Track your accuracy by subtest, keep a daily streak, and test your pace with timed 10-question Challenges.',
+      body: 'Practise at real UCAT pace with an on-screen calculator, sit a full four-section mock exam, and retry every question you missed until it sticks.',
     },
     {
       title: 'Built for the train',
@@ -109,7 +109,7 @@ export function Pricing() {
             <div className="text-[2.6rem] font-extrabold tracking-tight leading-none text-navy">£0<span className="text-[0.95rem] font-medium text-ink-muted"> / forever</span></div>
             <p className="text-[14.5px] text-ink-soft mt-3 mb-7 min-h-[40px]">Enough to know if PracXAM clicks for you.</p>
             <ul className="flex-grow mb-7 list-none">
-              {['Free questions in all 4 UCAT subtests', 'Served as full passage sets, like the real test', 'Worked explanations on every question', 'Basic progress tracking'].map((t) => (
+              {['Free questions in all 4 UCAT subtests', '1 full UCAT mock exam with official timings', 'Timed mode, calculator and Retry my misses', 'Worked explanations on every question'].map((t) => (
                 <li key={t} className="flex gap-2.5 items-start py-2 text-[14.5px] text-ink-soft">
                   <span className="flex-shrink-0 mt-0.5">{tierCheck('#1B9D9D')}</span>
                   {t}
@@ -124,7 +124,7 @@ export function Pricing() {
             <div className="text-[2.6rem] font-extrabold tracking-tight leading-none text-white">£9<span className="text-[0.95rem] font-medium text-white/65"> / month</span></div>
             <p className="text-[14.5px] text-white/80 mt-3 mb-7 min-h-[40px]">Everything you need to get the score you actually want.</p>
             <ul className="flex-grow mb-7 list-none">
-              {['Full library — 3,600+ questions across all 4 UCAT subtests', 'No repeats until you have seen the whole bank', 'Timed 10-question Challenges', 'Full MMI interview drills (NZ and AU)', 'Cancel anytime — no minimum term'].map((t) => (
+              {['Full library — 3,600+ questions across all 4 UCAT subtests', 'No repeats until you have seen the whole bank', 'Unlimited full UCAT mock exams', 'Topic analytics and weak-spot drills', 'Full MMI interview drills (NZ and AU)', 'Cancel anytime — no minimum term'].map((t) => (
                 <li key={t} className="flex gap-2.5 items-start py-2 text-[14.5px] text-white/95">
                   <span className="flex-shrink-0 mt-0.5">{tierCheck('white')}</span>
                   {t}
@@ -145,7 +145,7 @@ const faqs = [
   { q: 'Can I cancel anytime?', a: 'Yes. You can cancel from your account settings in two clicks, and you’ll keep Pro access until the end of your billing month. We don’t lock you into annual plans or anything that requires a phone call to cancel.' },
   { q: 'Do you cover Situational Judgement?', a: 'Yes. Situational Judgement has 260+ scenarios with reasoning for each rating. It is often the least-prepared subtest, which makes it a good place to gain marks.' },
   { q: 'Can I use this on my phone?', a: 'Yes. PracXAM is mobile-first, not "responsive as an afterthought" — you’ll do most of your practice on the bus or between lessons.' },
-  { q: 'What if my test is in 2 weeks?', a: 'Use it. Do a set every day in each subtest and read the explanation for every question you miss. Timed Challenges help you get used to the pace.' },
+  { q: 'What if my test is in 2 weeks?', a: 'Use it. Do a set every day in each subtest and read the explanation for every question you miss. Timed sets and a full mock exam help you get used to the pace.' },
 ];
 
 export function Faq() {
