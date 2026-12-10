@@ -1,6 +1,7 @@
 // Results for one MMI attempt: recordings, AI feedback and self-marking.
 import { notFound } from 'next/navigation';
-import { currentUser, getAttemptResponses, getOwnedAttempt, getSelfMarks } from '@/lib/mmi/server';
+import { currentUser, getAttemptResponses, getMarkedResponsesForStations, getOwnedAttempt, getSelfMarks } from '@/lib/mmi/server';
+import { studyData } from '@/lib/mmi/train/study';
 import { getBank, getStation } from '@/lib/mmi/content';
 import ResultsView, { type ResultItem } from './ResultsView';
 
@@ -17,6 +18,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
   const bank = getBank(attempt.edition, { staging: true });
   const responses = await getAttemptResponses(attempt.id);
   const marks = await getSelfMarks(responses.map((r) => r.id), user.id);
+  const history = await getMarkedResponsesForStations(user.id, Array.from(new Set(responses.map((r) => r.stationId))));
 
   // Short-lived signed URLs for private recordings (owner-only storage policy).
   const paths = responses.map((r) => r.mediaPath).filter((p): p is string => !!p);
@@ -49,6 +51,11 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
       aiFeedback: r.aiFeedback ?? null,
       createdAt: r.createdAt.toISOString(),
       selfScores: marks.find((m) => m.responseId === r.id)?.scores ?? {},
+      study: st ? studyData(st, attempt.edition) : null,
+      previous: (() => {
+        const prev = history.find((h) => h.stationId === r.stationId && h.id !== r.id && h.createdAt < r.createdAt && h.aiFeedback?.scores);
+        return prev ? { scores: prev.aiFeedback!.scores, createdAt: prev.createdAt.toISOString(), attemptId: prev.attemptId } : null;
+      })(),
     };
   });
 
