@@ -1,9 +1,11 @@
 // MMI Train hub: short drills that build the sub-skills behind a strong station answer.
 import Link from 'next/link';
-import { currentUser } from '@/lib/mmi/server';
-import { EDITIONS, isEdition, type Edition } from '@/lib/mmi/content';
+import { currentUser, getSeenStationIds } from '@/lib/mmi/server';
+import { EDITIONS, getBank, includeStaging, isEdition, type AttributeKey, type Edition } from '@/lib/mmi/content';
+import { attributeStats, drillStatsFrom, nextBest } from '@/lib/mmi/train/progress';
+import NextBestCard from './NextBestCard';
 import { DRILLS, FREE_ROUNDS_PER_DAY, ITEMS_PER_ROUND } from '@/lib/mmi/train/types';
-import { aiCallsToday, aiDailyCap, countStories, drillStats, freeRoundsToday, getPlan } from '@/lib/mmi/train/server';
+import { aiCallsToday, aiDailyCap, countStories, drillStats, freeRoundsToday, getPlan, progressRows } from '@/lib/mmi/train/server';
 import { STORY_TARGET } from '@/lib/mmi/train/stories';
 import InterviewTabs from '../InterviewTabs';
 import ProLink from './ProLink';
@@ -19,6 +21,18 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
 
   const [plan, stats, used, aiUsed, nStories] = await Promise.all([getPlan(user.id), drillStats(user.id), freeRoundsToday(user.id), aiCallsToday(user.id), countStories(user.id)]);
   const aiLeft = Math.max(0, aiDailyCap() - aiUsed);
+  const [rows, seen] = await Promise.all([progressRows(user.id), getSeenStationIds(user.id)]);
+  const bank = getBank(edition, { staging: includeStaging() });
+  const nb = nextBest({
+    attrs: attributeStats(rows.responses),
+    drills: drillStatsFrom(rows.drills),
+    stories: rows.stories,
+    bank,
+    seen,
+    pro: plan === 'pro',
+    label: (k: AttributeKey) => bank.attributes[k].label,
+  });
+  const nbStation = nb.stationId ? bank.stations.find((st) => st.id === nb.stationId)?.title ?? null : null;
   const left = Math.max(0, FREE_ROUNDS_PER_DAY - used);
 
   return (
@@ -46,6 +60,8 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
           ))}
         </div>
       </div>
+
+      <NextBestCard nb={nb} edition={edition} pro={plan === 'pro'} stationTitle={nbStation} progressLink />
 
       {plan === 'free' && (
         <div className="rounded-lg border border-line bg-surface-cool p-4 mb-6 text-[15px] text-ink-soft" aria-live="polite">

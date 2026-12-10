@@ -9,6 +9,7 @@ import { FRAMEWORKS } from '../lib/mmi/frameworks';
 for (const f of Object.values(FRAMEWORKS)) assert.equal(new Set(f.steps.map((s) => s.key)).size, f.steps.length, `${f.key} step keys unique`);
 import { cleanLadder, cleanOpening, cleanPersonal, cleanTighten, cleanUnpack, ladderPrompt } from '../lib/mmi/train/prompts';
 import { ATTRIBUTE_KEYS, cleanStory, missingParts, PERSONAL_PROMPTS } from '../lib/mmi/train/stories';
+import { ATTRIBUTE_DRILL, attributeStats, drillStatsFrom, nextBest, stationFor, streak, type DrillRow, type ResponseRow } from '../lib/mmi/train/progress';
 import { deliveryStats } from '../lib/mmi/delivery';
 import pairs from '../lib/mmi/train/pairs.json';
 import lines from '../lib/mmi/train/lines.json';
@@ -104,4 +105,36 @@ assert.equal(tg.notes.length, 3);
 const pa = cleanPersonal({ fits: true, parts: { action: true }, reflection: 'deep', comment: 'c' });
 assert(pa.fits && pa.parts.action && !pa.parts.situation && pa.reflection === 'generic');
 assert.throws(() => cleanPersonal({}));
+// Progress and next best step.
+{
+  const now = new Date('2026-12-10T01:00:00Z'); // 2 pm in Auckland
+  const day = (n: number) => new Date(now.getTime() - n * 86400000);
+  assert.equal(streak([day(0), day(1), day(2), day(4)], now, 'Pacific/Auckland'), 3);
+  assert.equal(streak([day(1), day(2)], now, 'Pacific/Auckland'), 2, 'streak survives until today ends');
+  assert.equal(streak([day(3)], now, 'Pacific/Auckland'), 0);
+  const resp = (ai: Record<string, number> | null, self: Record<string, number> | null, n: number): ResponseRow => ({ stationId: 's', aiScores: ai, selfScores: self, createdAt: day(n) });
+  const at = attributeStats([resp({ comm: 2, ethics: 4 }, { comm: 4 }, 0), resp({ comm: 3, ethics: 5 }, null, 1)]);
+  const comm = at.find((a) => a.key === 'comm')!;
+  assert.equal(comm.ai, 2.5);
+  assert.equal(comm.aiN, 2);
+  assert.equal(comm.self, 4);
+  const nzb = getBank('nz', { staging: true });
+  const lab = (k: string) => k;
+  const nb1 = nextBest({ attrs: at, drills: drillStatsFrom([]), stories: [], bank: nzb, seen: new Set(), pro: true, label: lab, rand: () => 0 });
+  assert.equal(nb1.kind, 'drill');
+  assert.equal(nb1.drill, ATTRIBUTE_DRILL.comm);
+  assert(nb1.stationId && nzb.stations.find((x) => x.id === nb1.stationId)!.attributes.includes('comm'), 'station tests the weak attribute');
+  // Weak teamwork with no stories → story bank, even on the free plan.
+  const teamWeak = attributeStats([resp({ team: 2 }, null, 0), resp({ team: 2 }, null, 1)]);
+  assert.equal(nextBest({ attrs: teamWeak, drills: [], stories: [], bank: nzb, seen: new Set(), pro: false, label: lab }).kind, 'stories');
+  // Free user, weak ethics (pairs is Pro) → a station instead.
+  const ethWeak = attributeStats([resp({ ethics: 2 }, null, 0), resp({ ethics: 2 }, null, 1)]);
+  assert.equal(nextBest({ attrs: ethWeak, drills: [], stories: [], bank: nzb, seen: new Set(), pro: false, label: lab }).kind, 'station');
+  // No scores: shaky free drill first, then an untried one.
+  const dr: DrillRow[] = [{ drill: 'lines', correct: 2, total: 5, createdAt: day(0) }, { drill: 'lines', correct: 3, total: 5, createdAt: day(1) }];
+  assert.equal(nextBest({ attrs: attributeStats([]), drills: drillStatsFrom(dr), stories: [], bank: nzb, seen: new Set(), pro: false, label: lab }).drill, 'lines');
+  const nb4 = nextBest({ attrs: attributeStats([]), drills: drillStatsFrom([]), stories: [], bank: nzb, seen: new Set(), pro: false, label: lab });
+  assert(nb4.kind === 'drill' && DRILLS.find((d) => d.key === nb4.drill)!.free, 'free users only steered to free drills');
+  for (const k of ATTRIBUTE_KEYS) assert(stationFor(nzb, k, new Set()), `a station tests ${k}`);
+}
 console.log('mmi train checks passed');
