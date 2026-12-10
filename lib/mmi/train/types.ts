@@ -27,7 +27,7 @@ export function stepRoute(t: StationType): string {
   return FRAMEWORKS[t].steps.map((s) => s.label).join(' → ');
 }
 
-export type DrillKey = 'spot' | 'unpack' | 'pairs' | 'lines' | 'opening' | 'ladder';
+export type DrillKey = 'spot' | 'unpack' | 'pairs' | 'lines' | 'opening' | 'ladder' | 'personal';
 
 export type DrillInfo = {
   key: DrillKey;
@@ -67,6 +67,7 @@ export const DRILLS: DrillInfo[] = [
   { key: 'lines', letter: 'D', title: 'Fix the line', blurb: 'A weak sentence from an answer. Pick the rewrite that fixes it.', skill: 'Wording: fair, specific, professional', minutes: 3, free: true },
   { key: 'opening', letter: 'E', title: 'Opening sprint', blurb: '10 seconds to read, 20 seconds to write your first two sentences. Train yourself to start strong.', skill: 'Starting straight away', minutes: 3, free: true },
   { key: 'ladder', letter: 'F', title: 'Follow-up ladder', blurb: 'Answer a station in 90 seconds, then face the follow-up questions one at a time, 45 seconds each. AI feedback on depth, consistency and flexibility.', skill: 'Handling the interviewer’s probes', minutes: 6, free: false },
+  { key: 'personal', letter: 'G', title: 'Tell us about a time…', blurb: 'A personal question on one of the 8 attributes. Pick an experience from your story bank in 30 seconds, then answer in 90. AI checks the example fits and the reflection is real.', skill: 'Using your own experiences', minutes: 3, free: false },
 ];
 
 export function getDrill(key: string): DrillInfo | undefined {

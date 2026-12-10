@@ -9,6 +9,9 @@ import { drillAccess, recentItemIds } from '@/lib/mmi/train/server';
 import ProLink from '../ProLink';
 import DrillRunner from './DrillRunner';
 import LadderRunner from './LadderRunner';
+import PersonalRunner from './PersonalRunner';
+import { ATTRIBUTE_KEYS, PERSONAL_PROMPTS } from '@/lib/mmi/train/stories';
+import { listStories } from '@/lib/mmi/train/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,6 +45,24 @@ export default async function DrillPage({ params, searchParams }: { params: Prom
   }
 
   const bank = getBank(edition, { staging: includeStaging() });
+
+  if (info.key === 'personal') {
+    // Random attribute and question; the student answers from their own story bank.
+    const stories = await listStories(user.id);
+    const attr = ATTRIBUTE_KEYS[Math.floor(Math.random() * ATTRIBUTE_KEYS.length)];
+    const promptIdx = Math.floor(Math.random() * PERSONAL_PROMPTS[attr].length);
+    return (
+      <PersonalRunner
+        drill={info}
+        edition={edition}
+        attribute={{ key: attr, label: bank.attributes[attr].label }}
+        prompt={PERSONAL_PROMPTS[attr][promptIdx]}
+        promptIdx={promptIdx}
+        stories={stories.map((s) => ({ id: s.id, title: s.title, situation: s.situation, attributes: s.attributes }))}
+      />
+    );
+  }
+
   const items = buildRound(info.key, bank, { staging: includeStaging(), recent: await recentItemIds(user.id, info.key) });
   if (!items.length) notFound();
 

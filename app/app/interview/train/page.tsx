@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { currentUser } from '@/lib/mmi/server';
 import { EDITIONS, isEdition, type Edition } from '@/lib/mmi/content';
 import { DRILLS, FREE_ROUNDS_PER_DAY, ITEMS_PER_ROUND } from '@/lib/mmi/train/types';
-import { aiCallsToday, aiDailyCap, drillStats, freeRoundsToday, getPlan } from '@/lib/mmi/train/server';
+import { aiCallsToday, aiDailyCap, countStories, drillStats, freeRoundsToday, getPlan } from '@/lib/mmi/train/server';
+import { STORY_TARGET } from '@/lib/mmi/train/stories';
 import InterviewTabs from '../InterviewTabs';
 import ProLink from './ProLink';
 
@@ -16,7 +17,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
   const { user } = await currentUser();
   if (!user) return null;
 
-  const [plan, stats, used, aiUsed] = await Promise.all([getPlan(user.id), drillStats(user.id), freeRoundsToday(user.id), aiCallsToday(user.id)]);
+  const [plan, stats, used, aiUsed, nStories] = await Promise.all([getPlan(user.id), drillStats(user.id), freeRoundsToday(user.id), aiCallsToday(user.id), countStories(user.id)]);
   const aiLeft = Math.max(0, aiDailyCap() - aiUsed);
   const left = Math.max(0, FREE_ROUNDS_PER_DAY - used);
 
@@ -53,7 +54,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
       )}
 
       {plan === 'pro' && (
-        <p className="mb-4 text-[14px] text-ink-muted" aria-live="polite">AI checks left today: {aiLeft}. Used by the follow-up ladder and the AI check button in Unpack and Opening sprint.</p>
+        <p className="mb-4 text-[14px] text-ink-muted" aria-live="polite">AI checks left today: {aiLeft}. Used by the follow-up ladder, personal questions, story Tighten, and the AI check in Unpack and Opening sprint.</p>
       )}
 
       <div className="rounded-lg border border-navy bg-navy p-6 mb-6 text-white flex flex-wrap items-center justify-between gap-4">
@@ -70,6 +71,16 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
         ) : (
           <ProLink title="Guided stations are part of Pro" label="Unlock with Pro" />
         )}
+      </div>
+
+      <div className="rounded-lg border border-line bg-surface p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[60ch]">
+          <span className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep">Story bank</span>
+          <h2 className="text-[1.3rem] font-extrabold text-navy mb-1">Get your own experiences ready</h2>
+          <p className="text-ink-soft">Write {STORY_TARGET} or so experiences as situation, action, result and reflection, and see which attributes still need one. Private to you.</p>
+          <p className="mt-1 text-[13.5px] text-ink-muted">{nStories} stor{nStories === 1 ? 'y' : 'ies'} so far</p>
+        </div>
+        <Link href={`/app/interview/train/stories?edition=${edition}`} className="btn btn-teal">{nStories ? 'Open story bank' : 'Start your story bank'}</Link>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4 mb-10">
@@ -89,8 +100,8 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
                 <span className="text-[13.5px] text-ink-muted">
                   ~{d.minutes} min
                   {s ? ` · ${s.rounds} round${s.rounds === 1 ? '' : 's'}` : ''}
-                  {pct !== null && d.key !== 'opening' && d.key !== 'unpack' && d.key !== 'ladder' ? ` · ${pct}% correct overall` : ''}
-                  {s?.last ? ` · last ${d.key === 'ladder' ? 'score ' : ''}${s.last.correct}/${s.last.total}` : ''}
+                  {pct !== null && d.key !== 'opening' && d.key !== 'unpack' && d.key !== 'ladder' && d.key !== 'personal' ? ` · ${pct}% correct overall` : ''}
+                  {s?.last ? ` · last ${d.key === 'ladder' || d.key === 'personal' ? 'score ' : ''}${s.last.correct}/${s.last.total}` : ''}
                 </span>
                 {locked ? (
                   <ProLink title={!d.free ? `${d.title} is part of Pro` : 'You’ve used today’s free rounds'} label={!d.free ? 'Unlock with Pro' : 'More rounds with Pro'} />

@@ -6,7 +6,7 @@ import type { Bank, Station } from '../content';
 import { tableAsText } from '../table';
 import type { Framework } from '../frameworks';
 
-export type AiKind = 'unpack' | 'opening' | 'ladder';
+export type AiKind = 'unpack' | 'opening' | 'ladder' | 'tighten' | 'personal';
 
 export type UnpackAi = {
   steps: Array<{ key: string; verdict: 'good' | 'thin' | 'missing'; note: string }>;
@@ -16,7 +16,12 @@ export type UnpackAi = {
 export type OpeningAi = { namesIssue: boolean; signposts: boolean; clean: boolean; comment: string; tryInstead: string };
 export type LadderScores = { depth: number; consistency: number; flexibility: number };
 export type LadderAi = { scores: LadderScores; summary: string; rungs: Array<{ wentWell: string; tryInstead: string }>; nextStep: string };
-export type TrainAi = (UnpackAi & { kind: 'unpack' }) | (OpeningAi & { kind: 'opening' }) | (LadderAi & { kind: 'ladder' });
+export type TrainAi =
+  | (UnpackAi & { kind: 'unpack' })
+  | (OpeningAi & { kind: 'opening' })
+  | (LadderAi & { kind: 'ladder' })
+  | (TightenAi & { kind: 'tighten' })
+  | (PersonalAi & { kind: 'personal' });
 
 export const LADDER_LABELS: Record<keyof LadderScores, { label: string; what: string }> = {
   depth: { label: 'Depth', what: 'Goes beyond the first answer with reasons, examples and consequences.' },
@@ -119,4 +124,75 @@ export function cleanLadder(raw: unknown, n: number): LadderAi {
   const list = Array.isArray(o.rungs) ? o.rungs.map(obj) : [];
   const rungs = Array.from({ length: n }, (_, i) => ({ wentWell: str(list[i]?.went_well, 300), tryInstead: str(list[i]?.try_instead, 300) }));
   return { scores: { depth: score(s.depth), consistency: score(s.consistency), flexibility: score(s.flexibility) }, summary: str(o.summary), rungs, nextStep: str(o.next_step) };
+}
+
+// ---- Story bank (PR 4) ----
+
+export type TightenAi = { spoken: string; missing: string[]; notes: string[] };
+export type PersonalAi = {
+  fits: boolean;
+  parts: { situation: boolean; action: boolean; result: boolean; reflection: boolean };
+  reflection: 'real' | 'generic' | 'missing';
+  comment: string;
+  tryInstead: string;
+};
+
+type StoryText = { title: string; situation: string; action: string; result: string; reflection: string };
+
+export function tightenPrompt(bank: Bank, story: StoryText, attrLabels: string[]): string {
+  return `${ROLE(bank)}
+TASK
+The applicant has written down a personal experience to use in interview answers. Rewrite it as a spoken answer of 60-90 seconds (about 140-210 words), first person, natural and plain, in the structure Situation, Action, Result, Reflection.
+RULES
+- NEVER invent details, people, numbers, feelings or outcomes that are not in their notes. If a part is thin, keep it short rather than making things up.
+- Keep their own words where you can. Cut repetition and filler. Keep "I" for their own actions.
+- Remove names or details that could identify another person.
+- If the reflection is missing or generic (for example "I learnt teamwork is important"), list it in "missing" and explain in "notes" what a real reflection would say, without writing one for them.
+Attributes they want this story to show: ${attrLabels.join(', ') || 'not chosen yet'}
+THEIR NOTES
+Title: ${q(story.title, 80)}
+Situation: ${q(story.situation, 600)}
+What they did: ${q(story.action, 800)}
+Result: ${q(story.result, 600)}
+Reflection: ${q(story.reflection, 800)}
+Return ONLY JSON with exactly these keys:
+{"spoken":"the 60-90 second version","missing":["any of situation, action, result, reflection that are missing or too thin"],"notes":["1-3 short tips, one sentence each"]}`;
+}
+
+export function personalPrompt(bank: Bank, prompt: string, attr: { label: string; description: string }, answer: string, usedS: number, story: StoryText | null): string {
+  return `${ROLE(bank)}
+DRILL
+A personal question. The applicant had 30 seconds to choose an experience, then 90 seconds to type their answer. A strong answer uses one specific, real example, makes their own actions clear, says what happened, and ends with an honest reflection that links to being a health professional.
+Question: ${prompt}
+Attribute being tested: ${attr.label} (${attr.description})
+${story ? `Their own notes on the story they chose (to check it fits; do not mark them on details they left out under time pressure):\nSituation: ${q(story.situation, 600)}\nWhat they did: ${q(story.action, 800)}\nResult: ${q(story.result, 600)}\nReflection: ${q(story.reflection, 800)}` : 'They did not pick a story from their bank.'}
+THEIR ANSWER (${usedS}s used of 90s)
+${q(answer, 2000)}
+Return ONLY JSON with exactly these keys:
+{"fits":true|false,"parts":{"situation":true|false,"action":true|false,"result":true|false,"reflection":true|false},"reflection":"real|generic|missing","comment":"2 sentences of specific feedback","try_instead":"one concrete improvement, such as a better closing reflection line in their voice, using only facts from their answer"}
+"fits" means the example genuinely shows the attribute being tested. "real" reflection means a specific lesson and how it changed what they do, not a cliché.`;
+}
+
+export function cleanTighten(raw: unknown): TightenAi {
+  const o = obj(raw);
+  const spoken = str(o.spoken, 2000);
+  if (!spoken) throw new Error('bad_json');
+  const parts = new Set(['situation', 'action', 'result', 'reflection']);
+  const missing = Array.isArray(o.missing) ? o.missing.filter((x): x is string => typeof x === 'string' && parts.has(x)) : [];
+  const notes = Array.isArray(o.notes) ? o.notes.map((x) => str(x, 300)).filter(Boolean).slice(0, 3) : [];
+  return { spoken, missing, notes };
+}
+
+export function cleanPersonal(raw: unknown): PersonalAi {
+  const o = obj(raw);
+  if (!('parts' in o) && !('comment' in o)) throw new Error('bad_json');
+  const p = obj(o.parts);
+  const r = o.reflection;
+  return {
+    fits: o.fits === true,
+    parts: { situation: p.situation === true, action: p.action === true, result: p.result === true, reflection: p.reflection === true },
+    reflection: r === 'real' || r === 'generic' || r === 'missing' ? r : 'generic',
+    comment: str(o.comment),
+    tryInstead: str(o.try_instead),
+  };
 }

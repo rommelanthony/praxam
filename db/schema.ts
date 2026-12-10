@@ -217,7 +217,7 @@ export type MmiDrillAnswer = { itemId: string; choice: string | number | string[
 export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening', 'ladder'] }).notNull(),
+  drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening', 'ladder', 'personal'] }).notNull(),
   edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
   itemIds: text('item_ids').array().notNull(),
   answers: jsonb('answers').$type<MmiDrillAnswer[]>().notNull().default(sql`'[]'::jsonb`),
@@ -232,8 +232,24 @@ export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
 export const mmiAiCalls = pgTable('mmi_ai_calls', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  kind: text('kind', { enum: ['unpack', 'opening', 'ladder'] }).notNull(),
+  kind: text('kind', { enum: ['unpack', 'opening', 'ladder', 'tighten', 'personal'] }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Story bank: a student's own experiences, private to them. */
+export const mmiStories = pgTable('mmi_stories', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  situation: text('situation').notNull().default(''),
+  action: text('action').notNull().default(''),
+  result: text('result').notNull().default(''),
+  reflection: text('reflection').notNull().default(''),
+  attributes: text('attributes').array().notNull().default(sql`'{}'::text[]`),
+  /** AI "Tighten" output: a 60-90 s spoken version. */
+  tightened: text('tightened'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
 export type Question = typeof questions.$inferSelect;
@@ -253,6 +269,7 @@ export type MmiAttempt = typeof mmiAttempts.$inferSelect;
 export type MmiResponse = typeof mmiResponses.$inferSelect;
 export type MmiMark = typeof mmiMarks.$inferSelect;
 export type MmiDrillAttempt = typeof mmiDrillAttempts.$inferSelect;
+export type MmiStory = typeof mmiStories.$inferSelect;
 
 // Full UCAT mock exam. One row per sitting; each section is a `sessions` row
 // with mode = 'mock' and mock_id = this id. See lib/mock/.
