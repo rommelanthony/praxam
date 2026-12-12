@@ -1,6 +1,6 @@
 [
   {
-    "id": "cv21", "format": "video", "kind": "personal", "status": "staging",
+    "id": "cv21", "format": "video", "kind": "personal", "status": "live",
     "title": "Not selected",
     "role": "You are speaking with a careers adviser.",
     "scene": "The adviser looks up from your file.\nAdviser: \"I see you applied for the summer research programme last year and weren't accepted. That must have been disappointing.\"\nShe pauses.\nAdviser: \"I'd like to hear how you dealt with it.\"",
@@ -16,7 +16,7 @@
     }
   },
   {
-    "id": "cv22", "format": "video", "kind": "interpersonal", "status": "staging",
+    "id": "cv22", "format": "video", "kind": "interpersonal", "status": "live",
     "title": "The silent teammate",
     "role": "You are leading a four-person group project.",
     "scene": "At your second meeting, three of you are talking over each other about the plan. The fourth member, Wiremu, hasn't said a word.\nTeammate: \"Let's just go with my idea. Wiremu doesn't seem to care anyway.\"\nWiremu looks down at his laptop.",
@@ -32,7 +32,7 @@
     }
   },
   {
-    "id": "ct41", "format": "typed", "kind": "personal", "status": "staging",
+    "id": "ct41", "format": "typed", "kind": "personal", "status": "live",
     "title": "Doing the dull work",
     "scene": "Most worthwhile goals involve long stretches of repetitive or unglamorous work.",
     "questions": ["Describe a goal where you had to keep doing work you found boring or difficult. How did you stay motivated?", "How will you stay motivated through the less rewarding parts of a long degree?"],
@@ -47,7 +47,7 @@
     }
   },
   {
-    "id": "ct42", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "id": "ct42", "format": "typed", "kind": "interpersonal", "status": "live",
     "title": "Uneven workload",
     "scene": "You work in a team of three at a summer job packing food parcels for a charity. One team member is fast but careless; boxes are often missing items. The other is careful but slow. Your supervisor says your team is behind target and has had complaints.",
     "questions": ["What would you do?", "What makes a team work well together?"],
@@ -62,7 +62,7 @@
     }
   },
   {
-    "id": "ct43", "format": "typed", "kind": "interpersonal", "status": "staging",
+    "id": "ct43", "format": "typed", "kind": "interpersonal", "status": "live",
     "title": "Bad week",
     "scene": "In one week, you fail a test you studied hard for, your part-time job cuts your hours, and a close friend moves overseas. You have an important assignment due on Friday.",
     "questions": ["How would you cope with this week?", "How do you know when you need help, and who would you ask?"],
@@ -77,7 +77,7 @@
     }
   },
   {
-    "id": "ct44", "format": "typed", "kind": "quote", "status": "staging",
+    "id": "ct44", "format": "typed", "kind": "quote", "status": "live",
     "title": "Passion or discipline",
     "scene": "\"Discipline will take you further than passion.\"",
     "questions": ["Do you agree? Explain your view.", "Describe something you achieved mainly through discipline rather than enthusiasm."],
