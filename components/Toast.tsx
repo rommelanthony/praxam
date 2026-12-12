@@ -15,8 +15,8 @@ export function fireToast(data: Omit<ToastData, 'id'>) {
 }
 
 const TONE_STYLES: Record<ToastTone, { color: string; bg: string; border: string }> = {
-  success: { color: 'var(--teal-deep, #147878)', bg: 'var(--teal-soft, #E0F4F4)', border: 'var(--teal, #1B9D9D)' },
-  info:    { color: '#4B3580',                    bg: '#EDE7F8',                  border: '#6B4FA8' },
+  success: { color: 'var(--teal-deep)', bg: 'var(--teal-soft)', border: 'var(--teal)' },
+  info:    { color: 'var(--violet)', bg: 'var(--violet-soft)', border: 'var(--violet)' },
   warn:    { color: 'hsl(32, 75%, 30%)',          bg: 'hsl(34, 62%, 93%)',        border: 'hsl(32, 75%, 42%)' },
 };
 

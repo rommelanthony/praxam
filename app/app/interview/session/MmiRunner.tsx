@@ -445,7 +445,7 @@ function Ring({ frac, active, text, label }: { frac: number; active: boolean; te
     <div className="relative w-[220px] max-w-[60vw] aspect-square">
       <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
         <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="10" />
-        <circle cx="60" cy="60" r="52" fill="none" stroke={active ? 'hsl(355, 65%, 55%)' : '#1B9D9D'} strokeWidth="10" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - Math.max(0, Math.min(1, frac)))} />
+        <circle cx="60" cy="60" r="52" fill="none" stroke={active ? 'hsl(355, 65%, 55%)' : '#0F7B57'} strokeWidth="10" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - Math.max(0, Math.min(1, frac)))} />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>

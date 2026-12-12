@@ -26,28 +26,18 @@ export default function UsernameModal({ email, onComplete }: Props) {
     if (!res.ok) { setError(data.error ?? 'Something went wrong'); setStatus('error'); setSaving(false); return; }
     onComplete(data.username);
   }
-  const badges = [
-    { icon: '⭐', label: 'Top 50%', color: '#059669' },
-    { icon: '🌟', label: 'Top 25%', color: '#2563eb' },
-    { icon: '💫', label: 'Top 10%', color: '#7c3aed' },
-    { icon: '🔥', label: 'Top 5%', color: '#d97706' },
-    { icon: '👑', label: 'Top 1%', color: '#dc2626' },
-  ]
+  const badges = ['Top 50%', 'Top 25%', 'Top 10%', 'Top 5%', 'Top 1%']
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      style={{ background: 'rgba(15,45,79,0.88)', backdropFilter: 'blur(8px)' }}>
+      style={{ background: 'rgba(22,24,29,0.72)', backdropFilter: 'blur(8px)' }}>
       <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
-        <div className="px-8 pt-8 pb-6 text-center" style={{ background: 'linear-gradient(135deg,#1B9D9D 0%,#0F2D4F 100%)' }}>
-          <div className="text-5xl mb-3">🏆</div>
+        <div className="px-8 pt-8 pb-6 text-center" style={{ background: '#16181D' }}>
           <h1 className="text-[1.6rem] font-extrabold text-white mb-2">Choose your username</h1>
-          <p className="text-white/75 text-[14px]">Join the global leaderboard and compete with other UCAT applicants</p>
+          <p className="text-white/75 text-[14px]">Join the global leaderboard and see how you rank against other applicants</p>
         </div>
         <div className="flex justify-center gap-3 px-6 py-4 border-b border-line bg-surface-cool">
           {badges.map(b => (
-            <div key={b.label} className="flex flex-col items-center gap-0.5">
-              <span className="text-xl">{b.icon}</span>
-              <span className="text-[9px] font-bold" style={{ color: b.color }}>{b.label}</span>
-            </div>
+            <span key={b} className="font-mono text-[11px] font-medium text-ink-soft px-2 py-1 rounded-sm bg-surface border border-line">{b}</span>
           ))}
         </div>
         <form onSubmit={submit} className="px-8 py-6 flex flex-col gap-4">

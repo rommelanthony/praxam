@@ -73,7 +73,6 @@ export default function ChallengePage() {
   if (phase === "done") return (
     <div className="container-px py-10 max-w-xl">
       <div className="bg-surface border border-line rounded-2xl p-8 text-center">
-        <p className="text-5xl mb-4">{pct >= 80 ? "🏆" : pct >= 60 ? "🎯" : "💪"}</p>
         <h1 className="text-[1.8rem] font-extrabold text-navy mb-2">{pct >= 80 ? "Excellent!" : pct >= 60 ? "Good effort!" : "Keep practising!"}</h1>
         <p className="text-ink-soft mb-6">{cfg?.label}</p>
         <div className="grid grid-cols-3 gap-4 mb-8">

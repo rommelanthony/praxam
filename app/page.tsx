@@ -1,6 +1,6 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import { Stats, Features, SampleSection, Pricing, Faq, CtaBand, Footer } from '@/components/Sections';
+import { Stats, Tracks, Method, SampleSection, Regions, Faq, CtaBand, Footer } from '@/components/Sections';
 
 export default function HomePage() {
   return (
@@ -9,9 +9,10 @@ export default function HomePage() {
       <main>
         <Hero />
         <Stats />
-        <Features />
+        <Tracks />
+        <Method />
         <SampleSection />
-        <Pricing />
+        <Regions />
         <Faq />
         <CtaBand />
       </main>

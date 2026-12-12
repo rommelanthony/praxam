@@ -1,48 +1,95 @@
 import Link from 'next/link';
 
+// Example dashboard shown in the hero. Labelled as an example: these are not
+// real user numbers.
+const subtests = [
+  { code: 'VR', name: 'Verbal Reasoning', score: 640, prev: 600 },
+  { code: 'DM', name: 'Decision Making', score: 710, prev: 690 },
+  { code: 'QR', name: 'Quantitative Reasoning', score: 670, prev: 680 },
+  { code: 'SJ', name: 'Situational Judgement', band: 'Band 2' },
+];
+const week = [1, 1, 1, 0, 1, 1, 1];
+
+function HeroPanel() {
+  return (
+    <div className="panel shadow-lg overflow-hidden" aria-label="Example PracXAM dashboard">
+      <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-paper">
+        <span className="eyebrow">Example dashboard</span>
+        <span className="font-mono text-[12px] text-ink-muted"><span className="hidden sm:inline">UCAT ANZ · </span>41 days to go</span>
+      </div>
+
+      <div className="grid grid-cols-2 border-b border-line">
+        <div className="p-5 border-r border-line">
+          <div className="text-[12.5px] text-ink-muted mb-1">Last mock (est.)</div>
+          <div className="num text-[2rem] font-semibold leading-none text-navy">2,020</div>
+          <div className="num text-[12.5px] text-teal-deep mt-1.5">+50 vs previous</div>
+        </div>
+        <div className="p-5">
+          <div className="text-[12.5px] text-ink-muted mb-1">Streak</div>
+          <div className="num text-[2rem] font-semibold leading-none text-navy">12<span className="text-[15px] text-ink-muted font-normal"> days</span></div>
+          <div className="flex gap-1 mt-2.5">
+            {week.map((d, i) => (
+              <span key={i} className={`w-4 h-4 rounded-[3px] ${d ? 'bg-teal' : 'bg-surface-cool border border-line'}`} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <ul className="px-5 pt-1 pb-2">
+        {subtests.map((s) => {
+          const pct = s.score ? ((s.score - 300) / 600) * 100 : 70;
+          const delta = s.score && s.prev ? s.score - s.prev : null;
+          return (
+            <li key={s.code} className="grid grid-cols-[34px_1fr_64px] items-center gap-3 py-2.5 border-t border-line first:border-t-0">
+              <span className="font-mono text-[12px] font-semibold text-ink-soft">{s.code}</span>
+              <div>
+                <div className="h-2 rounded-sm bg-surface-cool overflow-hidden">
+                  <div className="h-full bg-navy" style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+              <span className="num text-right text-[13.5px] text-navy">
+                {s.score ?? s.band}
+                {delta !== null && (
+                  <span className={`block text-[11px] ${delta >= 0 ? 'text-teal-deep' : 'text-red'}`}>
+                    {delta >= 0 ? '+' : '−'}{Math.abs(delta)}
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mx-5 mb-5 mt-1 rounded-md border border-line bg-paper p-3.5 flex items-start gap-3">
+        <span className="mt-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider bg-mark text-navy px-1.5 py-0.5 rounded-sm">Next</span>
+        <p className="text-[14px] leading-snug text-ink">
+          QR · percentage change. <span className="text-ink-soft">58% accuracy over your last 24. Ten-question timed drill, about 7 min.</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
   return (
     <header className="hero">
-      <div className="container-px grid gap-12 lg:gap-16 items-center" style={{ gridTemplateColumns: '1.15fr 1fr' }}>
+      <div className="container-px grid gap-12 lg:gap-16 items-center lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <span className="eyebrow mb-6">
-            <span className="dot"></span> Preparing for UCAT 2027
-          </span>
+          <p className="eyebrow mb-5">Medicine entry prep &nbsp;/&nbsp; UK, Australia, New Zealand</p>
           <h1 className="hero-title">
-            Practice smart.
-            <br />
-            <span className="accent">Crush exams.</span>
+            Medicine entry, <span className="hl">trained properly.</span>
           </h1>
           <p className="hero-sub">
-            PracXAM is the UCAT prep platform built for how you actually study — bite-sized,
-            mobile-first, and honest about where you need to improve. Questions come in
-            passage sets across all four UCAT subtests, like the real test.
+            The UCAT, MMI interviews, Casper and the reading and reasoning skills underneath them, in one
+            place. Every answer is explained, and every session tells you what to fix next.
           </p>
-          <div className="flex gap-3.5 flex-wrap items-center">
-            <Link href="#pricing" className="btn btn-teal btn-large">Start practising free →</Link>
-            <Link href="#sample" className="btn btn-ghost btn-large">See a sample question</Link>
+          <div className="flex gap-3 flex-wrap items-center">
+            <Link href="/sign-up" className="btn btn-navy btn-large">Start practising free</Link>
+            <Link href="#sample" className="btn btn-outline btn-large">Try a question</Link>
           </div>
-          <div className="mt-7 text-[13.5px] text-ink-muted">
-            Free to start. No card required.
-          </div>
+          <p className="mt-5 text-[13.5px] text-ink-muted">Free account, no card. For applicants in the UK, Australia and New Zealand.</p>
         </div>
-
-        <div className="hero-card" aria-hidden="true">
-          <div className="flex gap-2 text-[12px] font-semibold uppercase tracking-wider mb-4 text-ink-muted">
-            <span className="px-2.5 py-1 rounded-pill" style={{ background: 'var(--teal-soft)', color: 'var(--teal-deep)' }}>Verbal Reasoning</span>
-            <span className="px-2.5 py-1 rounded-pill font-mono" style={{ background: 'var(--surface-cool)', color: 'var(--ink-soft)' }}>00:23</span>
-          </div>
-          <div className="demo-passage mb-5">
-            “…antioxidant supplements do not reduce the risk of developing cancer. Researchers gave vitamins C, E,
-            betacarotene or placebos to 7,627 women at high risk of cardiovascular disease…”
-          </div>
-          <div className="font-semibold text-[16.5px] leading-snug mb-5 text-navy">
-            Vitamin C and E supplements do not prevent cancer in either men or women.
-          </div>
-          <div className="demo-choice mb-2"><span className="letter">A</span> True</div>
-          <div className="demo-choice mb-2"><span className="letter">B</span> False</div>
-          <div className="demo-choice correct"><span className="letter">C</span> Can&apos;t Tell</div>
-        </div>
+        <HeroPanel />
       </div>
     </header>
   );

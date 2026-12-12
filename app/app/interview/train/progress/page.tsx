@@ -40,7 +40,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
       <Link href={`/app/interview/train?edition=${edition}`} className="text-[14px] text-teal-deep hover:underline">← Train</Link>
       <h1 className="mt-2 text-[1.8rem] font-bold text-navy mb-1">Your MMI progress</h1>
       <p className="text-ink-soft mb-6">
-        {days > 0 ? `🔥 ${days}-day practice streak.` : 'No practice yet today.'} {rows.responses.length} station answer{rows.responses.length === 1 ? '' : 's'} and {rows.drills.length} drill round{rows.drills.length === 1 ? '' : 's'} so far.
+        {days > 0 ? `${days}-day practice streak.` : 'No practice yet today.'} {rows.responses.length} station answer{rows.responses.length === 1 ? '' : 's'} and {rows.drills.length} drill round{rows.drills.length === 1 ? '' : 's'} so far.
       </p>
 
       <NextBestCard nb={nb} edition={edition} pro={plan === 'pro'} stationTitle={nbStation} />

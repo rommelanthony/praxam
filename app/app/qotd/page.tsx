@@ -33,7 +33,7 @@ export default function QotdPage() {
   return (
     <div className="container-px py-10 max-w-2xl">
       <Link href="/app" className="text-[13px] text-ink-muted hover:text-teal-deep mb-6 inline-block">← Dashboard</Link>
-      <div className="rounded-2xl p-6 mb-6 text-white" style={{ background: "linear-gradient(135deg, #1B9D9D 0%, #0F2D4F 100%)" }}>
+      <div className="rounded-2xl p-6 mb-6 text-white" style={{ background: "#16181D" }}>
         <p className="text-[11px] font-bold uppercase tracking-widest opacity-70 mb-1">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
         <h1 className="text-[1.5rem] font-extrabold mb-1">☀️ Question of the Day</h1>
         <p className="opacity-75 text-[14px]">Answer correctly for <strong>+{XP.QOTD} XP</strong> bonus</p>
@@ -76,12 +76,11 @@ export default function QotdPage() {
           {revealed && (
             <div className={`rounded-xl p-5 mb-5 ${isCorrect ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">{isCorrect ? "🎉" : "😔"}</span>
                 <p className={`font-extrabold text-[16px] ${isCorrect ? "text-green-800" : "text-red-800"}`}>{isCorrect ? "Correct!" : "Not quite"}</p>
                 <span className="ml-auto font-bold text-teal-deep font-mono">+{xpEarned} XP</span>
               </div>
               {question.explanation && <div className={`text-[13px] ${isCorrect ? "text-green-900" : "text-red-900"}`}><ExplanationBody text={question.explanation} isCorrect={!!isCorrect} /></div>}
-              {newAchs.length > 0 && <div className="mt-3 pt-3 border-t border-current/10"><p className="text-[12px] font-bold uppercase tracking-wider mb-1 opacity-70">🏆 Achievement unlocked!</p>{newAchs.map(id => <p key={id} className="text-[13px] font-semibold">{id}</p>)}</div>}
+              {newAchs.length > 0 && <div className="mt-3 pt-3 border-t border-current/10"><p className="text-[12px] font-bold uppercase tracking-wider mb-1 opacity-70">Achievement unlocked</p>{newAchs.map(id => <p key={id} className="text-[13px] font-semibold">{id}</p>)}</div>}
             </div>
           )}
           {revealed && (
