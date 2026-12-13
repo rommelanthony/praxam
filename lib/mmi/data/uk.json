@@ -132,8 +132,9 @@
         "Realistic about the downsides: length of training, rotas, pressure",
         "Clear and well structured"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "career",
         "whatItTests": "Whether your motivation is genuine, tested against reality and specific to medicine, while showing respect for other professions. Marked on motivation, communication and critical thinking.",
         "goodLooksLike": [
@@ -254,8 +255,9 @@
         "Avoids flattery and generic answers",
         "Clear structure"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "career",
         "whatItTests": "Whether you have chosen the school for real reasons that fit how you learn, not because of rankings or location alone. Marked on motivation, communication and adaptability.",
         "goodLooksLike": [
@@ -364,8 +366,9 @@
         "Connects to patient safety and teamwork",
         "Clear, reasoned answer"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "insight",
         "whatItTests": "Whether you understand the professional standards doctors are held to, can reason about why they are hard in practice, and can reflect honestly on yourself. Marked on motivation, communication and ethical reasoning.",
         "goodLooksLike": [
@@ -481,8 +484,9 @@
         "Gives sexual health advice: condoms, STIs",
         "Reaches a clear, reasoned decision"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you can balance a young person’s right to confidential care with the duty to protect them, using the UK legal framework. Marked on ethical reasoning, critical thinking and communication.",
         "goodLooksLike": [
@@ -616,8 +620,9 @@
         "Respects her faith without judging it; recognises own view",
         "Involves seniors, documents carefully, checks for an advance decision"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you understand that an adult with capacity can refuse treatment even if they may die, and how to make sure the decision is truly hers. Marked on ethical reasoning, critical thinking and cultural respect.",
         "goodLooksLike": [
@@ -751,8 +756,9 @@
         "Weighs public safety",
         "Supportive: income, work adjustments, documentation"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you can weigh patient confidentiality against public safety, using a proportionate, stepwise approach. Marked on ethical reasoning, critical thinking and problem solving.",
         "goodLooksLike": [
@@ -881,8 +887,9 @@
         "Suggests prevention and community care",
         "Reasoned position and measures"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "issue",
         "whatItTests": "Whether you understand the causes of a major NHS problem and can suggest realistic, balanced solutions. Marked on critical thinking, problem solving and communication.",
         "goodLooksLike": [
@@ -1007,8 +1014,9 @@
         "Reasoned position",
         "Links to patient safety"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "issue",
         "whatItTests": "Whether you can discuss a contested workforce issue fairly, with respect for colleagues, and reach a position centred on patient safety. Marked on critical thinking, problem solving and teamwork.",
         "goodLooksLike": [
@@ -1132,8 +1140,9 @@
         "Reasoned, balanced position",
         "Respects different views"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "issue",
         "whatItTests": "Whether you can discuss a divisive professional issue calmly, see the ethics on both sides and reach a reasoned position. You are not marked on which side you take. Marked on critical thinking, problem solving and ethical reasoning.",
         "goodLooksLike": [
@@ -1257,8 +1266,9 @@
         "Partnership with communities and local government",
         "Measures: healthy life expectancy by area"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "equity",
         "whatItTests": "Whether you can explain health inequalities as the result of social and structural causes, not personal failings, and suggest fair responses. Marked on equity, critical thinking and problem solving.",
         "goodLooksLike": [
@@ -1382,8 +1392,9 @@
         "Partnership with communities, diverse workforce",
         "Data and accountability"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "equity",
         "whatItTests": "Whether you can discuss an ethnic health inequality thoughtfully, including the role of bias and racism, and suggest practical, respectful solutions. Marked on equity, critical thinking and cultural awareness.",
         "goodLooksLike": [
@@ -1507,8 +1518,9 @@
         "Involving the community",
         "Measuring access"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "equity",
         "whatItTests": "Whether you can see how a practical barrier creates unequal care and suggest workable fixes. Marked on equity, problem solving and communication.",
         "goodLooksLike": [
@@ -1625,8 +1637,9 @@
         "Reflection and what they would do differently",
         "Links to healthcare teams"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "experience",
         "whatItTests": "Whether you can describe a real team problem, your part in solving it, and what you learnt. Marked on teamwork, communication and resilience.",
         "goodLooksLike": [
@@ -1743,8 +1756,9 @@
         "Links to NHS values or their motivation",
         "Clear structure"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "experience",
         "whatItTests": "Whether you can reflect on an experience and draw real insight from it, rather than list what you did. Marked on teamwork, resilience and communication.",
         "goodLooksLike": [
@@ -1868,8 +1882,9 @@
         "Knowing when to follow",
         "Link to medical leadership"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "experience",
         "whatItTests": "Whether you can show real leadership, reflect on it honestly and understand that good leaders also listen and follow. Marked on teamwork, problem solving and resilience.",
         "goodLooksLike": [
@@ -1986,8 +2001,9 @@
         "Offers concrete next steps: involve the nurse in charge, PALS, new date",
         "Checks understanding and closes respectfully"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "communicate",
         "whatItTests": "Whether you can stay calm with an upset relative, listen, acknowledge feelings, stay within your role and agree practical next steps. Marked on communication, flexibility and respect.",
         "goodLooksLike": [
@@ -2112,8 +2128,9 @@
         "Safety-netting: when to come back",
         "Teach-back and agreed plan"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "communicate",
         "whatItTests": "Whether you can explain a decision the patient doesn’t want, in plain words, while respecting his concerns. Marked on communication, critical thinking and flexibility.",
         "goodLooksLike": [
@@ -2231,8 +2248,9 @@
         "Respects her right to decide; doesn’t pressure",
         "Offers leaflet, time, follow-up"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "communicate",
         "whatItTests": "Whether you can address misinformation respectfully, explain risks clearly and respect a parent’s decision. Marked on communication, cultural respect and critical thinking.",
         "goodLooksLike": [
@@ -2362,8 +2380,9 @@
         "Links to patient care",
         "Clear structure"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "insight",
         "whatItTests": "Whether you understand the NHS values in practice and can show them in your own behaviour. Marked on respect, ethical reasoning and communication.",
         "goodLooksLike": [
@@ -2479,8 +2498,9 @@
         "Learning rather than only punishment",
         "Knows GMC guidance on social media"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you understand that professional standards apply to medical students, including online, and can suggest a proportionate response. Marked on respect, ethical reasoning and critical thinking.",
         "goodLooksLike": [
@@ -2608,8 +2628,9 @@
         "Support for the doctor",
         "System fixes"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you understand the duty to be open and honest when things go wrong, and how that fits with learning and support. Marked on respect, ethical reasoning and communication.",
         "goodLooksLike": [
@@ -2742,8 +2763,9 @@
         "Supports the friend",
         "Reflects on loyalty vs integrity"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you put honesty and fairness first while treating your friend with care. Marked on ethical reasoning, teamwork and communication.",
         "goodLooksLike": [
@@ -2864,8 +2886,9 @@
         "Considers colleague’s wellbeing and support",
         "Follows local policy"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "ethics",
         "whatItTests": "Whether you put patient safety first while treating a colleague with compassion and escalating appropriately. Marked on ethical reasoning, teamwork and communication.",
         "goodLooksLike": [
@@ -2993,8 +3016,9 @@
         "Discharges unblock beds",
         "Self-care matters for safety"
       ],
-      "status": "staging",
+      "status": "live",
       "guide": {
+        "reviewedAt": "2026-12-13",
         "type": "prioritise",
         "whatItTests": "Whether you can prioritise clearly by risk, explain your reasons, use the team and look after yourself. Marked on problem solving, critical thinking and teamwork.",
         "goodLooksLike": [

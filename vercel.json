@@ -1,3 +1,6 @@
 {
-  "crons": [{ "path": "/api/cron/mmi-retention", "schedule": "17 15 * * *" }]
+  "crons": [
+    { "path": "/api/cron/mmi-retention", "schedule": "17 15 * * *" },
+    { "path": "/api/cron/question-difficulty", "schedule": "43 15 * * *" }
+  ]
 }

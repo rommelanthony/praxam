@@ -132,8 +132,9 @@
     "Middle options: expanding concession eligibility, prevention in schools, community clinics, staged rollout",
     "Reasoned conclusion that acknowledges trade-offs"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "equity",
     "whatItTests": "Whether you can link oral health to general health and inequity, argue both sides of a major funding question, and reach a reasoned position. Marked on equity, ethical reasoning and critical thinking.",
     "goodLooksLike": [
@@ -259,8 +260,9 @@
     "Recognises no single fix; long-term investment",
     "Clear, structured argument"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "equity",
     "whatItTests": "Whether you can explain the causes of the rural and remote health gap, recognise who lives there, and propose long-term, locally led solutions. Marked on equity, flexibility and critical thinking.",
     "goodLooksLike": [
@@ -386,8 +388,9 @@
     "Balances sustainability of the scheme with fairness",
     "Respectful, non-deficit language"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "equity",
     "whatItTests": "Whether you can see who struggles to access a complex support scheme and why, propose fairer access designed with disabled people, and balance sustainability with fairness. Marked on equity, flexibility and cultural awareness.",
     "goodLooksLike": [
@@ -647,8 +650,9 @@
     "Health literacy and teach-back",
     "Practical and respectful suggestions"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "equity",
     "whatItTests": "Whether you understand how language affects safe care and consent, the harms of family interpreters, and practical, respectful solutions. Marked on equity, cultural awareness and flexibility.",
     "goodLooksLike": [
@@ -774,8 +778,9 @@
     "Trade-offs: cost to government, GP viability",
     "Reasoned opinion"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "equity",
     "whatItTests": "Whether you can identify who is hurt by out-of-pocket costs, understand the limits of bulk billing, and suggest other levers with their trade-offs. Marked on equity, critical thinking and flexibility.",
     "goodLooksLike": [
@@ -901,8 +906,9 @@
     "Cost-effectiveness of prevention versus emergency care",
     "Practical, compassionate answer"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "equity",
     "whatItTests": "Whether you understand why people experiencing homelessness rely on emergency care, can respond with dignity, and know what better models look like. Marked on equity, flexibility and ethical reasoning.",
     "goodLooksLike": [
@@ -1309,8 +1315,9 @@
     "Alternatives: more registration, family conversations, trained donation specialists",
     "Balanced, reasoned conclusion"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you can weigh saving lives against genuine consent, use the evidence that family conversations matter as much as the law, and include cultural perspectives. Marked on ethical reasoning, critical thinking and communication.",
     "goodLooksLike": [
@@ -1451,8 +1458,9 @@
     "Middle options: expenses, time-off schemes, recognition, better access to donor centres",
     "Reasoned conclusion"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you can weigh self-sufficiency and supply against altruism, safety and fairness, and deal honestly with the fact that Australia already relies on paid donors overseas. Marked on ethical reasoning, equity and critical thinking.",
     "goodLooksLike": [
@@ -1736,8 +1744,9 @@
     "Who is most affected by disruption",
     "Balanced position"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you can weigh doctors' rights and the link between fatigue, staffing and safety against immediate risk to patients, and focus on reducing harm. You're not judged on which side you take. Marked on ethical reasoning, equity and critical thinking.",
     "goodLooksLike": [
@@ -2005,8 +2014,9 @@
     "Alternatives and medication review first",
     "Links to concerns about quality of aged care"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you balance wellbeing with autonomy and dignity, think about capacity and who decides, insist on proper process and alternatives, and link to wider concerns about aged care quality. Marked on ethical reasoning, communication and cultural awareness.",
     "goodLooksLike": [
@@ -2147,8 +2157,9 @@
     "Trust in the health system",
     "Balanced conclusion"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you can balance confidentiality and autonomy with preventing serious harm to relatives, explore the patient's reasons, and treat disclosure without consent as a serious last resort. Marked on ethical reasoning, critical thinking and communication.",
     "goodLooksLike": [
@@ -2282,8 +2293,9 @@
     "Trade-offs and cost",
     "Clear opinion without needing statistics"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you understand ramping as a whole-system flow problem and can propose realistic solutions with trade-offs. Marked on critical thinking, flexibility and equity.",
     "goodLooksLike": [
@@ -2409,8 +2421,9 @@
     "Equity: uneven effects across communities",
     "Forms and justifies a view"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can evaluate Australia's prescription and pharmacy model, weigh youth protection against adult quitting, and consider enforcement and equity. Marked on critical thinking, flexibility and equity.",
     "goodLooksLike": [
@@ -2543,8 +2556,9 @@
     "Evidence still developing; review planned",
     "Balanced, reasoned position"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can evaluate a real law: harms and benefits, practical problems, effects on vulnerable groups, and alternatives. Marked on critical thinking, flexibility and cultural awareness.",
     "goodLooksLike": [
@@ -2677,8 +2691,9 @@
     "How to communicate evidence respectfully",
     "Forms a view while acknowledging the debate"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can weigh public health evidence against choice, think about who should decide, show the equity effect, and communicate respectfully. Marked on critical thinking, flexibility and ethical reasoning.",
     "goodLooksLike": [
@@ -2811,8 +2826,9 @@
     "One tax is not a complete solution",
     "Justified view"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can argue both sides of a public health tax, address fairness, and see it as part of a package. Marked on critical thinking, flexibility and equity.",
     "goodLooksLike": [
@@ -2938,8 +2954,9 @@
     "Short-term versus long-term solutions",
     "Reasoned opinion"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can weigh reliance on overseas-trained doctors, including the ethics, against local training and retention. Marked on critical thinking, flexibility and ethical reasoning.",
     "goodLooksLike": [
@@ -3065,8 +3082,9 @@
     "Clinician remains accountable",
     "Balanced opinion"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can weigh benefits of AI scribes against errors, privacy, consent and equity, and keep the clinician accountable. Marked on critical thinking, flexibility and ethical reasoning.",
     "goodLooksLike": [
@@ -3192,8 +3210,9 @@
     "Practical, creative ideas",
     "Structured answer"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "issue",
     "whatItTests": "Whether you can identify who is most at risk from heat, propose practical health system preparation, and link climate to equity. Marked on critical thinking, flexibility and equity.",
     "goodLooksLike": [
@@ -3319,8 +3338,9 @@
     "Evidence of testing the choice",
     "Genuine, structured answer"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "career",
     "whatItTests": "Whether your choice of medicine is based on real, tested experience, you understand the reality of the job, and you respect other professions. Marked on resilience, communication and teamwork.",
     "goodLooksLike": [
@@ -3442,8 +3462,9 @@
     "Awareness of equity impact of shortages",
     "Clear reasoning"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "career",
     "whatItTests": "Whether you can give an honest answer about rural practice, understand its needs, rewards and challenges, and see the equity stakes. Marked on resilience, equity and communication.",
     "goodLooksLike": [
@@ -3565,8 +3586,9 @@
     "Recognises emotional impact",
     "Link to how they handle their own errors now"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "career",
     "whatItTests": "Whether you would put the patient first, disclose honestly, report and learn, and look after yourself. Marked on resilience, ethical reasoning and communication.",
     "goodLooksLike": [
@@ -3688,8 +3710,9 @@
     "Commitment without making it their whole identity",
     "Composed communication"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "career",
     "whatItTests": "Whether you can respond to disappointment with honesty, a concrete plan including other pathways, and an identity beyond medicine. Marked on resilience, flexibility and communication.",
     "goodLooksLike": [
@@ -3811,8 +3834,9 @@
     "Realistic about training demands",
     "Self-aware communication"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "career",
     "whatItTests": "Whether you have real, tested strategies, know your warning signs, will ask for help, and value life outside work. Marked on resilience, cultural self-awareness and communication.",
     "goodLooksLike": [
@@ -3934,8 +3958,9 @@
     "Avoids idealising",
     "Clear structure"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "career",
     "whatItTests": "Whether you can describe a real person's qualities through behaviour, reflect on yourself, and link to your motivation without idealising. Marked on resilience, cultural self-awareness and communication.",
     "goodLooksLike": [
@@ -4057,8 +4082,9 @@
     "Link to teamwork and patient care",
     "Honest without being self-critical"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "insight",
     "whatItTests": "Whether you can name a real difficult trait, show its effect with an example, explain how you manage it, and link it to teamwork and patient care without false modesty or self-criticism. Marked on resilience, cultural self-awareness and teamwork.",
     "goodLooksLike": [
@@ -4180,8 +4206,9 @@
     "Respect for other perspectives",
     "Authentic story"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "insight",
     "whatItTests": "Whether you can reflect on what has shaped you, recognise its limits (blind spots), and link it to caring for diverse patients with respect. Marked on resilience, cultural self-awareness and communication.",
     "goodLooksLike": [
@@ -4303,8 +4330,9 @@
     "Lessons about teamwork",
     "Fair to the other person"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can disagree respectfully with someone you respect, genuinely understand their view, and reach a better outcome together. Marked on teamwork, cultural self-awareness and communication.",
     "goodLooksLike": [
@@ -4430,8 +4458,9 @@
     "Leadership lessons",
     "Clear story"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can work out why a group is struggling, act constructively without taking over, and reflect honestly. Marked on teamwork, flexibility and communication.",
     "goodLooksLike": [
@@ -4557,8 +4586,9 @@
     "Rebuilt trust",
     "Self-aware"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can take responsibility for letting a team down, show the impact, put it right and rebuild trust. Marked on teamwork, resilience and cultural self-awareness.",
     "goodLooksLike": [
@@ -4684,8 +4714,9 @@
     "Respect, not stereotypes",
     "Link to health teams and patients"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can work closely with people from very different backgrounds, adapt your communication, learn from others and avoid stereotypes. Marked on teamwork, cultural self-awareness and communication.",
     "goodLooksLike": [
@@ -4811,8 +4842,9 @@
     "Lessons about speaking up",
     "Link to patient safety"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can notice a problem others missed, check it, raise it respectfully and understand speaking up as part of safety. Marked on teamwork, critical thinking and ethics.",
     "goodLooksLike": [
@@ -5072,8 +5104,9 @@
     "What they learned",
     "Link to advocacy in health"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can do the right thing with courage and respect, involve the right people and link it to advocacy for patients. Marked on teamwork, ethics and equity.",
     "goodLooksLike": [
@@ -5199,8 +5232,9 @@
     "Outcome and lessons",
     "Avoids blaming"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you can work with someone you find difficult: describe them fairly, understand their view, communicate well and focus on shared goals. Marked on teamwork, communication and cultural self-awareness.",
     "goodLooksLike": [
@@ -5460,8 +5494,9 @@
     "Respects her choice to ask for a phone or face-to-face appointment instead",
     "Checks understanding"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Explaining a new process to an older person patiently and respectfully, in small steps, finding out her worries, and respecting her choice. Marked on communication, flexibility and cultural respect.",
     "goodLooksLike": [
@@ -5587,8 +5622,9 @@
     "Plan to prevent it happening again",
     "Calm, sincere tone"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Whether you can apologise genuinely without excuses, acknowledge each person's feelings, check on the child first and make a plan, the same skills as open disclosure after an error. Marked on communication, ethics and cultural sensitivity.",
     "goodLooksLike": [
@@ -5714,8 +5750,9 @@
     "Keeps the friendship",
     "Firm but warm tone"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Whether you can refuse clearly and kindly, explain why, find out what's really going on, and offer genuine help, keeping both integrity and the friendship. Marked on communication, ethics and teamwork.",
     "goodLooksLike": [
@@ -5975,8 +6012,9 @@
     "Knows when to involve a manager",
     "Link to staying calm with distressed patients"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Whether you can stay calm under verbal pressure, de-escalate, fix the problem fast and know when to involve someone else, the same skills used with distressed patients. Marked on communication, flexibility and resilience.",
     "goodLooksLike": [
@@ -6102,8 +6140,9 @@
     "Checks understanding",
     "Friendly, clear tone"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Explaining a science idea to a child without jargon, checking they get it, and keeping them on side. You're speaking to the cousin, not describing what you'd say. Marked on communication, critical thinking and flexibility.",
     "goodLooksLike": [
@@ -7448,8 +7487,9 @@
     "Stay with him until clinical staff take over",
     "Know the limits of a volunteer role"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you spot the safety issue straight away, act within a volunteer's limits, stay calm and kind with a frustrated person, and respect his choices. Marked on ethics, communication and flexibility.",
     "goodLooksLike": [
@@ -7575,8 +7615,9 @@
     "Do not act behind his back",
     "Set roles and check-ins earlier next time"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you avoid assumptions, reach out supportively, get the work done, stay honest and fair, and use proper channels rather than acting behind someone's back. Marked on teamwork, ethics and communication.",
     "goodLooksLike": [
@@ -7836,8 +7877,9 @@
     "Real example of a setback",
     "Growth and what they do differently"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "experience",
     "whatItTests": "Whether you respond to a setback with honesty, analysis, help-seeking and perspective, and can show real resilience with a true story. Marked on resilience, cultural self-awareness and flexibility.",
     "goodLooksLike": [
@@ -7963,8 +8005,9 @@
     "Practical reassurance",
     "Suggests asking nan's nurse or doctor"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Explaining kidneys and dialysis to a worried child warmly and simply, being honest without frightening her, and giving her ways to help. You speak to Mia, not about her. Marked on communication, cultural sensitivity and flexibility.",
     "goodLooksLike": [
@@ -8224,8 +8267,9 @@
     "Build an inclusive team culture",
     "Reflect on leadership responsibility"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you recognise racist bullying, act promptly as a leader, support the person affected, address the behaviour directly and fairly, involve adults, and build an inclusive culture. Marked on teamwork, equity and cultural sensitivity.",
     "goodLooksLike": [
@@ -8351,8 +8395,9 @@
     "Link to research integrity and patient safety",
     "Offer support rather than judgement"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you recognise data fabrication as misconduct regardless of size, handle it calmly with your partner, correct it, escalate if needed, and link it to research integrity and patient safety. Marked on ethics, teamwork and critical thinking.",
     "goodLooksLike": [
@@ -8478,8 +8523,9 @@
     "Honest and neutral: no blaming the selectors or false promises",
     "Recognises her effort specifically and offers choices about what happens next"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "badnews",
     "whatItTests": "Delivering disappointing news kindly and clearly: preparing the ground, not dodging the message, staying with the emotion, then helping her see a next step. The same skills doctors use for bad news, in a non-clinical setting. Marked on communication, flexibility and resilience.",
     "goodLooksLike": [
@@ -8605,8 +8651,9 @@
     "Apologises sincerely and offers practical help without pressure",
     "Stays calm and looks after own feelings without making it about themselves"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "badnews",
     "whatItTests": "Breaking bad news when you were partly responsible: being honest about your role, giving the news clearly, staying with someone's grief and possible anger, and offering help. The same honesty doctors need when something has gone wrong. Marked on communication, ethics and resilience.",
     "goodLooksLike": [
@@ -8866,8 +8913,9 @@
     "Considers Ben's wellbeing and possible underlying issues",
     "Links to professional duties to raise concerns and to support colleagues"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you put patient safety first while treating a peer with compassion: talk to them, give them the chance to self-report, then escalate if needed, and think about their wellbeing. Marked on ethics, teamwork and communication.",
     "goodLooksLike": [
@@ -9273,8 +9321,9 @@
     "Alternative: prioritise by clinical need and likely benefit; support behaviour change",
     "Reasoned position with nuance"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you can analyse 'self-inflicted illness' arguments critically, separate blame from clinical reasoning, see the equity impact, and suggest a fair approach. Marked on ethics, equity and critical thinking.",
     "goodLooksLike": [
@@ -9440,8 +9489,9 @@
     "Recommends targeted, community-led actions and better data",
     "Clear, structured explanation"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "data",
     "whatItTests": "Whether you can read trends, quantify a widening gap, suggest fair explanations, see the limits of data and recommend equity-focused action. Marked on critical thinking, equity and communication.",
     "goodLooksLike": [
@@ -9563,8 +9613,9 @@
     "Prioritises patient safety over personal discomfort",
     "Links to speaking-up culture and system fixes"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you can raise a safety concern with a senior despite the power gap: check facts, choose a respectful approach, escalate if needed, and think about systems. Marked on ethics, critical thinking and teamwork.",
     "goodLooksLike": [
@@ -9694,8 +9745,9 @@
     "Considers friends: warns them of the risk without lecturing",
     "Recognises pressures on students and links to professionalism in health"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "ethics",
     "whatItTests": "Whether you recognise academic dishonesty, act with integrity under peer pressure, report appropriately and stay fair to friends. Health programmes treat this as an early test of professionalism. Marked on ethics, teamwork and communication.",
     "goodLooksLike": [
@@ -9825,8 +9877,9 @@
     "Explains what happens next honestly: money, rescheduling, what is not yet known",
     "Involves the group in planning and checks on anyone particularly upset"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "badnews",
     "whatItTests": "Giving bad news to a group: getting attention, telling them clearly, handling a range of reactions, and moving them to a constructive next step they help shape. Marked on communication, flexibility and teamwork.",
     "goodLooksLike": [
@@ -9952,8 +10005,9 @@
     "Respects her family's values without judging them",
     "Asks how else to help and learns from it (asking before posting)"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Responding to someone you've upset: listening first, owning the harm, respecting values that may differ from yours, and taking quick, practical action. Marked on communication, ethics and cultural respect.",
     "goodLooksLike": [
@@ -10079,8 +10133,9 @@
     "Sets a clear, respectful limit on behaviour",
     "Knows when to involve the coach or club official and follows up afterwards"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "De-escalating an angry adult while keeping your dignity: staying calm, listening, explaining briefly, setting limits and knowing when to get support. The same skills as handling an angry relative in a hospital. Marked on communication, resilience and flexibility.",
     "goodLooksLike": [
@@ -10252,8 +10307,9 @@
     "Suggests what else to collect and alternatives (triage, booking, nurse support)",
     "Explains clearly and concisely"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "data",
     "whatItTests": "Whether you can read a table accurately, do quick sums, draw a sensible conclusion, recognise the limits of the data and make a clear recommendation, without needing maths beyond Year 10. Marked on critical thinking, flexibility and communication.",
     "goodLooksLike": [
@@ -10405,8 +10461,9 @@
     "Communicates with the aunt respectfully, without alarm or blame",
     "Suggests checking with a pharmacist or doctor and safety-nets the fever"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "data",
     "whatItTests": "Whether you can do a simple dose calculation accurately, spot errors, understand why limits exist and raise a safety issue tactfully. Marked on critical thinking, communication and ethics.",
     "goodLooksLike": [
@@ -10528,8 +10585,9 @@
     "Puts the timesheet last and communicates with the coordinator",
     "Delegates or asks for help appropriately and reviews afterwards"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "prioritise",
     "whatItTests": "Whether you can rank competing tasks using clear criteria (safety first), stay within your role, use others, communicate and reflect. Marked on teamwork, ethics and flexibility.",
     "goodLooksLike": [
@@ -10651,8 +10709,9 @@
     "Keeps important relationships (grandmother's 80th), possibly for a shorter time",
     "Looks after own wellbeing and reviews the plan"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "prioritise",
     "whatItTests": "Whether you can balance competing commitments using clear values, communicate early, protect wellbeing, and recognise you can't do everything. Marked on resilience, critical thinking and flexibility.",
     "goodLooksLike": [
@@ -10774,8 +10833,9 @@
     "Stays calm and encouraging under time pressure",
     "Finishes with a check that it's secure (pegs, fly) and a plan if something goes wrong"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Giving clear instructions without visual cues: checking the starting point, chunking, plain language, checking each step and adapting when misunderstood. The same skills as instructing a patient on the phone. Marked on communication, flexibility and resilience.",
     "goodLooksLike": [
@@ -10901,8 +10961,9 @@
     "Links to teamwork in health care",
     "Stays composed and engaging, with appropriate humour"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "quirky",
     "whatItTests": "How you think on your feet: whether you can stay composed, choose an angle, back it with real evidence and link it back to what matters, without overthinking. Marked on communication, teamwork and critical thinking.",
     "goodLooksLike": [
@@ -11020,8 +11081,9 @@
     "Explores options and compromises rather than forcing",
     "Respects his right to decide; agrees next steps and involves family"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "communicate",
     "whatItTests": "Persuading a reluctant older relative while respecting his autonomy and dignity: listening first, linking to his own goals, offering choices, and accepting his decision. Marked on communication, ethics and cultural respect.",
     "goodLooksLike": [
@@ -11147,8 +11209,9 @@
     "Reaches a reasoned view on whether they agree",
     "Composed, structured response"
    ],
-   "status": "staging",
+   "status": "live",
    "guide": {
+    "reviewedAt": "2026-12-09",
     "type": "quirky",
     "whatItTests": "How you handle a quote prompt: interpreting it, using an example, applying it to health care and taking a reasoned view, including the limits of the idea. Marked on communication, critical thinking and cultural awareness.",
     "goodLooksLike": [
