@@ -173,8 +173,11 @@ function pad(n: number) { return String(n).padStart(2, '0'); }
 function icsEscape(s: string) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
 
 /** All-day events. Month-only dates go on the 1st and say "(approx.)". */
-export function toIcs(items: TimelineItem[]): string {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PracXAM//Application Planner//EN', 'CALSCALE:GREGORIAN'];
+/** iCalendar text. With `feed`, adds a calendar name, a refresh hint and
+ *  reminders (7 days and 1 day before) for tests, applications and documents. */
+export function toIcs(items: TimelineItem[], feed?: { name: string }): string {
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PracXAM//Pathway Planner//EN', 'CALSCALE:GREGORIAN'];
+  if (feed) lines.push(`X-WR-CALNAME:${icsEscape(feed.name)}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H', 'METHOD:PUBLISH');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   for (const it of items) {
     if (it.past) continue;
@@ -192,8 +195,13 @@ export function toIcs(items: TimelineItem[]): string {
       `DTEND;VALUE=DATE:${end}`,
       `SUMMARY:${icsEscape(summary)}`,
       `DESCRIPTION:${icsEscape('Check the official page before relying on this date. ' + (it.url ?? ''))}`,
-      'END:VEVENT',
     );
+    if (feed && (it.kind === 'apply' || it.kind === 'test' || it.kind === 'docs')) {
+      for (const [trigger, when] of [['-P7D', 'in 1 week'], ['-P1D', 'tomorrow']]) {
+        lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER:${trigger}`, `DESCRIPTION:${icsEscape(`${it.label} ${when}`)}`, 'END:VALARM');
+      }
+    }
+    lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   return lines.join('\r\n');

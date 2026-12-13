@@ -36,3 +36,13 @@ test('safeNext only allows same-site paths', () => {
   assert.equal(safeNext('https://evil.com'), '/app');
   assert.equal(safeNext(null), '/app');
 });
+
+test('feed ics has a name and reminders; plain download does not', async () => {
+  const { buildPlan, toIcs } = await import('../lib/guide/planner');
+  const plan = buildPlan([a], new Date().getFullYear() + 1);
+  const feed = toIcs(plan.timeline, { name: 'Med dates' });
+  assert.match(feed, /X-WR-CALNAME:Med dates/);
+  assert.match(feed, /TRIGGER:-P7D/);
+  assert.doesNotMatch(toIcs(plan.timeline), /VALARM/);
+  assert.equal((feed.match(/BEGIN:VEVENT/g) ?? []).length, (feed.match(/END:VEVENT/g) ?? []).length);
+});

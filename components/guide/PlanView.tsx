@@ -10,6 +10,7 @@ import type { Plan } from '@/lib/guide/usePlan';
 import type { DateKind } from '@/lib/guide/types';
 import { EntryBadge } from './ProgramDetail';
 import { Disclaimer } from './Bits';
+import ExperiencesSlot from './ExperiencesSlot';
 
 const KIND_STYLE: Record<DateKind, { label: string; cls: string }> = {
   test: { label: 'Test', cls: 'bg-violet-soft text-violet' },
@@ -69,12 +70,46 @@ function SavePlanPrompt() {
   );
 }
 
+function CalendarPanel({ calendarPath, onDownload }: { calendarPath: string | null; onDownload: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://pracxam.com';
+  const https = calendarPath ? `${origin}${calendarPath}` : '';
+  const webcal = https.replace(/^https?:/, 'webcal:');
+  return (
+    <div className="mt-4 rounded-lg border border-line bg-paper p-4 print:hidden">
+      {calendarPath ? (
+        <>
+          <p className="font-semibold text-navy">Subscribe once, stay up to date</p>
+          <p className="text-[14px] text-ink-soft mt-0.5 mb-3">Your calendar updates itself when you change your plan, and reminds you a week and a day before each test, application and document deadline.</p>
+          <div className="flex flex-wrap gap-2">
+            <a href={webcal} className="btn btn-navy !py-1.5">Apple or Outlook</a>
+            <a href={`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline !py-1.5">Google Calendar</a>
+            <button type="button" className="btn btn-ghost !py-1.5" onClick={async () => { try { await navigator.clipboard.writeText(https); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* ignore */ } }}>{copied ? 'Copied ✓' : 'Copy link'}</button>
+          </div>
+          <p className="text-[12.5px] text-ink-muted mt-3">Keep this link private: anyone with it can see your dates. Or <button type="button" className="underline" onClick={onDownload}>download a one-off file</button>.</p>
+        </>
+      ) : (
+        <>
+          <p className="font-semibold text-navy">Download your dates</p>
+          <p className="text-[14px] text-ink-soft mt-0.5 mb-3">A one-off file for Apple, Google or Outlook calendar. It won&apos;t change if you change your plan.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="btn btn-navy !py-1.5" onClick={onDownload}>Download .ics file</button>
+            <Link href={`/sign-up?next=${SAVE_NEXT}`} className="text-[14px] text-teal-deep font-semibold underline decoration-teal/40 underline-offset-4">Save your plan free for a calendar that updates itself, with reminders</Link>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 type PlanTab = 'next' | 'timeline' | 'checklist' | 'links';
 
 export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: () => void }) {
   const { year, ids, done, toggleDone, toggle } = store;
   const [tab, setTab] = useState<PlanTab>('next');
   const [copied, setCopied] = useState(false);
+  const [calOpen, setCalOpen] = useState(false);
+  const summaryPath = `/pathway/summary?year=${year}&add=${ids.join(',')}`;
   const plan = useMemo(() => buildPlan(ids, year), [ids, year]);
 
   const future = plan.timeline.filter((t) => !t.past);
@@ -115,11 +150,18 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 print:hidden">
-                <button type="button" className="btn btn-navy" onClick={() => download('pracxam-med-applications.ics', toIcs(plan.timeline), 'text/calendar')}>Add dates to my calendar</button>
+                <button type="button" className="btn btn-navy" aria-expanded={calOpen} onClick={() => setCalOpen((o) => !o)}>Add dates to my calendar</button>
+                <Link href={summaryPath} target="_blank" className="btn btn-outline">Parent view</Link>
                 <button type="button" className="btn btn-outline" onClick={() => window.print()}>Print</button>
                 <button type="button" className="btn btn-outline" onClick={async () => { try { await navigator.clipboard.writeText(shareUrl); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* ignore */ } }}>{copied ? 'Copied ✓' : 'Share link'}</button>
               </div>
             </div>
+            {calOpen && (
+              <CalendarPanel
+                calendarPath={store.calendarPath}
+                onDownload={() => download('pracxam-med-applications.ics', toIcs(plan.timeline), 'text/calendar')}
+              />
+            )}
             <ul className="mt-4 flex flex-wrap gap-2">
               {plan.programs.map(({ school, program, applyYear, startYear }) => (
                 <li key={program.id} className="rounded-md border border-line bg-paper px-3 py-1.5 text-[13.5px]">
@@ -179,6 +221,7 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
                 </ul>
                 <button type="button" onClick={() => setTab('checklist')} className="mt-3 text-[14px] underline decoration-line-strong underline-offset-4">Open the full checklist →</button>
               </div>
+              <ExperiencesSlot />
               <div className="panel p-6 mt-6 bg-navy text-white border-navy print:hidden">
                 <h3 className="text-white font-display text-[1.35rem] font-semibold mb-1.5">The dates are set. The scores are up to you.</h3>
                 <p className="text-white/75 mb-4 text-[15px]">Most schools in your plan rank you on a test and an interview. Start with one timed UCAT set or an MMI station.</p>

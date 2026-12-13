@@ -29,6 +29,7 @@ function read(): PlanState {
 // ── Account sync: one per page, shared by every usePlan() instance ──
 let status: SyncStatus = 'checking';
 let started = false;
+let calendarPath: string | null = null;
 let pushTimer: ReturnType<typeof setTimeout> | undefined;
 let changedWhileChecking = false; // e.g. a shared link added schools before the account answered
 
@@ -65,7 +66,8 @@ async function startSync() {
   try {
     const res = await fetch('/api/pathway-plan', { cache: 'no-store' });
     if (!res.ok) return setStatus('local');
-    const body = (await res.json()) as { plan: unknown; userId?: string };
+    const body = (await res.json()) as { plan: unknown; userId?: string; calendarPath?: string };
+    calendarPath = body.calendarPath ?? null;
     const linked = !!body.userId && localStorage.getItem(LINK_STORE) === body.userId && !changedWhileChecking;
     const { plan, push: needsPush } = reconcile(read(), sanitizePlan(body.plan), linked);
     localStorage.setItem(PLAN_STORE, JSON.stringify(plan));
@@ -112,6 +114,8 @@ export function usePlan() {
     /** 'local' = signed out (browser only); 'saved'/'saving'/'error' = signed in. */
     sync,
     signedIn: sync === 'saved' || sync === 'saving' || sync === 'error',
+    /** Path of the subscribable calendar feed (signed in only). */
+    calendarPath: sync === 'local' || sync === 'checking' ? null : calendarPath,
     setYear: (year: number) => update((s) => ({ ...s, year })),
     has: (id: string) => state.ids.includes(id),
     toggle: (id: string) => update((s) => ({ ...s, ids: s.ids.includes(id) ? s.ids.filter((x) => x !== id) : [...s.ids, id] })),
