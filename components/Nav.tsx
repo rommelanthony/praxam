@@ -3,8 +3,7 @@ import Logo from './Logo';
 
 const links = [
   { href: '/#ucat', label: 'UCAT' },
-  { href: '/#interviews', label: 'MMI' },
-  { href: '/#casper', label: 'Casper' },
+  { href: '/#interviews', label: 'Interviews' },
   { href: '/#skills', label: 'Skills' },
   { href: '/guide', label: 'Entry guide' },
   { href: '/guide/planner', label: 'Planner' },

@@ -45,7 +45,7 @@ export function Tracks() {
             PracXAM covers them in one place, plus the reading and reasoning skills underneath all of them.
           </p>
         </div>
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {live.map((t) => (
             <article key={t.id} id={t.id} className="panel p-6 md:p-7 flex flex-col scroll-mt-24">
               <p className="font-mono text-[12px] font-semibold uppercase tracking-wider text-teal-deep mb-4">{t.tag}</p>
@@ -56,6 +56,19 @@ export function Tracks() {
                   <li key={p} className="py-2.5 border-b border-line text-[14.5px] text-ink flex gap-3">
                     <span className="text-teal font-mono" aria-hidden="true">—</span>
                     {p}
+                  </li>
+                ))}
+                {t.sections?.map((sec) => (
+                  <li key={sec.label} className="border-b border-line pb-1">
+                    <p className="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-ink-muted pt-3 pb-1">{sec.label}</p>
+                    <ul>
+                      {sec.points.map((p) => (
+                        <li key={p} className="py-1.5 text-[14.5px] text-ink flex gap-3">
+                          <span className="text-teal font-mono" aria-hidden="true">—</span>
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
                 {t.soon?.map((p) => (
