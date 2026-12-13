@@ -2,6 +2,8 @@
 // Falls back to plain text if the passage isn't a valid chart spec.
 'use client';
 import { arc as d3arc } from 'd3-shape';
+import { parsePipeTables } from '@/lib/questions/pipe-table';
+export { parsePipeTable, parsePipeTables } from '@/lib/questions/pipe-table';
 
 type Series = { key: string; label: string };
 type DataRow = Record<string, string | number>;
@@ -28,59 +30,44 @@ type ChartSpec =
 
 const PALETTE = ['#0d9488', '#1e3a5f', '#7c3aed', '#f59e0b', '#dc2626'];
 
-// Plain-text passages may contain a pipe table ("Col | Col" lines). Find the first run of
-// 2+ consecutive lines with the same number of " | "-separated cells and render it as a table.
-type TableBlock = { before: string; header: string[]; rows: string[][]; after: string };
-export function parsePipeTable(text: string): TableBlock | null {
-  const lines = text.split('\n');
-  const cells = (l: string) => l.split(' | ').map((c) => c.trim());
-  for (let i = 0; i < lines.length; i++) {
-    if (!lines[i].includes(' | ')) continue;
-    const n = cells(lines[i]).length;
-    let j = i + 1;
-    while (j < lines.length && lines[j].includes(' | ') && cells(lines[j]).length === n) j++;
-    if (j - i >= 2) {
-      return {
-        before: lines.slice(0, i).join('\n').trim(),
-        header: cells(lines[i]),
-        rows: lines.slice(i + 1, j).map(cells),
-        after: lines.slice(j).join('\n').trim(),
-      };
-    }
-    i = j - 1;
-  }
-  return null;
+const numeric = (c: string) => /^[£$€¥-]?[\d,.]+\s*(%|p|g|ml|km)?$/.test(c);
+
+function PipeTable({ header, rows }: { header: string[]; rows: string[][] }) {
+  return (
+    <div className="overflow-x-auto mb-3">
+      <table className="w-full text-[13px] border-collapse">
+        <thead>
+          <tr>
+            {header.map((h, k) => (
+              <th key={k} className={`border-b-2 border-line px-2 py-1.5 font-semibold text-navy ${k === 0 || !numeric(rows[0]?.[k] ?? '') ? 'text-left' : 'text-right'}`}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, ri) => (
+            <tr key={ri} className={ri % 2 ? 'bg-surface-cool/60' : ''}>
+              {r.map((c, k) => (
+                <td key={k} className={`border-b border-line px-2 py-1.5 tabular-nums ${k === 0 || !numeric(c) ? 'text-left' : 'text-right'}`}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 function TextPassage({ text, clampLines }: { text: string; clampLines?: number }) {
-  const t = parsePipeTable(text);
+  const segs = parsePipeTables(text);
   const clamp = clampLines ? 'line-clamp-6' : '';
-  if (!t) return <p className={`whitespace-pre-line ${clamp}`}>{text}</p>;
-  const numeric = (c: string) => /^[£$€¥-]?[\d,.]+\s*(%|p|g|ml|km)?$/.test(c);
+  if (!segs.some((s) => s.kind === 'table')) return <p className={`whitespace-pre-line ${clamp}`}>{text}</p>;
   return (
     <div>
-      {t.before && <p className="whitespace-pre-line mb-3">{t.before}</p>}
-      <div className="overflow-x-auto mb-3">
-        <table className="w-full text-[13px] border-collapse">
-          <thead>
-            <tr>
-              {t.header.map((h, k) => (
-                <th key={k} className={`border-b-2 border-line px-2 py-1.5 font-semibold text-navy ${k === 0 || !numeric(t.rows[0]?.[k] ?? '') ? 'text-left' : 'text-right'}`}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {t.rows.map((r, ri) => (
-              <tr key={ri} className={ri % 2 ? 'bg-surface-cool/60' : ''}>
-                {r.map((c, k) => (
-                  <td key={k} className={`border-b border-line px-2 py-1.5 tabular-nums ${k === 0 || !numeric(c) ? 'text-left' : 'text-right'}`}>{c}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {t.after && <p className="whitespace-pre-line">{t.after}</p>}
+      {segs.map((s, i) =>
+        s.kind === 'text'
+          ? <p key={i} className="whitespace-pre-line mb-3 last:mb-0">{s.text}</p>
+          : <PipeTable key={i} header={s.header} rows={s.rows} />,
+      )}
     </div>
   );
 }
@@ -106,7 +93,14 @@ export default function ChartPassage({ passage, clampLines }: { passage: string 
       {spec.title && (
         <h3 className="text-[14px] font-bold text-navy mb-3 text-center">{spec.title}</h3>
       )}
-      <Chart spec={spec} />
+      {/* The SVGs are drawn on a 600-unit canvas; on a phone that shrinks the labels to
+          ~5px. Keep a minimum drawing width and let narrow screens scroll sideways instead. */}
+      <div className="overflow-x-auto -mx-1 px-1">
+        <div className="min-w-[520px]">
+          <Chart spec={spec} />
+        </div>
+      </div>
+      <p className="sm:hidden text-[11px] text-ink-muted mt-1 text-center">Scroll sideways to see the whole chart.</p>
       {spec.note && (
         <p className="text-[11px] text-ink-muted italic mt-2 text-center">{spec.note}</p>
       )}
