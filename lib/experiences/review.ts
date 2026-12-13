@@ -1,6 +1,6 @@
 // AI review of a student's experience plan (Interview Pass / Pro, daily cap).
 // Pure: prompt builder and output cleaner, shared by the route and the client.
-import { CATEGORIES, QUALITIES, type ExperiencePlan } from './types';
+import { CATEGORIES, QUALITIES, countryOf, type ExperiencePlan } from './types';
 import { duration, hours, scoreQualities } from './score';
 
 export type ExperienceReview = {
@@ -12,7 +12,9 @@ export type ExperienceReview = {
 };
 
 export function reviewPrompt(plan: ExperiencePlan, journal: Array<{ title: string; activity: string | null; filled: number }>, now?: string): string {
-  const country = plan.region.startsWith('nz') ? 'New Zealand' : plan.region ? 'Australia' : 'Australia or New Zealand';
+  const c = countryOf(plan.region);
+  const uk = c === 'uk';
+  const country = uk ? 'the United Kingdom' : c === 'nz' ? 'New Zealand' : c === 'au' ? 'Australia' : 'Australia or New Zealand';
   const cat = (k: string) => CATEGORIES.find((c) => c.key === k)?.label ?? k;
   const acts = plan.activities.map((a, i) =>
     `${i + 1}. "${a.title}"${a.org ? ` at ${a.org}` : ''} | ${cat(a.category)} | ${a.status} | ${a.start || 'start not set'} to ${a.end || (a.status === 'planned' ? 'not set' : 'now')} (~${duration(a, now)} months, ~${a.hoursPerWeek} h/week, ~${hours(a, now)} h total) | role: ${a.role === 'lead' ? 'lead' : 'member'}${a.people ? ' | face-to-face with people needing help' : ''}${a.notes ? `\n   Notes: ${a.notes}` : ''}`,
@@ -22,11 +24,14 @@ export function reviewPrompt(plan: ExperiencePlan, journal: Array<{ title: strin
   return `You are an experienced medical school admissions interviewer in ${country}, coaching a high-school or gap-year applicant (age ${plan.age ?? 'about 17'}) on their extracurricular and health-related experiences.
 
 Context you must respect:
-- Most AU/NZ medical schools select on academic results, the UCAT or GAMSAT, and an interview (often MMI). Experiences mostly matter through the interview: what the applicant did, saw and learnt. Do not claim schools score a CV unless the student mentions one that does.
-- Depth, sustained commitment, responsibility and reflection matter more than the number of activities. Shadowing is rare in AU/NZ and not expected; never recommend paid overseas "clinical placements".
+${uk
+  ? `- UK medical schools read experience through the UCAS personal statement and the interview (MMI or panel), and some score it. The Medical Schools Council says clinical shadowing is helpful but not essential: caring and volunteering roles, part-time jobs and observing health care in person or online (e.g. Observe GP) all count. Link reflections to NHS values and what doctors do.
+- Depth, sustained commitment, responsibility and reflection matter more than the number of activities. Never recommend paid overseas "clinical placements".`
+  : `- Most AU/NZ medical schools select on academic results, the UCAT or GAMSAT, and an interview (often MMI). Experiences mostly matter through the interview: what the applicant did, saw and learnt. Do not claim schools score a CV unless the student mentions one that does.
+- Depth, sustained commitment, responsibility and reflection matter more than the number of activities. Shadowing is rare in AU/NZ and not expected; never recommend paid overseas "clinical placements".`}
 - Qualities schools look for: ${QUALITIES.map((q) => q.label).join(', ')}.
 - Be warm, specific and honest. Base everything on what the student wrote; never invent details about their activities.
-- Plain words, short sentences, Australian/NZ spelling.
+- Plain words, short sentences, ${uk ? 'British' : 'Australian/NZ'} spelling.
 
 ACTIVITIES
 ${acts || '(none)'}
