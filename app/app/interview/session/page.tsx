@@ -3,7 +3,7 @@
 // user finishes the device check and presses Start.
 import { redirect } from 'next/navigation';
 import { currentUser, getSeenStationIds } from '@/lib/mmi/server';
-import { getBank, getPreset, isEdition, practicePreset, type Edition } from '@/lib/mmi/content';
+import { getBank, getPreset, isEdition, practicePreset, type Edition, PRESETS } from '@/lib/mmi/content';
 import { pickStations } from '@/lib/mmi/select';
 import { transcriptionConfigured } from '@/lib/mmi/transcribe';
 import MmiRunner from './MmiRunner';
@@ -28,7 +28,7 @@ export default async function SessionPage({ searchParams }: { searchParams: Prom
     preset = practicePreset(edition);
     stations = [st];
   } else {
-    preset = getPreset(edition, params.preset ?? '') ?? getPreset(edition, edition === 'nz' ? 'auckland' : 'circuit')!;
+    preset = getPreset(edition, params.preset ?? '') ?? PRESETS[edition][0];
     kind = 'mock';
     stations = pickStations(bank, preset, await getSeenStationIds(user.id));
   }

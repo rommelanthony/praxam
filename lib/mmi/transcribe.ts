@@ -12,6 +12,7 @@ const MAX_BYTES = 25 * 1024 * 1024; // API upload limit
 const KEYWORDS: Record<Edition, string[]> = {
   nz: ['Hauora', 'hauora Māori', 'Māori', 'Pasifika', 'whānau', 'iwi', 'hapū', 'Te Tiriti o Waitangi', 'tino rangatiratanga', 'rongoā', 'tikanga', 'manaakitanga', 'kaumātua', 'marae', 'Te Whatu Ora', 'Health New Zealand', 'Pharmac', 'ACC', 'GP'],
   au: ['Aboriginal', 'Torres Strait Islander', 'Closing the Gap', 'Medicare', 'bulk billing', 'PBS', 'NDIS', 'Aboriginal Community Controlled Health Organisation', 'ACCHO', 'GP', 'AHPRA', 'Country'],
+  uk: ['NHS', 'GMC', 'Good medical practice', 'Gillick', 'Fraser guidelines', 'Mental Capacity Act', 'DVLA', 'PALS', 'duty of candour', 'physician associate', 'MMR', 'foundation doctor', 'GP', 'A&E'],
 };
 
 export function transcriptionConfigured(): boolean {

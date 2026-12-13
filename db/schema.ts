@@ -171,7 +171,7 @@ export type MmiFeedback = {
 export const mmiAttempts = pgTable('mmi_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
+  edition: text('edition', { enum: ['nz', 'au', 'uk'] }).notNull(),
   preset: text('preset').notNull(),
   kind: text('kind', { enum: ['mock', 'single'] }).notNull(),
   stationIds: text('station_ids').array().notNull(),
@@ -218,7 +218,7 @@ export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
   drill: text('drill', { enum: ['spot', 'unpack', 'pairs', 'lines', 'opening', 'ladder', 'personal'] }).notNull(),
-  edition: text('edition', { enum: ['nz', 'au'] }).notNull(),
+  edition: text('edition', { enum: ['nz', 'au', 'uk'] }).notNull(),
   itemIds: text('item_ids').array().notNull(),
   answers: jsonb('answers').$type<MmiDrillAnswer[]>().notNull().default(sql`'[]'::jsonb`),
   correct: integer('correct').notNull().default(0),

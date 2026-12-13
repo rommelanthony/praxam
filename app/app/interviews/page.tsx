@@ -33,17 +33,17 @@ export default async function InterviewPrepHub() {
   const profile = await getOrCreateProfile(user.id, user.email!);
   const uk = profile.ucatRegion === 'UK';
 
-  const stations = getBank('nz').stations.length + getBank('au').stations.length;
+  const stations = getBank('nz').stations.length + getBank('au').stations.length + getBank('uk').stations.length;
   const scenarios = getScenarios().length;
 
   const all = [
     {
       tag: 'MMI',
       title: 'Stations and mock circuits',
-      body: 'Sit timed MMI stations the way they run on the day: read, 30 seconds to prepare, then answer with no second takes. NZ and AU editions.',
+      body: 'Sit timed MMI stations the way they run on the day: read, take a moment to prepare, then answer with no second takes. UK, NZ and AU editions, plus a UK panel format.',
       stat: `${stations} stations`,
       mine: `${mmiDone} completed`,
-      href: '/app/interview',
+      href: uk ? '/app/interview?edition=uk' : '/app/interview',
       cta: 'Open MMI stations',
     },
     {
@@ -52,7 +52,7 @@ export default async function InterviewPrepHub() {
       body: 'Short drills for the skills underneath a strong answer: spotting the station type, using your prep time, handling follow-ups and telling your own stories.',
       stat: `${DRILLS.length} drills`,
       mine: `${drillsDone} rounds`,
-      href: '/app/interview/train',
+      href: uk ? '/app/interview/train?edition=uk' : '/app/interview/train',
       cta: 'Open MMI training',
     },
     {
@@ -78,7 +78,7 @@ export default async function InterviewPrepHub() {
         <h1 className="text-[clamp(2rem,4vw,2.8rem)] leading-tight text-navy mb-3">Nail the interviews.</h1>
         <p className="text-ink-soft text-lg">
           {uk
-            ? 'Most UK medical schools interview with an MMI, and some still use a panel interview. Stations here are written for NZ and AU schools, but the skills carry over: ethics, communication, teamwork and your own experiences. Not sure which format your schools use? Check the'
+            ? 'Most UK medical schools interview with an MMI, and some still use a panel interview. Practise both with UK stations on ethics and law, the NHS, health inequalities, NHS values and your own experiences. Not sure which format your schools use? Check the'
             : 'Most medical schools interview with an MMI, and more are adding Casper. Practise both here. Not sure which your schools use? Check the'} <Link href="/pathway" className="underline underline-offset-4 hover:text-navy">Pathway Planner</Link>.
         </p>
       </div>

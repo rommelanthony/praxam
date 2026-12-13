@@ -72,7 +72,7 @@ export function streak(dates: Date[], now: Date, timeZone: string): number {
 }
 
 export function timeZoneFor(edition: Bank['edition']): string {
-  return edition === 'nz' ? 'Pacific/Auckland' : 'Australia/Sydney';
+  return edition === 'nz' ? 'Pacific/Auckland' : edition === 'uk' ? 'Europe/London' : 'Australia/Sydney';
 }
 
 /** A station that tests this attribute, unseen if possible, with a written guide preferred. */

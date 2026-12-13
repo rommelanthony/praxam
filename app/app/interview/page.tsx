@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { currentUser, getRecentAttempts } from '@/lib/mmi/server';
 import { EDITIONS, PRESETS, getBank, isEdition, type Edition } from '@/lib/mmi/content';
 import StationBrowser from './StationBrowser';
+import { getOrCreateProfile } from '@/lib/practice';
 import InterviewTabs from './InterviewTabs';
 
 export const metadata = { title: 'MMI Practice — PracXAM' };
@@ -10,9 +11,12 @@ export const dynamic = 'force-dynamic';
 
 export default async function InterviewHome({ searchParams }: { searchParams: Promise<{ edition?: string }> }) {
   const params = await searchParams;
-  const edition: Edition = isEdition(params.edition) ? params.edition : 'nz';
   const { user } = await currentUser();
   if (!user) return null;
+  // No edition chosen: UK applicants start on the UK bank.
+  const edition: Edition = isEdition(params.edition)
+    ? params.edition
+    : (await getOrCreateProfile(user.id, user.email!)).ucatRegion === 'UK' ? 'uk' : 'nz';
 
   const bank = getBank(edition);
   const attempts = await getRecentAttempts(user.id, 8);
@@ -28,7 +32,7 @@ export default async function InterviewHome({ searchParams }: { searchParams: Pr
           <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-2">Interview practice</p>
           <h1 className="text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold tracking-tight text-navy mb-2">Multiple Mini Interviews</h1>
           <p className="text-ink-soft text-lg max-w-[62ch]">
-            Practise the recorded MMI the way it really runs: the scenario is read aloud, you get 30 seconds to prepare, then your answer is recorded with no second takes. You get feedback against the eight attributes interviewers assess.
+            {edition === 'uk' ? 'Practise UK-style MMI stations and panel questions: read the scenario, take a moment to plan, then answer out loud with no second takes.' : 'Practise the recorded MMI the way it really runs: the scenario is read aloud, you get 30 seconds to prepare, then your answer is recorded with no second takes.'} You get feedback against the eight attributes interviewers assess.
           </p>
         </div>
         <div className="inline-flex rounded-pill border border-line bg-surface p-1" role="tablist" aria-label="Edition">
@@ -58,6 +62,12 @@ export default async function InterviewHome({ searchParams }: { searchParams: Pr
           </div>
         ))}
       </div>
+
+      {edition === 'uk' && (
+        <div className="rounded-lg border border-line bg-surface-cool p-5 mb-10 text-[15px] text-ink-soft">
+          <strong className="text-navy">How UK interviews work.</strong> Most UK medical schools use MMIs, usually 5 to 10 stations of 5 to 7 minutes, in person or online. Some still use a panel interview of 15 to 30 minutes. Formats differ by school, so check each one in the Pathway Planner. Expect questions on your motivation and experience, ethics and UK law (consent, capacity, confidentiality), the NHS and current issues, health inequalities, role-plays, and the values in the NHS Constitution and the GMC&apos;s Good medical practice. These stations are written for UK applicants; timings here are practice settings, not any one school&apos;s.
+        </div>
+      )}
 
       {edition === 'nz' && (
         <div className="rounded-lg border border-line bg-surface-cool p-5 mb-10 text-[15px] text-ink-soft">
