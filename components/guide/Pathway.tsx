@@ -89,7 +89,7 @@ export default function Pathway() {
           </select>
         </label>
       </div>
-      <p className="text-[13px] text-ink-muted -mt-3 mb-5 print:hidden">Year 12 in Australia, Year 13 in New Zealand. Already at uni? Pick the year you finished school.</p>
+      <p className="text-[13px] text-ink-muted -mt-3 mb-5 print:hidden">Year 12 in Australia; Year 13 in New Zealand, England, Wales and Northern Ireland; S6 in Scotland. Already at uni? Pick the year you finished school.</p>
 
       <div hidden={view !== 'find'}>
         <GuideExplorer onOpenPlan={() => go('plan')} />

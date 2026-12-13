@@ -2,7 +2,7 @@
 // Data lives in lib/guide/schools.ts and lib/guide/shared.ts. Every program
 // carries its own sources and lastChecked date so it can be updated alone.
 
-export type CountryCode = 'AU' | 'NZ';
+export type CountryCode = 'AU' | 'NZ' | 'UK';
 
 /** undergrad: straight from school into a medical degree.
  *  provisional: from school into a bachelor's with a conditional / guaranteed MD place.
@@ -15,12 +15,13 @@ export type EntryType = 'undergrad' | 'provisional' | 'graduate';
  *  graduate: in the final year of a 3-year degree at the earliest (Y+3). */
 export type Timing = 'school' | 'first-year' | 'graduate';
 
-export type TestId = 'ucat' | 'gamsat' | 'casper' | 'psychometric' | 'none';
+export type TestId = 'ucat' | 'gamsat' | 'casper' | 'ucat-uk' | 'gamsat-uk' | 'psychometric' | 'none';
 
 export type PortalId =
   | 'uac' | 'vtac' | 'qtac' | 'satac' | 'tisc' | 'gemsas'
   | 'utas' | 'bond' | 'jcu' | 'jmp' | 'unsw' | 'sydney' | 'melbourne'
-  | 'otago' | 'auckland' | 'waikato' | 'monash-grad' | 'flinders';
+  | 'otago' | 'auckland' | 'waikato' | 'monash-grad' | 'flinders'
+  | 'ucas' | 'buckingham';
 
 export type DateKind = 'test' | 'apply' | 'docs' | 'interview' | 'offer' | 'start';
 
@@ -67,8 +68,12 @@ export type Program = {
   interview: string;
   /** Minimum or guide ATAR / selection rank (school-leaver routes). */
   atar?: { min?: number; note: string; /** What offers actually look like, when the minimum is misleadingly low. */ typical?: string };
-  /** Grade requirement for graduate / first-year routes. */
+  /** Grade requirement for graduate / first-year routes, or IB/Highers detail (UK). */
   grades?: string;
+  /** UK: typical A-level offer, e.g. "A*AA". */
+  offer?: string;
+  /** Who can apply, when not everyone: UK-only courses or international-only courses. */
+  who?: 'uk' | 'international';
   prerequisites: string[];
   selection?: string;
   applyVia: PortalId[];

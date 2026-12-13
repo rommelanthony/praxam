@@ -10,9 +10,9 @@ import { MONTHS } from '@/lib/guide/planner';
 import type { EntryType } from '@/lib/guide/types';
 
 export const metadata: Metadata = {
-  title: 'Pathway Planner: getting into medicine in Australia and New Zealand | PracXAM',
+  title: 'Pathway Planner: getting into medicine in Australia, New Zealand and the UK | PracXAM',
   description:
-    'Free Pathway Planner for medicine in Australia and New Zealand: every medical school\'s ATAR (with IB, A-level and NCEA equivalents), prerequisites, UCAT, GAMSAT and Casper, interviews and costs, plus your own dated plan, checklist and portal links.',
+    'Free Pathway Planner for medicine in Australia, New Zealand and the UK: every medical school\'s ATAR or A-level offer (with IB and NCEA equivalents), prerequisites, UCAT, GAMSAT and Casper, interviews and costs, plus your own dated plan, checklist and portal links.',
 };
 
 const ENTRY_ORDER: EntryType[] = ['undergrad', 'provisional', 'graduate'];
@@ -23,7 +23,7 @@ export default function GuidePage() {
   const ucat = TESTS.ucat;
   const gamsat = TESTS.gamsat;
   const steps = [
-    { n: '1', t: 'Find your schools', b: 'Choose a country (and state in Australia). Each school shows the four things that matter first.' },
+    { n: '1', t: 'Find your schools', b: 'Choose a country (and a state or region in Australia and the UK). Each school shows the four things that matter first.' },
     { n: '2', t: 'Add them to your plan', b: 'Tap Add to my plan. You get your own deadlines, a checklist and where to apply.' },
     { n: '3', t: 'Prepare', b: 'Most schools rank you on a test and an interview. Practise both on PracXAM.', href: '/sign-up' },
   ];
@@ -32,7 +32,7 @@ export default function GuidePage() {
       <section className="pt-12 md:pt-16 pb-8">
         <div className="container-px">
           <p className="section-eyebrow">Pathway Planner · Free · No sign-in</p>
-          <h1 className="hero-title max-w-3xl !mb-4">Getting into <span className="hl">medicine</span> in Australia and New Zealand.</h1>
+          <h1 className="hero-title max-w-3xl !mb-4">Getting into <span className="hl">medicine</span> in Australia, New Zealand and the UK.</h1>
           <p className="hero-sub !max-w-2xl !mb-8">Find the schools that fit you, then get your own plan: what each one needs, every date in order and where to apply. Every figure links to the university&apos;s own page.</p>
           <ol className="grid grid-cols-3 gap-3 md:gap-4">
             {steps.map((s) => (
@@ -55,7 +55,7 @@ export default function GuidePage() {
           </Suspense>
           <div className="mt-8"><Disclaimer compact /></div>
           <p className="text-[14px] text-ink-muted mt-4">
-            {SCHOOLS.length} universities, {programs.length} programs. UK schools are coming next. Spotted an out-of-date figure?{' '}
+            {SCHOOLS.length} universities, {programs.length} programs. Spotted an out-of-date figure?{' '}
             <a href="mailto:hello@pracxam.com?subject=Pathway%20Planner" className={link}>Tell us</a>.
           </p>
         </div>
@@ -84,7 +84,7 @@ export default function GuidePage() {
 
             <Fold id="tests" title="UCAT, GAMSAT and Casper" hint="What they are, when, and what they cost">
               <div className="grid md:grid-cols-3 gap-5">
-                {[ucat, gamsat, TESTS.casper].map((t) => (
+                {[ucat, gamsat, TESTS.casper, TESTS['ucat-uk'], TESTS['gamsat-uk']].map((t) => (
                   <div key={t.id}>
                     <h3 className="font-semibold text-navy mb-1">{t.name}</h3>
                     <p className="text-[14px] text-ink-soft leading-relaxed mb-2">{t.what}</p>
@@ -109,13 +109,13 @@ export default function GuidePage() {
               </p>
             </Fold>
 
-            <Fold id="apply" title="Where applications go" hint="UAC, VTAC, QTAC, SATAC, TISC, GEMSAS and NZ universities">
+            <Fold id="apply" title="Where applications go" hint="UAC, VTAC, QTAC, SATAC, TISC, GEMSAS, NZ universities and UCAS">
               <p className="text-[14.5px] text-ink-soft mb-3">
                 Australian school leavers apply through their state&apos;s admissions centre, and some schools add their own form. Most graduate
-                programs use GEMSAS ({GEMSAS_DATES.fee}, closes late May). In New Zealand you apply to the university.
+                programs use GEMSAS ({GEMSAS_DATES.fee}, closes late May). In New Zealand you apply to the university. In the UK everyone applies through UCAS by 15 October, with up to 4 medicine choices.
               </p>
               <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                {(['uac', 'vtac', 'qtac', 'satac', 'tisc', 'gemsas', 'otago', 'auckland'] as const).map((id) => (
+                {(['uac', 'vtac', 'qtac', 'satac', 'tisc', 'gemsas', 'otago', 'auckland', 'ucas'] as const).map((id) => (
                   <li key={id} className="text-[14px]">
                     <a href={PORTALS[id].url} target="_blank" rel="noopener noreferrer" className={`font-semibold text-navy ${link}`}>{PORTALS[id].name} ↗</a>
                     <span className="block text-ink-muted">{PORTALS[id].what}</span>

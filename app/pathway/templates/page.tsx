@@ -5,7 +5,7 @@ import { TEMPLATES } from '@/lib/guide/templates';
 
 export const metadata: Metadata = {
   title: 'Medicine application templates: personal statement, CV, referee email | PracXAM',
-  description: 'Free scaffolds for medicine applications in Australia and New Zealand: personal statements, rural and equity statements, a medicine CV, referee requests and school letters.',
+  description: 'Free scaffolds for medicine applications in Australia, New Zealand and the UK: personal statements, rural and equity statements, a medicine CV, referee requests and school letters.',
 };
 
 export default function TemplatesPage() {

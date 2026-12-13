@@ -86,7 +86,7 @@ export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void 
           {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </Select>
         {byRegion && (
-          <Select id="g-state" label="State or territory" value={state} onChange={(v) => { setState(v); setUni(''); }}>
+          <Select id="g-state" label={country === 'UK' ? 'Region' : 'State or territory'} value={state} onChange={(v) => { setState(v); setUni(''); }}>
             <option value="">All</option>
             {regions.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
           </Select>
@@ -125,7 +125,7 @@ export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void 
 
       {needsRegion ? (
         <div>
-          <p className="text-[15px] text-ink-soft mb-3">Pick a state or territory to see its medical schools:</p>
+          <p className="text-[15px] text-ink-soft mb-3">{country === 'UK' ? 'Pick a region to see its medical schools:' : 'Pick a state or territory to see its medical schools:'}</p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {regions.map((r) => {
               const n = SCHOOLS.filter((s) => s.region === r.code);

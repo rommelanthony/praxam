@@ -21,14 +21,17 @@ const KIND_STYLE: Record<DateKind, { label: string; cls: string }> = {
   start: { label: 'Start', cls: 'bg-navy-soft text-navy' },
 };
 
-const GENERAL_CHECKLIST = [
+type GeneralItem = { key: string; label: string; url?: string; templateId?: string; only?: 'ANZ' | 'UK' };
+const GENERAL_CHECKLIST: GeneralItem[] = [
   { key: 'g:list', label: 'Shortlist your schools and check each one\'s entry type, test and prerequisites' },
   { key: 'g:subjects', label: 'Check your senior subjects meet every prerequisite (e.g. Chemistry, English, Maths Methods)' },
-  { key: 'g:concession', label: 'UCAT concession (AU): gather Centrelink or other eligibility evidence before mid May' },
-  { key: 'g:access', label: 'UCAT access arrangements: apply by mid May if you need extra time or other adjustments', url: 'https://www.ucat.edu.au/ucat-anz/access-arrangements' },
+  { key: 'g:concession', label: 'UCAT concession (AU): gather Centrelink or other eligibility evidence before mid May', only: 'ANZ' },
+  { key: 'g:access', label: 'UCAT access arrangements: apply by mid May if you need extra time or other adjustments', url: 'https://www.ucat.edu.au/ucat-anz/access-arrangements', only: 'ANZ' },
+  { key: 'g:ucatuk-access', label: 'UCAT (UK) access arrangements or bursary: apply by early to mid September', url: 'https://www.ucat.ac.uk/about-ucat/ucat-test-cycle/', only: 'UK' },
+  { key: 'g:ucas-ref', label: 'UCAS: ask your school about its internal deadline for the reference and predicted grades (often September)', only: 'UK' },
   { key: 'g:cv', label: 'Start a CV and experience log (helps every statement and interview)', templateId: 'cv' },
   { key: 'g:id', label: 'Have ID and proof of citizenship or residency ready (passport or birth certificate)' },
-  { key: 'g:rural', label: 'If you might be rural: list every address since birth and check its MM/RA rating', templateId: 'rural-statement' },
+  { key: 'g:rural', label: 'If you might be rural: list every address since birth and check its MM/RA rating', templateId: 'rural-statement', only: 'ANZ' },
   { key: 'g:referees', label: 'Line up referees early if any school asks for them', templateId: 'referee-request' },
   { key: 'g:backup', label: 'Add back-up preferences (e.g. biomedical science) in case medicine doesn\'t work out this year' },
 ];
@@ -121,8 +124,11 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
     return acc;
   }, {});
   const allTemplateIds = [...new Set(['cv', 'referee-request', ...plan.templateIds])];
-  const checklistTotal = GENERAL_CHECKLIST.length + plan.programs.reduce((n, p) => n + p.checklist.length, 0);
-  const checklistDone = done.filter((k) => k.startsWith('g:') || plan.programs.some((p) => p.checklist.some((c) => c.key === k))).length;
+  const hasUK = plan.programs.some((p) => p.school.country === 'UK');
+  const hasANZ = plan.programs.some((p) => p.school.country !== 'UK');
+  const general = GENERAL_CHECKLIST.filter((g) => !g.only || (g.only === 'UK' ? hasUK : hasANZ));
+  const checklistTotal = general.length + plan.programs.reduce((n, p) => n + p.checklist.length, 0);
+  const checklistDone = done.filter((k) => general.some((g) => g.key === k) || plan.programs.some((p) => p.checklist.some((c) => c.key === k))).length;
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/pathway?view=plan&year=${year}&add=${ids.join(',')}` : '';
 
   if (!store.loaded) return <div className="panel p-6 text-ink-muted">Loading your plan…</div>;
@@ -215,7 +221,7 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
                 <h3 className="font-semibold text-navy mb-1">Do now</h3>
                 <p className="text-[14px] text-ink-soft mb-2">Small things that make the rest easier.</p>
                 <ul className="text-[14.5px] space-y-1.5">
-                  {GENERAL_CHECKLIST.filter((g) => !done.includes(g.key)).slice(0, 3).map((g) => (
+                  {general.filter((g) => !done.includes(g.key)).slice(0, 3).map((g) => (
                     <li key={g.key} className="flex gap-2"><span className="text-teal" aria-hidden="true">—</span>{g.label}</li>
                   ))}
                 </ul>
@@ -256,7 +262,7 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
 
           {tab === 'checklist' && (
             <section>
-              <Checklist title="For every application" items={GENERAL_CHECKLIST} done={done} toggle={toggleDone} defaultOpen />
+              <Checklist title="For every application" items={general} done={done} toggle={toggleDone} defaultOpen />
               {plan.programs.map(({ school, program, checklist }) => (
                 <Checklist
                   key={program.id}

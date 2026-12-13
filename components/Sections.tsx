@@ -236,7 +236,7 @@ export function Footer() {
 
 export function EntryGuide() {
   const items = [
-    { t: '1. Find your schools', b: 'Every AU and NZ medical school: prerequisites, ATAR with IB, A-level and NCEA equivalents, tests, interviews, dates and costs.', href: '/pathway', cta: 'Find your school' },
+    { t: '1. Find your schools', b: 'Every medical school in Australia, New Zealand and the UK: prerequisites, ATAR or A-level offers with IB and NCEA equivalents, tests, interviews, dates and costs.', href: '/pathway', cta: 'Find your school' },
     { t: '2. Build your plan', b: 'Add schools as you go. Get a dated timeline for your year, a checklist per school and links to every portal.', href: '/pathway?view=plan', cta: 'Open my plan' },
     { t: 'Templates', b: 'Scaffolds for personal statements, rural and equity statements, a medicine CV and referee emails.', href: '/pathway/templates', cta: 'See templates' },
   ];
