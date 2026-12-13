@@ -183,7 +183,7 @@ export default async function DashboardPage({
           <div className="flex flex-wrap gap-2 px-6 py-4 border-t border-line">
             <Link href="/app/mock" className="btn btn-outline">Full mock</Link>
             <Link href="/app/review" className="btn btn-outline">Retry my misses</Link>
-            <Link href="/app/training/speed-reading" className="btn btn-ghost">Speed-reading trainer</Link>
+            <Link href="/app/training" className="btn btn-ghost">Skills trainers</Link>
           </div>
         </section>
 
