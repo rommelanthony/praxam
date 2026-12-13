@@ -70,7 +70,7 @@ export default async function InterviewPrepHub() {
         <h1 className="text-[clamp(2rem,4vw,2.8rem)] leading-tight text-navy mb-3">Nail the interviews.</h1>
         <p className="text-ink-soft text-lg">
           Most medical schools interview with an MMI, and more are adding Casper. Practise both here. Not sure which
-          your schools use? Check the <Link href="/guide" className="underline underline-offset-4 hover:text-navy">entry guide</Link>.
+          your schools use? Check the <Link href="/pathway" className="underline underline-offset-4 hover:text-navy">Pathway Planner</Link>.
         </p>
       </div>
 
