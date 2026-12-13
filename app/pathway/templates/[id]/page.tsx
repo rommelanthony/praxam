@@ -48,7 +48,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ id: s
         {['personal-statement', 'rural-statement', 'equity-statement'].includes(t.id) && (
           <div className="panel p-5 mt-6 border-navy">
             <p className="text-[15px]"><strong className="font-semibold text-navy">Written a draft?</strong> Get feedback on what panels look for, the lines to fix first and the questions an interviewer will ask.</p>
-            <Link href={`/pathway/statement?kind=${t.id === 'rural-statement' ? 'rural' : t.id === 'equity-statement' ? 'equity' : 'anz'}`} className="inline-block mt-2 text-[14.5px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4">Get statement feedback (Pro) →</Link>
+            <Link href={`/pathway/statement?kind=${t.id === 'rural-statement' ? 'rural' : t.id === 'equity-statement' ? 'equity' : 'anz'}`} className="inline-block mt-2 text-[14.5px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4">Get statement feedback (with any pass) →</Link>
           </div>
         )}
         <div className="mt-8 flex flex-wrap gap-3">

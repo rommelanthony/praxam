@@ -148,8 +148,8 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
           ) : (
             <section className="bg-surface border border-line rounded-lg p-6">
               <h2 className="text-lg font-bold text-navy mb-1">Topic breakdown and weak-spot drills</h2>
-              <p className="text-ink-soft mb-4">See accuracy and pace for every question type, and drill your weakest topic in one click. Included with Pro.</p>
-              <Link href="/app/account" className="btn btn-teal">Upgrade to Pro</Link>
+              <p className="text-ink-soft mb-4">See accuracy and pace for every question type, and drill your weakest topic in one click. Included with the UCAT Pass.</p>
+              <Link href="/pricing" className="btn btn-teal">See the UCAT Pass</Link>
             </section>
           )}
         </>

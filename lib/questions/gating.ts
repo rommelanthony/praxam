@@ -1,5 +1,6 @@
 // Plan-gating helper for the question bank. Single source of truth for the
-// "free user gets the live is_free set per subtest then hits a paywall" rule.
+// free-plan rule: FREE_UCAT_PER_DAY questions a day (lib/billing/limits.ts),
+// then a paywall until the oldest answer is 24 hours old.
 // Serving is passage-set based (lib/questions/sets.ts).
 //
 // Two consumers wire into this (in subsequent commits of the plan-gating PR):
@@ -17,9 +18,10 @@
 // profile.plan before invoking.
 
 import 'server-only';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, gte, sql } from 'drizzle-orm';
+import { FREE_UCAT_PER_DAY } from '@/lib/billing/limits';
 import { db } from '@/db';
-import { questions, answers, type Question } from '@/db/schema';
+import { questions, answers, sessions, type Question } from '@/db/schema';
 import { excludeHiddenFlags } from './filters';
 import { pickQuestionSets } from './sets';
 
@@ -31,7 +33,7 @@ import { pickQuestionSets } from './sets';
 export const FREE_LIMIT_PER_SUBTEST = 10;
 
 export type PaywallInfo = {
-  reason: 'free_limit_reached';
+  reason: 'free_limit_reached' | 'daily_limit';
   subtest: string;
   attempted: number;
   freeLimit: number;
@@ -54,42 +56,22 @@ export async function getNextQuestionsForUser(input: {
   const { userId, subtest, plan, limit, alreadyAttempted, topic } = input;
 
   if (plan === 'free') {
-    // 1. The user's attempted live free-question IDs in this subtest.
-    const attemptedRows = await db
-      .select({ qid: answers.questionId })
-      .from(answers)
-      .innerJoin(questions, eq(questions.id, answers.questionId))
-      .where(
-        and(
-          eq(answers.userId, userId),
-          eq(questions.subtest, subtest as 'verbal_reasoning'),
-          liveFreeWhere(),
-        ),
-      );
-    const attemptedFreeIds = new Set(attemptedRows.map((r) => r.qid));
-    const attemptedCount = attemptedFreeIds.size;
-    const poolSize = (await getFreePoolSizes())[subtest] ?? 0;
-    const paywall: GatingResult = {
-      paywall: {
-        reason: 'free_limit_reached',
-        subtest,
-        attempted: attemptedCount,
-        freeLimit: poolSize,
-      },
-    };
-
-    // 2. Hard-stop: every live free row in this subtest has been answered.
-    if (attemptedCount >= poolSize) return paywall;
-
-    // 3. Serve the next unattempted free sets (whole passages).
+    // Free plan: FREE_UCAT_PER_DAY questions in any rolling 24 hours, across all
+    // subtests, from the whole bank. A passage set that starts under the limit is
+    // served whole, so a free user can finish the passage they're on.
+    const used = await freeAnsweredToday(userId);
+    if (used >= FREE_UCAT_PER_DAY) {
+      return { paywall: { reason: 'daily_limit', subtest, attempted: used, freeLimit: FREE_UCAT_PER_DAY } };
+    }
     const rows = await pickQuestionSets({
       subtest,
-      limit,
-      pool: 'free',
-      excludeIds: attemptedFreeIds,
+      limit: Math.min(limit, FREE_UCAT_PER_DAY - used),
+      pool: 'all',
+      userId,
+      excludeAnswered: true,
+      excludeIds: alreadyAttempted,
     });
-    // Defensive: never leave a free user on an empty screen.
-    if (rows.length === 0) return paywall;
+    if (rows.length === 0) return { paywall: { reason: 'daily_limit', subtest, attempted: used, freeLimit: FREE_UCAT_PER_DAY } };
     return { questions: rows };
   }
 
@@ -105,6 +87,17 @@ export async function getNextQuestionsForUser(input: {
     topic,
   });
   return { questions: rows };
+}
+
+/** UCAT practice questions this user answered in the last 24 hours (all subtests; mocks don't count). */
+export async function freeAnsweredToday(userId: string): Promise<number> {
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const [r] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(answers)
+    .leftJoin(sessions, eq(sessions.id, answers.sessionId))
+    .where(and(eq(answers.userId, userId), gte(answers.createdAt, since), sql`coalesce(${sessions.mode}, 'tutor') <> 'mock'`));
+  return r?.n ?? 0;
 }
 
 // Live is_free rows per subtest (HIDDEN_FLAGS excluded, gradable only).

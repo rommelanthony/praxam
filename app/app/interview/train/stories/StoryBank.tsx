@@ -58,7 +58,7 @@ export default function StoryBank({ edition, pro, attributes, initial, activitie
   }
 
   async function runTighten(id: string) {
-    if (!pro) return openPaywall({ title: 'AI Tighten is part of Pro' });
+    if (!pro) return openPaywall({ title: 'AI Tighten is part of the Interview Pass' });
     setTighten((t) => ({ ...t, [id]: { status: 'loading' } }));
     const r = await postAi({ kind: 'tighten', edition, storyId: id });
     if (r.ok && r.feedback.kind === 'tighten') {
@@ -106,7 +106,7 @@ export default function StoryBank({ edition, pro, attributes, initial, activitie
           </button>
           <Link href={`/app/interview/train/personal?edition=${edition}`} className="btn btn-navy">
             Practise a personal question
-            {!pro && <span className="ml-2 rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>}
+            {!pro && <span className="ml-2 rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pass</span>}
           </Link>
         </div>
       )}
@@ -167,7 +167,7 @@ export default function StoryBank({ edition, pro, attributes, initial, activitie
                 {t?.status === 'error' && <p role="alert" className="mt-2 text-[14px] text-amber">{t.message}</p>}
                 <button type="button" className="btn btn-ghost mt-3 min-h-[44px]" onClick={() => runTighten(s.id)} disabled={t?.status === 'loading' || miss.length === 4}>
                   {t?.status === 'loading' ? 'Tightening…' : s.tightened ? 'Tighten again' : 'Tighten with AI'}
-                  {!pro && <span className="ml-2 rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>}
+                  {!pro && <span className="ml-2 rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pass</span>}
                 </button>
               </div>
             </li>

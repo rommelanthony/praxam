@@ -16,7 +16,7 @@ export default function StartMockButton({ label }: { label: string }) {
     if (data.paywall) {
       openPaywall({
         title: "You've used your free mock exam",
-        body: <>Upgrade to Pro for unlimited full UCAT mocks with fresh questions each time.</>,
+        body: <>A UCAT Pass gives unlimited full UCAT mocks with fresh questions each time.</>,
       });
       setBusy(false);
       return;

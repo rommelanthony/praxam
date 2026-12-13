@@ -78,7 +78,7 @@ export const FREE_TIER = [
   'Pathway Planner, in full',
   '25 UCAT questions a day',
   '1 full UCAT mock exam',
-  '3 skill-trainer rounds a day',
+  '3 skill-trainer rounds a day, plus speed-reading basics',
   '5 MMI stations with answer guides',
   '1 Casper-style set',
 ];

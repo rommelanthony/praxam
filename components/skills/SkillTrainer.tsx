@@ -9,6 +9,8 @@ import { makeRng } from '@/lib/skills/rng';
 import { QUANT_DRILLS } from '@/lib/skills/quant';
 import { VERBAL_DRILLS } from '@/lib/skills/verbal';
 import type { DrillDef, SkillItem } from '@/lib/skills/types';
+import { openPaywall } from '@/components/PaywallModal';
+import { FREE_SKILL_ROUNDS_PER_DAY } from '@/lib/billing/limits';
 
 type Kind = 'quant' | 'verbal';
 type Mode = 'sprint' | 'set';
@@ -42,6 +44,19 @@ function loadStore(k: Kind): Store {
   }
 }
 
+// Free plan: FREE_SKILL_ROUNDS_PER_DAY rounds in any 24 hours, across both trainers.
+// Kept in this browser, like the trainers' results.
+const ROUNDS_KEY = 'pracxam.skills.rounds';
+const DAY_MS = 24 * 60 * 60 * 1000;
+function roundsToday(): number[] {
+  try {
+    const all = JSON.parse(localStorage.getItem(ROUNDS_KEY) || '[]') as number[];
+    return all.filter((t) => typeof t === 'number' && Date.now() - t < DAY_MS);
+  } catch {
+    return [];
+  }
+}
+
 function parseNum(s: string): number | null {
   const t = s.replace(/[,$€%\s]/g, '').replace(/[−–]/g, '-');
   if (!t || !/^-?\d*\.?\d+$/.test(t)) return null;
@@ -54,7 +69,11 @@ function answerText(it: SkillItem): string {
   return String(it.answerValue);
 }
 
-export default function SkillTrainer({ kind }: { kind: Kind }) {
+export default function SkillTrainer({ kind, pro = false }: { kind: Kind; pro?: boolean }) {
+  const [freeLeft, setFreeLeft] = useState(FREE_SKILL_ROUNDS_PER_DAY);
+  useEffect(() => {
+    if (!pro) setFreeLeft(Math.max(0, FREE_SKILL_ROUNDS_PER_DAY - roundsToday().length));
+  }, [pro]);
   const drills: DrillDef[] = kind === 'quant' ? QUANT_DRILLS : VERBAL_DRILLS;
   const copy = COPY[kind];
   const [phase, setPhase] = useState<Phase>('menu');
@@ -88,6 +107,20 @@ export default function SkillTrainer({ kind }: { kind: Kind }) {
   }, []);
 
   const start = (d: DrillDef, m: Mode = mode) => {
+    if (!pro) {
+      const recent = roundsToday();
+      if (recent.length >= FREE_SKILL_ROUNDS_PER_DAY) {
+        setFreeLeft(0);
+        openPaywall({
+          title: `You've used today's ${FREE_SKILL_ROUNDS_PER_DAY} free rounds`,
+          body: <>More free rounds open up over the next 24 hours. A UCAT Pass unlocks the skill trainers, unlimited.</>,
+        });
+        return;
+      }
+      const next = [...recent, Date.now()];
+      try { localStorage.setItem(ROUNDS_KEY, JSON.stringify(next)); } catch { /* private mode: allow */ }
+      setFreeLeft(FREE_SKILL_ROUNDS_PER_DAY - next.length);
+    }
     rngRef.current = makeRng((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
     setDrill(d);
     setMode(m);
@@ -257,7 +290,10 @@ export default function SkillTrainer({ kind }: { kind: Kind }) {
             );
           })}
         </div>
-        <p className="mt-6 text-[13px] text-ink-muted">Questions are generated fresh each time. Results are saved in this browser only.</p>
+        <p className="mt-6 text-[13px] text-ink-muted">
+          Questions are generated fresh each time. Results are saved in this browser only.
+          {!pro && <> Free plan: {freeLeft} of {FREE_SKILL_ROUNDS_PER_DAY} rounds left today, across both trainers.</>}
+        </p>
       </div>
     );
   }

@@ -4,7 +4,9 @@ import { useState } from 'react';
 
 type Group = { domain: string; stations: Array<{ id: string; title: string; question: string; attributes: string[] }> };
 
-export default function StationBrowser({ edition, groups }: { edition: string; groups: Group[] }) {
+/** freeIds: free-plan stations; null = every station open (pass holder). */
+export default function StationBrowser({ edition, groups, freeIds = null }: { edition: string; groups: Group[]; freeIds?: string[] | null }) {
+  const open = (id: string) => !freeIds || freeIds.includes(id);
   const [q, setQ] = useState('');
   const term = q.trim().toLowerCase();
   const filtered = groups
@@ -32,10 +34,15 @@ export default function StationBrowser({ edition, groups }: { edition: string; g
             {g.stations.map((s) => (
               <Link
                 key={s.id}
-                href={`/app/interview/session?edition=${edition}&station=${encodeURIComponent(s.id)}`}
-                className="block rounded-md border border-line bg-surface p-4 hover:border-teal hover:shadow-md transition"
+                href={open(s.id) ? `/app/interview/session?edition=${edition}&station=${encodeURIComponent(s.id)}` : '/pricing'}
+                className={`block rounded-md border border-line bg-surface p-4 hover:border-teal hover:shadow-md transition ${open(s.id) ? '' : 'opacity-60'}`}
               >
-                <div className="font-bold text-navy mb-1">{s.title}</div>
+                <div className="font-bold text-navy mb-1">
+                  {s.title}
+                  {freeIds && (open(s.id)
+                    ? <span className="ml-2 text-[11px] font-semibold uppercase tracking-wider text-teal-deep">Free</span>
+                    : <span className="ml-2 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Interview Pass</span>)}
+                </div>
                 <div className="text-[14px] text-ink-soft mb-2">{s.question}</div>
                 <div className="text-[12.5px] text-ink-muted">Assesses: {s.attributes.join(', ')}</div>
               </Link>

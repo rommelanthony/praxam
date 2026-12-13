@@ -109,7 +109,7 @@ export default async function DashboardPage({
         <div>
           <p className="eyebrow mb-2">
             {profile.ucatRegion ? `UCAT ${profile.ucatRegion === 'UK' ? 'UK' : 'ANZ'}` : 'Region not set'}
-            {profile.plan === 'pro' ? ' · Pro' : hasAccess(profile, 'any') ? ' · Pass' : ''}
+            {profile.plan === 'pro' ? ' · Pro' : hasAccess(profile, 'any') ? ' · Pass holder' : ''}
           </p>
           <h1 className="text-[clamp(2rem,4vw,2.8rem)] leading-tight text-navy">
             {name ? `Welcome back, ${name}.` : 'Welcome back.'}

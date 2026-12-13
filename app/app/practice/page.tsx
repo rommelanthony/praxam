@@ -11,12 +11,12 @@ import { sql } from 'drizzle-orm';
 import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import {
-  getAttemptCountsByFreeSubtest,
-  getFreePoolSizes,
+  freeAnsweredToday,
 } from '@/lib/questions/gating';
 import { LockedTile } from '@/components/practice/LockedTile';
 import { excludeHiddenFlags } from '@/lib/questions/filters';
 import { planFor } from '@/lib/billing/access';
+import { FREE_UCAT_PER_DAY } from '@/lib/billing/limits';
 
 export const metadata = { title: 'Practice — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -49,10 +49,9 @@ export default async function PracticePage() {
   const profile = await getOrCreateProfile(user.id, user.email!);
   const plan = planFor(profile, 'ucat');
   const counts = await getCounts();
-  // Only fetch per-subtest attempt counts for free users — Pro doesn't have
-  // a gate, so no need to spend the query.
-  const attempts = plan === 'free' ? await getAttemptCountsByFreeSubtest(user.id) : {};
-  const freeSizes = plan === 'free' ? await getFreePoolSizes() : {};
+  // Free plan: one shared daily allowance across all subtests.
+  const usedToday = plan === 'free' ? await freeAnsweredToday(user.id) : 0;
+  const leftToday = Math.max(0, FREE_UCAT_PER_DAY - usedToday);
 
   return (
     <div className="container-px py-12 max-w-4xl">
@@ -65,9 +64,7 @@ export default async function PracticePage() {
       <div className="grid sm:grid-cols-2 gap-4">
         {SUBTESTS.map((s) => {
           const c = counts[s.key] || { total: 0, free: 0 };
-          const attempted = attempts[s.key] ?? 0;
-          const freeLimit = freeSizes[s.key] ?? 0;
-          const isLocked = plan === 'free' && attempted >= freeLimit;
+          const isLocked = plan === 'free' && leftToday === 0;
 
           if (isLocked) {
             return (
@@ -76,7 +73,7 @@ export default async function PracticePage() {
                 name={s.name}
                 blurb={s.blurb}
                 subtestKey={s.key}
-                freeLimit={freeLimit}
+                freeLimit={FREE_UCAT_PER_DAY}
               />
             );
           }
@@ -92,7 +89,7 @@ export default async function PracticePage() {
               <div className="flex items-center justify-between text-[13px] font-mono tabular-nums">
                 {plan === 'free' ? (
                   <>
-                    <span className="text-ink-muted">{attempted}/{freeLimit} free used</span>
+                    <span className="text-ink-muted">{leftToday} free left today</span>
                     <span className="text-teal-deep">Practice →</span>
                   </>
                 ) : (
@@ -109,8 +106,8 @@ export default async function PracticePage() {
 
       <p className="mt-10 text-[14px] text-ink-muted">
         {plan === 'free'
-          ? 'Free tier: about 10 questions per subtest, served as full passages. Upgrade to Pro for the full library and unlimited practice.'
-          : 'Pro plan: full library, unlimited practice.'}
+          ? `Free plan: ${FREE_UCAT_PER_DAY} questions a day across all subtests, served as full passages. A UCAT Pass unlocks the full bank, unlimited.`
+          : 'Your pass includes the full bank, unlimited.'}
       </p>
     </div>
   );

@@ -68,7 +68,7 @@ export default async function MockHome() {
         </div>
       ) : (
         <div className="mb-10">
-          <p className="text-ink-soft mb-3">You&apos;ve used your free mock. Pro gives unlimited mocks with fresh questions each time.</p>
+          <p className="text-ink-soft mb-3">You&apos;ve used your free mock. A UCAT Pass gives unlimited mocks with fresh questions each time.</p>
           <StartMockButton label="Upgrade for more mocks →" />
         </div>
       )}

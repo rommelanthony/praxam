@@ -312,7 +312,7 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
                   })}
                   <li>
                     <Link href="/pathway/statement" className="panel p-4 block hover:border-navy transition-colors">
-                      <span className="font-semibold text-navy">Personal statement feedback</span> <span className="font-mono text-[11px] uppercase tracking-wider text-teal-deep ml-1">Pro</span>
+                      <span className="font-semibold text-navy">Personal statement feedback</span> <span className="font-mono text-[11px] uppercase tracking-wider text-teal-deep ml-1">Pass</span>
                       <span className="block text-[13.5px] text-ink-soft mt-1">Paste your draft and see what to fix first. Free sample inside.</span>
                     </Link>
                   </li>

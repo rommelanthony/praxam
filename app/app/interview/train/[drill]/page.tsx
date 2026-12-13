@@ -34,10 +34,10 @@ export default async function DrillPage({ params, searchParams }: { params: Prom
       <div className="container-px py-16 max-w-[640px]">
         <h1 className="text-[1.8rem] font-bold text-navy mb-2">{info.title}</h1>
         <p className="text-ink-soft mb-6">
-          {access.reason === 'pro_only' ? 'This drill is part of PracXAM Pro.' : 'You’ve used today’s free rounds. They reset 24 hours after each round.'}
+          {access.reason === 'pro_only' ? 'This drill is part of the Interview Pass.' : 'You’ve used today’s free rounds. They reset 24 hours after each round.'}
         </p>
         <div className="flex gap-3">
-          <ProLink title={access.reason === 'pro_only' ? `${info.title} is part of Pro` : 'You’ve used today’s free rounds'} label="See Pro" />
+          <ProLink title={access.reason === 'pro_only' ? `${info.title} is part of the Interview Pass` : 'You’ve used today’s free rounds'} label="See the Interview Pass" />
           <Link href={`/app/interview/train?edition=${edition}`} className="btn btn-ghost">Back to Train</Link>
         </div>
       </div>

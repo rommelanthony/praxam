@@ -26,11 +26,11 @@ export function openPaywall(config: PaywallConfig = {}) {
   listeners.forEach((l) => l(config));
 }
 
-const DEFAULT_TITLE = 'Upgrade to Pro to unlock this drill';
+const DEFAULT_TITLE = 'This drill is part of the UCAT Pass';
 const DEFAULT_BODY: ReactNode = (
   <>
     Baseline and Pacer are free. The remaining drills — Chunking, Scan, Qualifier Hunt,
-    Triage Trainer, and Passage Drill — are part of Pro.
+    Triage Trainer, and Passage Drill — are part of the UCAT Pass.
   </>
 );
 

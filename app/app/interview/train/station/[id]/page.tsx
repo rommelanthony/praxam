@@ -25,9 +25,9 @@ export default async function GuidedStationPage({ params, searchParams }: { para
     return (
       <div className="container-px py-16 max-w-[640px]">
         <h1 className="text-[1.8rem] font-bold text-navy mb-2">Guided station</h1>
-        <p className="text-ink-soft mb-6">Guided stations are part of PracXAM Pro.</p>
+        <p className="text-ink-soft mb-6">Guided stations are part of the Interview Pass.</p>
         <div className="flex gap-3">
-          <ProLink title="Guided stations are part of Pro" label="See Pro" />
+          <ProLink title="Guided stations are part of the Interview Pass" label="See the Interview Pass" />
           <Link href={`/app/interview/train?edition=${edition}`} className="btn btn-ghost">Back to Train</Link>
         </div>
       </div>

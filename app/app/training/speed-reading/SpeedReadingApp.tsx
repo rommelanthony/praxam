@@ -136,7 +136,7 @@ export default function SpeedReadingApp({
       // unlock Chunking" instead of the generic "this drill" copy.
       // Body falls back to the default (the per-drill list) — only title
       // is overridden so users still see what's in the Pro bundle.
-      openPaywall({ title: `Upgrade to Pro to unlock ${target.label}` });
+      openPaywall({ title: `${target.label} is part of the UCAT Pass` });
       return;
     }
     setTab(target.id);

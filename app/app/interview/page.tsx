@@ -5,11 +5,14 @@ import { EDITIONS, PRESETS, getBank, isEdition, type Edition } from '@/lib/mmi/c
 import StationBrowser from './StationBrowser';
 import { getOrCreateProfile } from '@/lib/practice';
 import InterviewTabs from './InterviewTabs';
+import { getPlan } from '@/lib/mmi/train/server';
+import { freeStationIds } from '@/lib/mmi/free';
+import { FREE_MMI_STATIONS } from '@/lib/billing/limits';
 
 export const metadata = { title: 'MMI Practice — PracXAM' };
 export const dynamic = 'force-dynamic';
 
-export default async function InterviewHome({ searchParams }: { searchParams: Promise<{ edition?: string }> }) {
+export default async function InterviewHome({ searchParams }: { searchParams: Promise<{ edition?: string; locked?: string }> }) {
   const params = await searchParams;
   const { user } = await currentUser();
   if (!user) return null;
@@ -19,6 +22,8 @@ export default async function InterviewHome({ searchParams }: { searchParams: Pr
     : (await getOrCreateProfile(user.id, user.email!)).ucatRegion === 'UK' ? 'uk' : 'nz';
 
   const bank = getBank(edition);
+  const pro = (await getPlan(user.id)) === 'pro';
+  const freeIds = pro ? null : [...freeStationIds(bank)];
   const attempts = await getRecentAttempts(user.id, 8);
   const byDomain = bank.domains
     .map((d) => ({ domain: d, stations: bank.stations.filter((s) => s.domain === d).map((s) => ({ id: s.id, title: s.title, question: s.question, attributes: s.attributes.map((k) => bank.attributes[k].label) })) }))
@@ -50,12 +55,22 @@ export default async function InterviewHome({ searchParams }: { searchParams: Pr
         </div>
       </div>
 
+      {!pro && (
+        <div className="rounded-lg border border-navy bg-surface p-5 mb-6 text-[15px] text-ink-soft flex flex-wrap items-center justify-between gap-3">
+          <span>
+            {params.locked ? <strong className="text-navy">That station is part of the Interview Pass. </strong> : <strong className="text-navy">Free plan: </strong>}
+            {FREE_MMI_STATIONS} stations with answer guides, as single stations or a mini mock. The Interview Pass unlocks every station and full mocks.
+          </span>
+          <Link href="/pricing" className="btn btn-navy">See the Interview Pass</Link>
+        </div>
+      )}
+
       <div className="grid md:grid-cols-2 gap-4 mb-10">
         {PRESETS[edition].map((p, i) => (
           <div key={p.key} className={`rounded-lg p-6 border ${i === 0 ? 'border-navy bg-navy text-white' : 'border-line bg-surface'}`}>
             <div className={`text-[13px] font-semibold uppercase tracking-wider mb-1 ${i === 0 ? 'text-teal-soft' : 'text-ink-muted'}`}>{i === 0 ? 'Full mock' : 'Quick mock'}</div>
             <div className="text-[1.4rem] font-extrabold mb-1">{p.label}</div>
-            <p className={`mb-5 ${i === 0 ? 'text-white/80' : 'text-ink-soft'}`}>{p.description}</p>
+            <p className={`mb-5 ${i === 0 ? 'text-white/80' : 'text-ink-soft'}`}>{pro ? p.description : `Free plan: your ${FREE_MMI_STATIONS} free stations at these timings.`}</p>
             <Link href={`/app/interview/session?edition=${edition}&preset=${p.key}`} className={`btn ${i === 0 ? 'btn-teal' : 'btn-navy'}`}>
               Start {p.label}
             </Link>
@@ -95,7 +110,7 @@ export default async function InterviewHome({ searchParams }: { searchParams: Pr
       <section>
         <h2 className="text-[1.3rem] font-bold text-navy mb-1">Practise one station</h2>
         <p className="text-ink-soft mb-4">Original practice scenarios written for PracXAM, not real interview questions. Single stations let you try again as often as you like.</p>
-        <StationBrowser edition={edition} groups={byDomain} />
+        <StationBrowser edition={edition} groups={byDomain} freeIds={freeIds} />
       </section>
     </div>
   );

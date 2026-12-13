@@ -10,7 +10,7 @@ export default function ProLink({ title, label }: { title: string; label: string
       onClick={() =>
         openPaywall({
           title,
-          body: <>Free accounts get 3 rounds a day of Spot the type, Fix the line and Opening sprint. Pro unlocks every drill with no daily limit.</>,
+          body: <>Free accounts get 3 rounds a day of Spot the type, Fix the line and Opening sprint. The Interview Pass unlocks every drill with no daily limit.</>,
         })
       }
     >

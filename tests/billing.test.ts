@@ -65,3 +65,17 @@ test('later() keeps the longest access', () => {
   assert.equal(later(null, a), a);
   assert.equal(later(b, null), b);
 });
+
+import { freeStations } from '../lib/mmi/free';
+import { getBank } from '../lib/mmi/content';
+import { FREE_MMI_STATIONS } from '../lib/billing/limits';
+
+test('free MMI stations: 5 per edition, distinct, stable', () => {
+  for (const ed of ['nz', 'au', 'uk'] as const) {
+    const bank = getBank(ed, { staging: true });
+    const a = freeStations(bank);
+    assert.equal(a.length, Math.min(FREE_MMI_STATIONS, bank.stations.length));
+    assert.equal(new Set(a.map((s) => s.id)).size, a.length);
+    assert.deepEqual(freeStations(bank).map((s) => s.id), a.map((s) => s.id));
+  }
+});
