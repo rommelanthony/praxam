@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import GuideExplorer from '@/components/guide/GuideExplorer';
+import Pathway from '@/components/guide/Pathway';
 import Fold from '@/components/guide/Fold';
 import { Disclaimer, GuideCta } from '@/components/guide/Bits';
 import { ENTRY_HELP, ENTRY_LABEL, SCHOOLS, allPrograms } from '@/lib/guide/schools';
@@ -10,9 +10,9 @@ import { MONTHS } from '@/lib/guide/planner';
 import type { EntryType } from '@/lib/guide/types';
 
 export const metadata: Metadata = {
-  title: 'Medical school entry guide: Australia and New Zealand | PracXAM',
+  title: 'Pathway Planner: getting into medicine in Australia and New Zealand | PracXAM',
   description:
-    'Free guide to getting into medicine in Australia and New Zealand: ATAR and IB, A-level and NCEA equivalents, prerequisites, UCAT, GAMSAT and Casper, interviews, key dates, how to apply and costs for every medical school.',
+    'Free Pathway Planner for medicine in Australia and New Zealand: every medical school\'s ATAR (with IB, A-level and NCEA equivalents), prerequisites, UCAT, GAMSAT and Casper, interviews and costs, plus your own dated plan, checklist and portal links.',
 };
 
 const ENTRY_ORDER: EntryType[] = ['undergrad', 'provisional', 'graduate'];
@@ -23,17 +23,17 @@ export default function GuidePage() {
   const ucat = TESTS.ucat;
   const gamsat = TESTS.gamsat;
   const steps = [
-    { n: '1', t: 'Find your schools', b: 'Choose a country and state below. Each school shows the four things that matter first.' },
-    { n: '2', t: 'Plan your dates', b: 'Add schools to the planner to get your own deadlines and a checklist.', href: '/guide/planner' },
+    { n: '1', t: 'Find your schools', b: 'Choose a country (and state in Australia). Each school shows the four things that matter first.' },
+    { n: '2', t: 'Add them to your plan', b: 'Tap Add to my plan. You get your own deadlines, a checklist and where to apply.' },
     { n: '3', t: 'Prepare', b: 'Most schools rank you on a test and an interview. Practise both on PracXAM.', href: '/sign-up' },
   ];
   return (
     <>
       <section className="pt-12 md:pt-16 pb-8">
         <div className="container-px">
-          <p className="section-eyebrow">Free · No sign-in</p>
+          <p className="section-eyebrow">Pathway Planner · Free · No sign-in</p>
           <h1 className="hero-title max-w-3xl !mb-4">Getting into <span className="hl">medicine</span> in Australia and New Zealand.</h1>
-          <p className="hero-sub !max-w-2xl !mb-8">What each medical school needs, when to apply and how. Every figure links to the university&apos;s own page.</p>
+          <p className="hero-sub !max-w-2xl !mb-8">Find the schools that fit you, then get your own plan: what each one needs, every date in order and where to apply. Every figure links to the university&apos;s own page.</p>
           <ol className="grid grid-cols-3 gap-3 md:gap-4">
             {steps.map((s) => (
               <li key={s.n} className="border-t-2 border-navy pt-3">
@@ -50,13 +50,13 @@ export default function GuidePage() {
 
       <section className="pb-14">
         <div className="container-px">
-          <Suspense fallback={<div className="panel p-6 text-ink-muted">Loading the guide…</div>}>
-            <GuideExplorer />
+          <Suspense fallback={<div className="panel p-6 text-ink-muted">Loading…</div>}>
+            <Pathway />
           </Suspense>
           <div className="mt-8"><Disclaimer compact /></div>
           <p className="text-[14px] text-ink-muted mt-4">
             {SCHOOLS.length} universities, {programs.length} programs. UK schools are coming next. Spotted an out-of-date figure?{' '}
-            <a href="mailto:hello@pracxam.com?subject=Entry%20guide" className={link}>Tell us</a>.
+            <a href="mailto:hello@pracxam.com?subject=Pathway%20Planner" className={link}>Tell us</a>.
           </p>
         </div>
       </section>
@@ -188,8 +188,8 @@ export default function GuidePage() {
             </Fold>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/guide/planner" className="btn btn-navy">Build my application plan</Link>
-            <Link href="/guide/templates" className="btn btn-outline">Statement and email templates</Link>
+            <Link href="/pathway?view=plan" className="btn btn-navy">Open my plan</Link>
+            <Link href="/pathway/templates" className="btn btn-outline">Statement and email templates</Link>
           </div>
         </div>
       </section>

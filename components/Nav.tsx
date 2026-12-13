@@ -6,8 +6,7 @@ const links = [
   { href: '/#interviews', label: 'MMI' },
   { href: '/#casper', label: 'Casper' },
   { href: '/#skills', label: 'Skills' },
-  { href: '/guide', label: 'Entry guide' },
-  { href: '/guide/planner', label: 'Planner' },
+  { href: '/pathway', label: 'Pathway Planner' },
   { href: '/#faq', label: 'FAQ' },
 ];
 
@@ -24,7 +23,7 @@ export default function Nav() {
           ))}
         </div>
         <div className="flex gap-1.5 items-center">
-          <Link href="/guide" className="btn btn-ghost lg:hidden hidden sm:inline-flex">Entry guide</Link>
+          <Link href="/pathway" className="btn btn-ghost lg:hidden hidden sm:inline-flex">Pathway</Link>
           <Link href="/sign-in" className="btn btn-ghost">Sign in</Link>
           <Link href="/sign-up" className="btn btn-navy">Start free</Link>
         </div>

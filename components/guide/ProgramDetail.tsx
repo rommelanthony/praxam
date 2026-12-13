@@ -8,6 +8,7 @@ import { ENTRY_HELP, ENTRY_LABEL } from '@/lib/guide/schools';
 import { PORTALS, TESTS, alevelFor, ibFor } from '@/lib/guide/shared';
 import { MONTHS, nextDeadline } from '@/lib/guide/planner';
 import { findTemplate } from '@/lib/guide/templates';
+import { usePlan } from '@/lib/guide/usePlan';
 
 export const TEST_LABEL: Record<string, string> = { ucat: 'UCAT ANZ', gamsat: 'GAMSAT', casper: 'Casper', psychometric: 'Own online test', none: 'No test' };
 
@@ -74,6 +75,8 @@ export default function ProgramDetail({
   const [tab, setTab] = useState<Tab>('Requirements');
   const tabs = TABS.filter((t) => t !== 'Pathways' || program.pathways.length > 0);
   const deadline = nextDeadline(program);
+  const plan = usePlan();
+  const inPlan = plan.has(program.id);
 
   return (
     <article id={program.id} className="panel scroll-mt-24 overflow-hidden">
@@ -100,7 +103,14 @@ export default function ProgramDetail({
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="btn btn-outline !py-1.5 text-[14px]">
             {open ? 'Hide details' : 'Show details'}
           </button>
-          <Link href={`/guide/planner?add=${program.id}`} className="text-[14px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4">Add to my plan →</Link>
+          <button
+            type="button"
+            onClick={() => plan.toggle(program.id)}
+            aria-pressed={inPlan}
+            className={`btn !py-1.5 text-[14px] ${inPlan ? 'btn-outline !border-teal !text-teal-deep' : 'btn-navy'}`}
+          >
+            {inPlan ? '✓ In my plan' : '+ Add to my plan'}
+          </button>
           {compare && (
             <label className={`ml-auto flex items-center gap-2 text-[14px] ${compare.disabled && !compare.checked ? 'text-ink-muted' : 'text-ink-soft'} cursor-pointer`}>
               <input type="checkbox" checked={compare.checked} disabled={compare.disabled && !compare.checked} onChange={compare.toggle} className="accent-[#0F7B57]" />
@@ -148,6 +158,8 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 function TabBody({ tab, school, program }: { tab: Tab; school: School; program: Program }) {
+  const plan = usePlan();
+  const inPlan = plan.has(program.id);
   switch (tab) {
     case 'Requirements':
       return (
@@ -159,7 +171,7 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
               {program.atar.min !== undefined && (
                 <p className="text-[14px] text-ink-soft mt-1">
                   Rough equivalents: {ibFor(program.atar.min)} (IB Diploma), {alevelFor(program.atar.min)} (A-levels). NCEA is converted by NZQA with no fixed table.{' '}
-                  <Link href="/guide#equivalents" className={linkCls}>How this works</Link>
+                  <Link href="/pathway#equivalents" className={linkCls}>How this works</Link>
                 </p>
               )}
             </>
@@ -177,7 +189,7 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
           <p>{testsLine(program)}</p>
           {program.testNote && <p className="text-[14px] text-ink-soft mt-1">{program.testNote}</p>}
           {program.tests.some((t) => t === 'ucat' || t === 'gamsat' || t === 'casper') && (
-            <p className="text-[14px] mt-1">Test dates and fees: <Link href="/guide#tests" className={linkCls}>admissions tests</Link>.</p>
+            <p className="text-[14px] mt-1">Test dates and fees: <Link href="/pathway#tests" className={linkCls}>admissions tests</Link>.</p>
           )}
           <Label>Interview</Label>
           <p>{program.interview}</p>
@@ -196,7 +208,7 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
             ))}
           </ul>
           <p className="text-[14px] text-ink-soft mt-3">
-            Want these for your year, with test dates included? <Link href={`/guide/planner?add=${program.id}`} className={linkCls}>Add {school.short} to the planner</Link>.
+            Want these for your year, with test dates included? {inPlan ? <Link href="/pathway?view=plan" className={linkCls}>Open my plan</Link> : <button type="button" onClick={() => plan.toggle(program.id)} className={linkCls}>Add {school.short} to my plan</button>}.
           </p>
         </div>
       ) : (
@@ -219,7 +231,7 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
               return (
                 <li key={s.label}>
                   {s.label}
-                  {t && <> · <Link href={`/guide/templates/${t.id}`} className="text-teal-deep underline decoration-teal/40 underline-offset-2">template</Link></>}
+                  {t && <> · <Link href={`/pathway/templates/${t.id}`} className="text-teal-deep underline decoration-teal/40 underline-offset-2">template</Link></>}
                 </li>
               );
             })}

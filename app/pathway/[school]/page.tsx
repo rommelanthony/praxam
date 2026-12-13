@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ school: s
   const s = findSchool(id);
   if (!s) return {};
   return {
-    title: `${s.short} medicine entry requirements | PracXAM guide`,
+    title: `${s.short} medicine entry requirements | PracXAM Pathway Planner`,
     description: `How to get into medicine at ${s.name}: prerequisites, ATAR, admissions test, interview, key dates, how to apply and costs. Free, sourced and dated.`,
   };
 }
@@ -30,8 +30,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ school:
       <section className="py-10 md:py-14">
         <div className="container-px max-w-4xl">
           <Crumbs items={[
-            { href: '/guide', label: 'Entry guide' },
-            { href: `/guide?country=${school.country}&state=${school.region}`, label: region?.name ?? school.region },
+            { href: '/pathway', label: 'Pathway Planner' },
+            { href: school.country === 'NZ' ? '/pathway?country=NZ' : `/pathway?country=${school.country}&state=${school.region}`, label: school.country === 'NZ' ? 'New Zealand' : region?.name ?? school.region },
             { label: school.short },
           ]} />
           <h1 className="font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold text-navy leading-tight mb-2">{school.name}</h1>
@@ -41,8 +41,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ school:
             {school.programs.map((p) => <ProgramDetail key={p.id} school={school} program={p} defaultOpen={school.programs.length === 1} />)}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/guide/planner?add=${school.programs.map((p) => p.id).join(',')}`} className="btn btn-navy">Add {school.short} to my plan</Link>
-            <Link href="/guide" className="btn btn-outline">Compare other schools</Link>
+            <Link href="/pathway?view=plan" className="btn btn-navy">Open my plan</Link>
+            <Link href="/pathway" className="btn btn-outline">Compare other schools</Link>
           </div>
         </div>
       </section>

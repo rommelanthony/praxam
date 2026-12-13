@@ -22,7 +22,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ id: s
   return (
     <section className="py-10 md:py-14">
       <div className="container-px max-w-3xl">
-        <Crumbs items={[{ href: '/guide', label: 'Entry guide' }, { href: '/guide/templates', label: 'Templates' }, { label: t.title }]} />
+        <Crumbs items={[{ href: '/pathway', label: 'Pathway Planner' }, { href: '/pathway/templates', label: 'Templates' }, { label: t.title }]} />
         <h1 className="font-display text-[clamp(1.9rem,3.6vw,2.5rem)] font-semibold text-navy leading-tight mb-2">{t.title}</h1>
         <p className="text-[16px] text-ink-soft mb-6">{t.summary}</p>
 
@@ -46,7 +46,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ id: s
           Don&apos;t submit a template as-is. Admissions teams can spot copied statements, and many check them. Use it to organise your own words.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/guide/planner" className="btn btn-navy">Open the planner</Link>
+          <Link href="/pathway?view=plan" className="btn btn-navy">Open my plan</Link>
           <Link href="/sign-up" className="btn btn-outline">Practise your interview answers</Link>
         </div>
       </div>
