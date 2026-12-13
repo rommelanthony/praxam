@@ -167,6 +167,9 @@ export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void 
                   <strong className="text-navy">{plan.ids.length}</strong> in my plan
                 </span>
                 <button type="button" className="btn btn-navy !py-1.5" onClick={onOpenPlan}>See my plan →</button>
+                {plan.sync === 'local' && (
+                  <Link href="/sign-up?next=%2Fpathway%3Fview%3Dplan" className="text-[13.5px] text-teal-deep font-semibold underline decoration-teal/40 underline-offset-4">Save it free</Link>
+                )}
               </>
             )}
             {compare.length > 0 && (
