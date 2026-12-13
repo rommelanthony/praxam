@@ -223,8 +223,7 @@ export function Footer() {
           </p>
         </div>
         <div className="flex gap-6 text-[14px] text-ink-soft">
-          <Link href="/guide" className="hover:text-navy">Entry guide</Link>
-          <Link href="/guide/planner" className="hover:text-navy">Planner</Link>
+          <Link href="/pathway" className="hover:text-navy">Pathway Planner</Link>
           <Link href="/#faq" className="hover:text-navy">FAQ</Link>
           <a href="mailto:hello@pracxam.com" className="hover:text-navy">Contact</a>
         </div>
@@ -236,20 +235,20 @@ export function Footer() {
 
 export function EntryGuide() {
   const items = [
-    { t: 'Entry guide', b: 'Every AU and NZ medical school: prerequisites, ATAR with IB, A-level and NCEA equivalents, tests, interviews, dates and costs.', href: '/guide', cta: 'Find your school' },
-    { t: 'Application planner', b: 'Pick your schools and final year of school. Get a dated timeline, a checklist per school and links to every portal.', href: '/guide/planner', cta: 'Build my plan' },
-    { t: 'Templates', b: 'Scaffolds for personal statements, rural and equity statements, a medicine CV and referee emails.', href: '/guide/templates', cta: 'See templates' },
+    { t: '1. Find your schools', b: 'Every AU and NZ medical school: prerequisites, ATAR with IB, A-level and NCEA equivalents, tests, interviews, dates and costs.', href: '/pathway', cta: 'Find your school' },
+    { t: '2. Build your plan', b: 'Add schools as you go. Get a dated timeline for your year, a checklist per school and links to every portal.', href: '/pathway?view=plan', cta: 'Open my plan' },
+    { t: 'Templates', b: 'Scaffolds for personal statements, rural and equity statements, a medicine CV and referee emails.', href: '/pathway/templates', cta: 'See templates' },
   ];
   return (
     <section id="guide" className="py-20 md:py-24 scroll-mt-16">
       <div className="container-px">
         <div className="mb-10 grid md:grid-cols-[1fr_1fr] gap-6 items-end">
           <div>
-            <p className="section-eyebrow">Free · No sign-in</p>
+            <p className="section-eyebrow">Pathway Planner · Free · No sign-in</p>
             <h2 className="section-title">Work out where to apply, and when.</h2>
           </div>
           <p className="section-sub md:pb-2">
-            Entry rules differ at every medical school. Our free guide puts them side by side, with a source and a
+            Entry rules differ at every medical school. Our free Pathway Planner puts them side by side, with a source and a
             last-checked date on every figure.
           </p>
         </div>

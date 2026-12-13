@@ -1,21 +1,15 @@
 'use client';
-// Application Planner: student picks schools + final year of school and gets a
-// dated timeline, per-school checklists, portal links, templates and a calendar
-// file. Everything is saved in localStorage; no account needed.
-import { useEffect, useMemo, useState } from 'react';
+// "My plan" view of the Pathway Planner: dated timeline, per-school checklists,
+// portal links, templates and a calendar file for the programs the student added.
+// State lives in usePlan (localStorage); no account needed.
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { SCHOOLS } from '@/lib/guide/schools';
-import { COUNTRIES, REGIONS } from '@/lib/guide/shared';
 import { MONTHS, buildPlan, toIcs, type TimelineItem } from '@/lib/guide/planner';
 import { findTemplate } from '@/lib/guide/templates';
+import type { Plan } from '@/lib/guide/usePlan';
 import type { DateKind } from '@/lib/guide/types';
 import { EntryBadge } from './ProgramDetail';
 import { Disclaimer } from './Bits';
-
-const STORE = 'pracxam.planner.v1';
-
-type Saved = { year: number; ids: string[]; done: string[] };
 
 const KIND_STYLE: Record<DateKind, { label: string; cls: string }> = {
   test: { label: 'Test', cls: 'bg-violet-soft text-violet' },
@@ -38,10 +32,6 @@ const GENERAL_CHECKLIST = [
   { key: 'g:backup', label: 'Add back-up preferences (e.g. biomedical science) in case medicine doesn\'t work out this year' },
 ];
 
-function defaultYear() {
-  const now = new Date();
-  return now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
-}
 
 function download(name: string, text: string, type: string) {
   const blob = new Blob([text], { type });
@@ -53,78 +43,14 @@ function download(name: string, text: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
-type Step = 1 | 2 | 3;
+
 type PlanTab = 'next' | 'timeline' | 'checklist' | 'links';
 
-function Stepper({ step, setStep, canPlan }: { step: Step; setStep: (s: Step) => void; canPlan: boolean }) {
-  const items: { n: Step; t: string }[] = [{ n: 1, t: 'Your year' }, { n: 2, t: 'Your schools' }, { n: 3, t: 'Your plan' }];
-  return (
-    <ol className="flex items-center gap-2 mb-6 print:hidden" aria-label="Planner steps">
-      {items.map((it, i) => {
-        const enabled = it.n < 3 || canPlan;
-        return (
-          <li key={it.n} className="flex items-center gap-2">
-            {i > 0 && <span className="w-6 sm:w-10 h-px bg-line-strong" aria-hidden="true" />}
-            <button
-              type="button"
-              disabled={!enabled}
-              onClick={() => setStep(it.n)}
-              aria-current={step === it.n ? 'step' : undefined}
-              className={`flex items-center gap-2 text-[14px] ${step === it.n ? 'text-navy font-semibold' : enabled ? 'text-ink-soft hover:text-navy' : 'text-ink-muted'}`}
-            >
-              <span className={`num w-6 h-6 rounded-full grid place-items-center text-[12px] ${step === it.n ? 'bg-navy text-white' : step > it.n ? 'bg-teal text-white' : 'bg-surface-cool text-ink-soft'}`}>
-                {step > it.n ? '✓' : it.n}
-              </span>
-              <span className="hidden sm:inline">{it.t}</span>
-            </button>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-export default function Planner() {
-  const params = useSearchParams();
-  const [step, setStep] = useState<Step>(1);
-  const [year, setYear] = useState(defaultYear);
-  const [ids, setIds] = useState<string[]>([]);
-  const [done, setDone] = useState<string[]>([]);
-  const [country, setCountry] = useState<'AU' | 'NZ'>('AU');
-  const [region, setRegion] = useState<string>('');
+export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: () => void }) {
+  const { year, ids, done, toggleDone, toggle } = store;
   const [tab, setTab] = useState<PlanTab>('next');
-  const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  // Load the saved plan, then merge ?add= and ?year= from links on the guide pages.
-  useEffect(() => {
-    let saved: Saved | null = null;
-    try { saved = JSON.parse(localStorage.getItem(STORE) ?? 'null'); } catch { saved = null; }
-    const add = (params.get('add') ?? '').split(',').filter(Boolean);
-    const valid = new Set(SCHOOLS.flatMap((s) => s.programs.map((p) => p.id)));
-    const y = Number(params.get('year'));
-    const nextIds = [...new Set([...(saved?.ids ?? []), ...add])].filter((id) => valid.has(id));
-    setYear(y >= 2020 && y <= 2040 ? y : saved?.year ?? defaultYear());
-    setIds(nextIds);
-    setDone(saved?.done ?? []);
-    // Returning with a saved plan: go straight to it. Arriving from a school: confirm the year first.
-    const sharedLink = y > 0 && add.length > 0;
-    setStep(nextIds.length && (sharedLink || saved?.ids?.length) ? 3 : 1);
-    setLoaded(true);
-  }, [params]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    localStorage.setItem(STORE, JSON.stringify({ year, ids, done } satisfies Saved));
-  }, [year, ids, done, loaded]);
-
   const plan = useMemo(() => buildPlan(ids, year), [ids, year]);
-  const thisYear = new Date().getFullYear();
-  const years = Array.from({ length: 5 }, (_, i) => thisYear + i);
-
-  const toggleId = (id: string) => setIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
-  const toggleDone = (k: string) => setDone((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]));
-  const go = (s: Step) => { setStep(s); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   const future = plan.timeline.filter((t) => !t.past);
   const horizon = future.length ? future[0].when.year * 12 + future[0].when.month + 3 : 0;
@@ -137,85 +63,21 @@ export default function Planner() {
   const allTemplateIds = [...new Set(['cv', 'referee-request', ...plan.templateIds])];
   const checklistTotal = GENERAL_CHECKLIST.length + plan.programs.reduce((n, p) => n + p.checklist.length, 0);
   const checklistDone = done.filter((k) => k.startsWith('g:') || plan.programs.some((p) => p.checklist.some((c) => c.key === k))).length;
-  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/guide/planner?year=${year}&add=${ids.join(',')}` : '';
+  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/pathway?view=plan&year=${year}&add=${ids.join(',')}` : '';
 
-  if (!loaded) return <div className="panel p-6 text-ink-muted">Loading your plan…</div>;
+  if (!store.loaded) return <div className="panel p-6 text-ink-muted">Loading your plan…</div>;
+
+  if (!ids.length) {
+    return (
+      <section className="panel p-6 md:p-8 max-w-2xl">
+        <h2 className="font-display text-[1.5rem] font-semibold text-navy mb-1">Your plan is empty</h2>
+        <p className="text-ink-soft mb-5">Find the schools you&apos;re interested in and tap <strong className="font-semibold">Add to my plan</strong> on each. Your dates, checklist and links appear here.</p>
+        <button type="button" className="btn btn-navy" onClick={onBrowse}>Find schools →</button>
+      </section>
+    );
+  }
 
   return (
-    <div>
-      <Stepper step={step} setStep={go} canPlan={ids.length > 0} />
-
-      {/* ── Step 1: year ── */}
-      {step === 1 && (
-        <section className="panel p-6 md:p-8 max-w-3xl">
-          <h2 className="font-display text-[1.6rem] font-semibold text-navy mb-1">When do you finish school?</h2>
-          <p className="text-ink-soft mb-5">Your last year of high school: Year 12 in Australia, Year 13 in New Zealand.</p>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            {years.map((y) => (
-              <button
-                key={y}
-                type="button"
-                onClick={() => setYear(y)}
-                aria-pressed={year === y}
-                className={`rounded-lg border px-4 py-4 text-center transition-colors ${year === y ? 'border-navy bg-navy text-white' : 'border-line-strong hover:border-navy'}`}
-              >
-                <span className="num block text-[1.3rem] font-semibold">{y}</span>
-                <span className={`block text-[12px] ${year === y ? 'text-white/70' : 'text-ink-muted'}`}>{y === thisYear ? 'this year' : `in ${y - thisYear} year${y - thisYear > 1 ? 's' : ''}`}</span>
-              </button>
-            ))}
-          </div>
-          <p className="text-[13.5px] text-ink-muted mt-4">Already at uni or finished? Pick the year you finished school; graduate programs are planned for after a 3-year degree, which you can adjust when you apply.</p>
-          <div className="mt-6 flex gap-3">
-            <button type="button" className="btn btn-navy" onClick={() => go(ids.length ? 3 : 2)}>{ids.length ? 'See my plan' : 'Next: choose schools'} →</button>
-            {ids.length > 0 && <button type="button" className="btn btn-outline" onClick={() => go(2)}>Change schools</button>}
-          </div>
-        </section>
-      )}
-
-      {/* ── Step 2: schools ── */}
-      {step === 2 && (
-        <section className="panel p-6 md:p-8 max-w-3xl">
-          <h2 className="font-display text-[1.6rem] font-semibold text-navy mb-1">Which schools are you considering?</h2>
-          <p className="text-ink-soft mb-5">Tick as many as you like. You can change this any time.</p>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {COUNTRIES.map((c) => (
-              <button key={c.code} type="button" onClick={() => { setCountry(c.code); setRegion(''); }} aria-pressed={country === c.code}
-                className={`rounded-pill border px-3.5 py-1.5 text-[14px] ${country === c.code ? 'border-navy bg-navy text-white' : 'border-line-strong text-ink-soft hover:border-navy'}`}>{c.name}</button>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            <button type="button" onClick={() => setRegion('')} className={`text-[13px] px-2.5 py-1 rounded-sm ${region === '' ? 'bg-surface-cool text-navy font-semibold' : 'text-ink-soft hover:bg-surface-cool'}`}>All</button>
-            {REGIONS.filter((r) => r.country === country && SCHOOLS.some((s) => s.region === r.code)).map((r) => (
-              <button key={r.code} type="button" onClick={() => setRegion(r.code)} className={`text-[13px] px-2.5 py-1 rounded-sm ${region === r.code ? 'bg-surface-cool text-navy font-semibold' : 'text-ink-soft hover:bg-surface-cool'}`}>{r.code}</button>
-            ))}
-          </div>
-          <div className="border-t border-line">
-            {SCHOOLS.filter((s) => s.country === country && (!region || s.region === region)).map((s) => (
-              <div key={s.id} className="py-3 border-b border-line">
-                <p className="font-semibold text-navy text-[15px]">{s.short} <span className="font-normal font-mono text-[12px] text-ink-muted">{s.region}</span></p>
-                {s.programs.map((p) => (
-                  <label key={p.id} className="flex items-start gap-2.5 py-1 cursor-pointer">
-                    <input type="checkbox" checked={ids.includes(p.id)} onChange={() => toggleId(p.id)} className="mt-1 accent-[#0F7B57]" />
-                    <span className="text-[14px] leading-snug"><EntryBadge entry={p.entry} /> <span className="text-ink-soft">{p.name}</span></span>
-                  </label>
-                ))}
-              </div>
-            ))}
-          </div>
-          <div className="sticky bottom-3 mt-5">
-            <div className="flex flex-wrap items-center gap-3 bg-surface/95 backdrop-blur rounded-lg py-2">
-              <button type="button" className="btn btn-navy" disabled={!ids.length} onClick={() => { setTab('next'); go(3); }}>
-                {ids.length ? `Build my plan (${ids.length})` : 'Tick at least one'} →
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={() => go(1)}>← Back</button>
-              {ids.length > 0 && <button type="button" onClick={() => setIds([])} className="text-[13px] text-ink-muted underline ml-auto">Clear all</button>}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ── Step 3: plan ── */}
-      {step === 3 && ids.length > 0 && (
         <div>
           <section className="panel p-5 md:p-6 mb-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -224,8 +86,7 @@ export default function Planner() {
                 <h2 className="font-display text-[1.6rem] font-semibold text-navy leading-tight">Finishing school in {year}</h2>
                 <p className="text-[14px] text-ink-soft mt-1">
                   {plan.programs.length} program{plan.programs.length > 1 ? 's' : ''} ·{' '}
-                  <button type="button" className="underline" onClick={() => go(2)}>edit schools</button> ·{' '}
-                  <button type="button" className="underline" onClick={() => go(1)}>change year</button>
+                  <button type="button" className="underline print:hidden" onClick={onBrowse}>add more schools</button>
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 print:hidden">
@@ -239,6 +100,7 @@ export default function Planner() {
                 <li key={program.id} className="rounded-md border border-line bg-paper px-3 py-1.5 text-[13.5px]">
                   <span className="font-semibold text-navy">{school.short}</span> <EntryBadge entry={program.entry} />
                   <span className="num text-ink-muted"> · apply {applyYear}, start {startYear}</span>
+                  <button type="button" onClick={() => toggle(program.id)} aria-label={`Remove ${school.short} from my plan`} title="Remove" className="ml-2 text-ink-muted hover:text-navy print:hidden">×</button>
                 </li>
               ))}
             </ul>
@@ -329,7 +191,7 @@ export default function Planner() {
                 <Checklist
                   key={program.id}
                   title={`${school.short}: ${program.name}`}
-                  href={`/guide/${school.id}#${program.id}`}
+                  href={`/pathway/${school.id}#${program.id}`}
                   items={checklist.map((c) => ({ ...c, whenLabel: c.when?.label }))}
                   done={done}
                   toggle={toggleDone}
@@ -365,7 +227,7 @@ export default function Planner() {
                     if (!t) return null;
                     return (
                       <li key={id}>
-                        <Link href={`/guide/templates/${id}`} className="panel p-4 block hover:border-navy transition-colors">
+                        <Link href={`/pathway/templates/${id}`} className="panel p-4 block hover:border-navy transition-colors">
                           <span className="font-semibold text-navy">{t.title}</span>
                           <span className="block text-[13.5px] text-ink-soft mt-1">{t.summary}</span>
                         </Link>
@@ -379,8 +241,6 @@ export default function Planner() {
 
           <div className="mt-8 print:hidden"><Disclaimer compact /></div>
         </div>
-      )}
-    </div>
   );
 }
 
@@ -420,7 +280,7 @@ function Checklist({
               </label>
               {(t || i.url) && (
                 <span className="flex gap-4 pl-7 mt-0.5 text-[13px]">
-                  {t && <Link href={`/guide/templates/${t.id}`} className="text-teal-deep underline decoration-teal/40 underline-offset-2">Template: {t.title}</Link>}
+                  {t && <Link href={`/pathway/templates/${t.id}`} className="text-teal-deep underline decoration-teal/40 underline-offset-2">Template: {t.title}</Link>}
                   {i.url && <a href={i.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2">Official page ↗</a>}
                 </span>
               )}

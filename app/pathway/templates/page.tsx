@@ -13,7 +13,7 @@ export default function TemplatesPage() {
     <>
       <section className="py-10 md:py-14">
         <div className="container-px max-w-4xl">
-          <Crumbs items={[{ href: '/guide', label: 'Entry guide' }, { label: 'Templates' }]} />
+          <Crumbs items={[{ href: '/pathway', label: 'Pathway Planner' }, { label: 'Templates' }]} />
           <h1 className="font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold text-navy leading-tight mb-3">Application templates</h1>
           <p className="section-sub mb-8">
             Scaffolds with prompts, not finished text. Panels want your own voice, and each school&apos;s questions and word limits come first.
@@ -21,7 +21,7 @@ export default function TemplatesPage() {
           <ul className="grid md:grid-cols-2 gap-4">
             {TEMPLATES.map((t) => (
               <li key={t.id}>
-                <Link href={`/guide/templates/${t.id}`} className="panel p-5 block h-full hover:border-navy transition-colors">
+                <Link href={`/pathway/templates/${t.id}`} className="panel p-5 block h-full hover:border-navy transition-colors">
                   <h2 className="font-semibold text-navy text-[17px] mb-1">{t.title}</h2>
                   <p className="text-[14.5px] text-ink-soft mb-3">{t.summary}</p>
                   <p className="font-mono text-[12px] text-ink-muted">{t.length}</p>

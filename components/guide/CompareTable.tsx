@@ -6,6 +6,7 @@ import { findProgram } from '@/lib/guide/schools';
 import { PORTALS } from '@/lib/guide/shared';
 import { EntryBadge, hasInterview, scoreLine, testsLine } from './ProgramDetail';
 import { nextDeadline } from '@/lib/guide/planner';
+import { usePlan } from '@/lib/guide/usePlan';
 import type { Program } from '@/lib/guide/types';
 
 const ROWS: { label: string; get: (p: Program) => React.ReactNode }[] = [
@@ -21,7 +22,8 @@ const ROWS: { label: string; get: (p: Program) => React.ReactNode }[] = [
   { label: 'Rural / Indigenous', get: (p) => (p.pathways.length ? p.pathways.map((x) => x.name).join('; ') : 'None listed') },
 ];
 
-export default function CompareTable({ ids, onClose }: { ids: string[]; onClose: () => void }) {
+export default function CompareTable({ ids, onClose, onPlan }: { ids: string[]; onClose: () => void; onPlan?: () => void }) {
+  const plan = usePlan();
   const items = ids.map(findProgram).filter((x): x is NonNullable<typeof x> => !!x);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -60,14 +62,14 @@ export default function CompareTable({ ids, onClose }: { ids: string[]; onClose:
               <td />
               {items.map(({ school, program }) => (
                 <td key={program.id} className="p-3">
-                  <Link href={`/guide/${school.id}#${program.id}`} className="text-[13.5px] underline decoration-line-strong underline-offset-2">Full details →</Link>
+                  <Link href={`/pathway/${school.id}#${program.id}`} className="text-[13.5px] underline decoration-line-strong underline-offset-2">Full details →</Link>
                 </td>
               ))}
             </tr>
           </tbody>
         </table>
         <div className="px-5 py-4 border-t border-line flex flex-wrap gap-3 items-center">
-          <Link href={`/guide/planner?add=${ids.join(',')}`} className="btn btn-navy">Plan these {items.length}</Link>
+          <button type="button" className="btn btn-navy" onClick={() => { plan.add(ids); onClose(); onPlan?.(); }}>Add these {items.length} to my plan</button>
           <span className="text-[13px] text-ink-muted">Check every figure on the university&apos;s own page.</span>
         </div>
       </div>

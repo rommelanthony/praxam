@@ -1,6 +1,7 @@
 'use client';
 // Country → state → university picker for the free Medicine Entry Guide.
 // Selection is kept in the URL (?country=&state=&uni=&entry=) so links can be shared.
+// NZ has only three schools, so it skips the region step and lists them all.
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -9,6 +10,7 @@ import { COUNTRIES, REGIONS } from '@/lib/guide/shared';
 import type { EntryType } from '@/lib/guide/types';
 import ProgramDetail from './ProgramDetail';
 import CompareTable from './CompareTable';
+import { usePlan } from '@/lib/guide/usePlan';
 
 const ENTRIES: EntryType[] = ['undergrad', 'provisional', 'graduate'];
 
@@ -28,7 +30,8 @@ function Select({ id, label, value, onChange, children }: { id: string; label: s
   );
 }
 
-export default function GuideExplorer() {
+export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void }) {
+  const plan = usePlan();
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -47,10 +50,14 @@ export default function GuideExplorer() {
     if (state) q.set('state', state);
     if (uni) q.set('uni', uni);
     if (entries.length !== ENTRIES.length) q.set('entry', entries.join(','));
+    const view = new URLSearchParams(window.location.search).get('view');
+    if (view) q.set('view', view);
     router.replace(`${pathname}?${q.toString()}`, { scroll: false });
   }, [country, state, uni, entries, pathname, router]);
 
   const regions = REGIONS.filter((r) => r.country === country);
+  const byRegion = country !== 'NZ';
+  const needsRegion = byRegion && !state && !uni;
   const schools = SCHOOLS.filter((s) => s.country === country && (!state || s.region === state));
   const chosen = uni ? SCHOOLS.find((s) => s.id === uni) : undefined;
 
@@ -74,14 +81,16 @@ export default function GuideExplorer() {
 
   return (
     <div>
-      <div className="panel p-5 md:p-6 grid gap-4 md:grid-cols-3">
+      <div className={`panel p-5 md:p-6 grid gap-4 ${byRegion ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         <Select id="g-country" label="Country" value={country} onChange={(v) => { setCountry(v); setState(''); setUni(''); }}>
           {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </Select>
-        <Select id="g-state" label={country === 'NZ' ? 'Region' : 'State or territory'} value={state} onChange={(v) => { setState(v); setUni(''); }}>
-          <option value="">All</option>
-          {regions.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
-        </Select>
+        {byRegion && (
+          <Select id="g-state" label="State or territory" value={state} onChange={(v) => { setState(v); setUni(''); }}>
+            <option value="">All</option>
+            {regions.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
+          </Select>
+        )}
         <Select id="g-uni" label="University" value={uni} onChange={setUni}>
           <option value="">All universities ({schools.length})</option>
           {schools.map((s) => (
@@ -90,7 +99,7 @@ export default function GuideExplorer() {
             </option>
           ))}
         </Select>
-        <div className="md:col-span-3 flex flex-wrap items-center gap-2 pt-1">
+        <div className={`${byRegion ? 'md:col-span-3' : 'md:col-span-2'} flex flex-wrap items-center gap-2 pt-1`}>
           <span className="font-mono text-[11.5px] uppercase tracking-wider text-ink-muted mr-1">Show</span>
           {ENTRIES.map((e) => (
             <button
@@ -107,16 +116,16 @@ export default function GuideExplorer() {
         </div>
       </div>
 
-      {(state || uni) && (
+      {!needsRegion && (
         <p className="text-[14px] text-ink-muted mt-4 mb-5" aria-live="polite">
-          {list.length} program{list.length === 1 ? '' : 's'}{chosen ? ` at ${chosen.short}` : ''}. Tap <strong className="font-semibold text-ink-soft">Show details</strong> for requirements, dates, costs and how to apply, or tick <strong className="font-semibold text-ink-soft">Compare</strong> on up to three.
+          {list.length} program{list.length === 1 ? '' : 's'}{chosen ? ` at ${chosen.short}` : ''}. Tap <strong className="font-semibold text-ink-soft">Show details</strong> for requirements, dates, costs and how to apply, or <strong className="font-semibold text-ink-soft">Add to my plan</strong> to get your dates and checklist.
         </p>
       )}
-      {!state && !uni && <div className="mt-6" />}
+      {needsRegion && <div className="mt-6" />}
 
-      {!state && !uni ? (
+      {needsRegion ? (
         <div>
-          <p className="text-[15px] text-ink-soft mb-3">Pick {country === 'NZ' ? 'a region' : 'a state or territory'} to see its medical schools:</p>
+          <p className="text-[15px] text-ink-soft mb-3">Pick a state or territory to see its medical schools:</p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {regions.map((r) => {
               const n = SCHOOLS.filter((s) => s.region === r.code);
@@ -146,23 +155,32 @@ export default function GuideExplorer() {
       </div>
       )}
       {chosen && (
-        <Link href={`/guide/${chosen.id}`} className="inline-block mt-5 text-[14.5px] text-ink-soft underline decoration-line-strong underline-offset-4">Shareable page for {chosen.short} →</Link>
+        <Link href={`/pathway/${chosen.id}`} className="inline-block mt-5 text-[14.5px] text-ink-soft underline decoration-line-strong underline-offset-4">Shareable page for {chosen.short} →</Link>
       )}
 
-      {compare.length > 0 && (
+      {(compare.length > 0 || plan.ids.length > 0) && (
         <div className="sticky bottom-3 z-40 mt-6">
-          <div className="panel shadow-lg px-4 py-3 flex flex-wrap items-center gap-3">
-            <span className="text-[14px] text-ink-soft">
-              Comparing <strong className="text-navy">{compare.length}</strong> of 3
-            </span>
-            <button type="button" className="btn btn-navy !py-1.5" disabled={compare.length < 2} onClick={() => setShowCompare(true)}>
-              {compare.length < 2 ? 'Pick one more to compare' : 'Compare side by side'}
-            </button>
-            <button type="button" className="text-[13.5px] text-ink-muted underline ml-auto" onClick={() => setCompare([])}>Clear</button>
+          <div className="panel shadow-lg px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {plan.ids.length > 0 && (
+              <>
+                <span className="text-[14px] text-ink-soft">
+                  <strong className="text-navy">{plan.ids.length}</strong> in my plan
+                </span>
+                <button type="button" className="btn btn-navy !py-1.5" onClick={onOpenPlan}>See my plan →</button>
+              </>
+            )}
+            {compare.length > 0 && (
+              <span className="flex flex-wrap items-center gap-3 sm:ml-auto">
+                <button type="button" className="btn btn-outline !py-1.5" disabled={compare.length < 2} onClick={() => setShowCompare(true)}>
+                  {compare.length < 2 ? 'Tick one more to compare' : `Compare ${compare.length} side by side`}
+                </button>
+                <button type="button" className="text-[13.5px] text-ink-muted underline" onClick={() => setCompare([])}>Clear</button>
+              </span>
+            )}
           </div>
         </div>
       )}
-      {showCompare && compare.length >= 2 && <CompareTable ids={compare} onClose={() => setShowCompare(false)} />}
+      {showCompare && compare.length >= 2 && <CompareTable ids={compare} onClose={() => setShowCompare(false)} onPlan={onOpenPlan} />}
     </div>
   );
 }
