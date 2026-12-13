@@ -69,9 +69,10 @@ export const TRACKS: Track[] = [
     points: [
       'Speed reading: baseline test, pacer, chunking and scan modes',
       'Words-per-minute tracking with a comprehension check',
+      'Mental maths, percentages, estimation and data tables for QR',
+      'True, False or Can’t Tell, inference and evidence-finding drills for VR',
     ],
-    soon: ['Mental maths and estimation for QR', 'Inference and keyword drills for VR'],
-    cta: 'Start the speed-reading trainer',
+    cta: 'Start the skills trainers',
   },
   {
     id: 'gamsat',
