@@ -69,6 +69,11 @@ export default function ProgramDetail({
       <div className="p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-2 mb-1">
           <EntryBadge entry={program.entry} />
+          {program.who && (
+            <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-amber-500/50 bg-amber-50 text-amber-900">
+              {program.who === 'uk' ? 'UK applicants only' : 'International students only'}
+            </span>
+          )}
           <span className="font-mono text-[12px] text-ink-muted">{school.city}</span>
         </div>
         <h3 className="font-display text-[1.45rem] md:text-[1.6rem] leading-tight font-semibold text-navy">{school.short}</h3>
@@ -76,7 +81,7 @@ export default function ProgramDetail({
 
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-4">
           <Fact label="Length" value={program.length.replace(/\s*\([^()]*\)$/, '')} sub={ENTRY_HELP[program.entry]} />
-          <Fact label={program.atar ? 'Minimum ATAR' : 'Grades'} value={scoreLine(program)} sub={scoreSub(program)} />
+          <Fact label={program.atar ? 'Minimum ATAR' : program.offer ? 'Typical offer' : 'Grades'} value={scoreLine(program)} sub={scoreSub(program)} />
           <Fact label="Tests" value={testsLine(program)} sub={hasInterview(program) ? 'Plus an interview' : 'No interview'} />
           <Fact
             label="Next deadline"
@@ -162,10 +167,14 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
               )}
             </>
           )}
-          {program.grades && (<><Label>Grades</Label><p>{program.grades}</p></>)}
+          {program.offer && (<><Label>Typical A-level offer</Label><p>{program.offer}</p></>)}
+          {program.grades && (<><Label>{program.offer ? 'Other qualifications' : 'Grades'}</Label><p>{program.grades}</p></>)}
           <Label>Subjects and eligibility</Label>
           <ul className="list-disc pl-5 space-y-0.5">{program.prerequisites.map((p) => <li key={p}>{p}</li>)}</ul>
           {program.selection && (<><Label>How they choose</Label><p>{program.selection}</p></>)}
+          {program.notes && program.notes.length > 0 && (
+            <><Label>Good to know</Label><ul className="list-disc pl-5 space-y-0.5">{program.notes.map((n) => <li key={n}>{n}</li>)}</ul></>
+          )}
         </div>
       );
     case 'Tests & interview':
@@ -174,7 +183,7 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
           <Label>Admissions test</Label>
           <p>{testsLine(program)}</p>
           {program.testNote && <p className="text-[14px] text-ink-soft mt-1">{program.testNote}</p>}
-          {program.tests.some((t) => t === 'ucat' || t === 'gamsat' || t === 'casper') && (
+          {program.tests.some((t) => t !== 'none') && (
             <p className="text-[14px] mt-1">Test dates and fees: <Link href="/pathway#tests" className={linkCls}>admissions tests</Link>.</p>
           )}
           <Label>Interview</Label>
@@ -229,8 +238,8 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
         <div>
           <ul className="list-disc pl-5 space-y-0.5">{program.costs.map((c) => <li key={c}>{c}</li>)}</ul>
           {program.places && (<><Label>Places</Label><p>{program.places}</p></>)}
-          {program.tests.filter((t): t is 'ucat' | 'gamsat' => t === 'ucat' || t === 'gamsat').map((t) => (
-            <p key={t} className="text-[14px] text-ink-soft mt-2">{TESTS[t].name}: {TESTS[t].fees[0]}.</p>
+          {program.tests.filter((t) => t !== 'none' && t !== 'casper' && TESTS[t as keyof typeof TESTS]).map((t) => (
+            <p key={t} className="text-[14px] text-ink-soft mt-2">{TESTS[t as keyof typeof TESTS].name}: {TESTS[t as keyof typeof TESTS].fees[0]}.</p>
           ))}
         </div>
       );
@@ -250,7 +259,7 @@ function TabBody({ tab, school, program }: { tab: Tab; school: School; program: 
 
 function PrepNudge({ program }: { program: Program }) {
   const items: string[] = [];
-  if (program.tests.includes('ucat')) items.push('Practise UCAT with full mocks');
+  if (program.tests.includes('ucat') || program.tests.includes('ucat-uk')) items.push('Practise UCAT with full mocks');
   if (/MMI|mini/i.test(program.interview)) items.push('Train for the MMI');
   if (program.tests.includes('casper')) items.push('Try Casper-style scenarios');
   if (!items.length) return null;

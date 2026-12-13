@@ -53,8 +53,13 @@ export type Plan = {
   templateIds: string[];
 };
 
-/** Year the student applies, given their final year of school. */
-export function applyYearFor(program: Program, finalSchoolYear: number): number {
+/**
+ * Year the student applies, given their final year of school.
+ * UK school years end in summer, so UK school leavers apply (UCAS, October) in
+ * the calendar year before they finish, and graduates in the final year of a degree.
+ */
+export function applyYearFor(program: Program, finalSchoolYear: number, country?: string): number {
+  if (country === 'UK') return program.timing === 'graduate' ? finalSchoolYear + 2 : finalSchoolYear - 1;
   if (program.timing === 'first-year') return finalSchoolYear + 1;
   if (program.timing === 'graduate') return finalSchoolYear + 3; // earliest: final year of a 3-year degree
   return finalSchoolYear;
@@ -89,7 +94,7 @@ export function buildPlan(programIds: string[], finalSchoolYear: number, today =
   const templateIds = new Set<string>();
 
   const programs: ProgramPlan[] = picked.map(({ school, program }) => {
-    const applyYear = applyYearFor(program, finalSchoolYear);
+    const applyYear = applyYearFor(program, finalSchoolYear, school.country);
     const byId = new Map<string, ResolvedDate>();
 
     // Program dates
@@ -125,6 +130,11 @@ export function buildPlan(programIds: string[], finalSchoolYear: number, today =
         testSteps.push({ key: `${program.id}:ucat-sit`, label: 'Sit UCAT ANZ', when: byId.get('ucat-window'), url: test.url });
       } else if (t === 'gamsat') {
         testSteps.push({ key: `${program.id}:gamsat`, label: `Register for and sit GAMSAT (September ${applyYear - 1} or March ${applyYear})`, when: byId.get('gamsat-reg'), url: test.url });
+      } else if (t === 'ucat-uk') {
+        testSteps.push({ key: `${program.id}:ucatuk-book`, label: `Register and book UCAT (UK) for summer ${applyYear}`, detail: 'Apply for the bursary or access arrangements early if you need them.', when: byId.get('ucatuk-book'), url: test.url });
+        testSteps.push({ key: `${program.id}:ucatuk-sit`, label: 'Sit UCAT (UK) before mid September', detail: 'Sitting in July or August gives you your score before you choose schools.', when: byId.get('ucatuk-close'), url: test.url });
+      } else if (t === 'gamsat-uk') {
+        testSteps.push({ key: `${program.id}:gamsatuk`, label: `Sit GAMSAT (March or September ${applyYear}, or the year before)`, when: byId.get('gamsatuk-reg'), url: test.url });
       } else if (t === 'casper') {
         testSteps.push({ key: `${program.id}:casper`, label: `Book Casper for ${school.short} (${applyYear})`, detail: 'Test dates are set per program on the Acuity site.', url: test.url });
       }

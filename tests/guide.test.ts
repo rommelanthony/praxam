@@ -33,6 +33,9 @@ test('apply year depends on timing', () => {
   assert.equal(applyYearFor(ucatSchool, 2027), 2027);
   assert.equal(applyYearFor(otago, 2027), 2028);
   assert.equal(applyYearFor(grad, 2027), 2030);
+  // UK: Year 13 ends in summer, so UCAS goes in the October before.
+  assert.equal(applyYearFor(ucatSchool, 2027, 'UK'), 2026);
+  assert.equal(applyYearFor(grad, 2027, 'UK'), 2029);
 });
 
 test('dates from the checked cycle are exact; shifted ones are estimates', () => {
@@ -83,4 +86,17 @@ test('next deadline projects forward once the checked date has passed', async ()
   assert.equal(d.estimated, true);
   const early = nextDeadline(unsw, new Date('2026-08-01'))!;
   assert.equal(early.label, '30 Sep 2026');
+});
+
+test('UK plan: UCAS in the October before Year 13 ends, UCAT (UK) that summer', () => {
+  const plan = buildPlan(['edinburgh-a100'], 2027, new Date('2026-06-01'));
+  const p = plan.programs[0];
+  assert.equal(p.applyYear, 2026);
+  assert.equal(p.startYear, 2027);
+  const ucas = plan.timeline.find((t) => t.key.includes('ucas-deadline'));
+  assert.ok(ucas, 'has the UCAS deadline');
+  assert.equal(ucas!.when.year, 2026);
+  assert.equal(ucas!.when.month, 10);
+  assert.ok(plan.portals.some((x) => x.id === 'ucas'));
+  assert.ok(plan.tests.some((t) => t.test.id === 'ucat-uk'));
 });

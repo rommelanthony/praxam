@@ -8,6 +8,7 @@ export const LAST_REVIEWED = '2026-12-13';
 export const COUNTRIES = [
   { code: 'AU', name: 'Australia' },
   { code: 'NZ', name: 'New Zealand' },
+  { code: 'UK', name: 'United Kingdom' },
 ] as const;
 
 export const REGIONS: Region[] = [
@@ -22,6 +23,14 @@ export const REGIONS: Region[] = [
   { code: 'AKL', name: 'Auckland', country: 'NZ' },
   { code: 'WKO', name: 'Waikato', country: 'NZ' },
   { code: 'OTA', name: 'Otago', country: 'NZ' },
+  { code: 'LDN', name: 'London', country: 'UK' },
+  { code: 'SEE', name: 'South East and East of England', country: 'UK' },
+  { code: 'SWE', name: 'South West England', country: 'UK' },
+  { code: 'MID', name: 'Midlands', country: 'UK' },
+  { code: 'NTH', name: 'North of England', country: 'UK' },
+  { code: 'SCO', name: 'Scotland', country: 'UK' },
+  { code: 'WAL', name: 'Wales', country: 'UK' },
+  { code: 'NIR', name: 'Northern Ireland', country: 'UK' },
 ];
 
 export const PORTALS: Record<PortalId, Portal> = {
@@ -43,6 +52,8 @@ export const PORTALS: Record<PortalId, Portal> = {
   waikato: { id: 'waikato', name: 'Waikato application', url: 'https://www.waikato.ac.nz/about/faculties-schools/health/nzgsm/admission/', what: 'Apply directly to Waikato for the Doctor of Medicine.' },
   'monash-grad': { id: 'monash-grad', name: 'Monash graduate entry', url: 'https://www.monash.edu/medicine/medical-school/graduate-entry/domestic/entry-requirements', what: 'Monash graduate-entry application (see Monash for the route).' },
   flinders: { id: 'flinders', name: 'Flinders direct', url: 'https://www.flinders.edu.au/study/medicine/medical-pathways', what: 'Some Flinders pathways apply directly to the university.' },
+  ucas: { id: 'ucas', name: 'UCAS (UK)', url: 'https://www.ucas.com', what: 'All UK medicine applications. Up to 4 medicine choices (plus 1 other course), one personal statement, a reference and predicted grades. Deadline 15 October.' },
+  buckingham: { id: 'buckingham', name: 'Buckingham direct', url: 'https://www.buckingham.ac.uk/courses/undergraduate/mb-chb-medicine-4.5-year-degree', what: 'Buckingham (private, January start) also takes direct applications outside UCAS.' },
 };
 
 const UCAT_SRC = [
@@ -95,6 +106,49 @@ export const TESTS: Record<TestInfo['id'], TestInfo> = {
     ],
     lastChecked: '2026-12-13',
   },
+  'ucat-uk': {
+    id: 'ucat-uk',
+    name: 'UCAT (UK)',
+    what: 'The UK version of UCAT: Verbal Reasoning, Decision Making, Quantitative Reasoning and Situational Judgement, sat in summer before you apply. Used by most UK medical schools. Same test as UCAT ANZ, different dates and fees.',
+    fees: ['£70 in the UK', '£115 outside the UK', 'Bursary (fee waived) for eligible UK students, apply by late September'],
+    cycle: 2026,
+    keyDates: [
+      { id: 'ucatuk-reg', label: 'UCAT (UK) registration opens', month: 5, day: 20, yearOffset: 0, kind: 'test' },
+      { id: 'ucatuk-book', label: 'UCAT (UK) booking opens', month: 6, day: 23, yearOffset: 0, kind: 'test' },
+      { id: 'ucatuk-start', label: 'UCAT (UK) testing starts (runs to late September)', month: 7, day: 13, yearOffset: 0, kind: 'test' },
+      { id: 'ucatuk-access', label: 'UCAT (UK) access arrangements deadline', month: 9, day: 10, yearOffset: 0, kind: 'test' },
+      { id: 'ucatuk-close', label: 'UCAT (UK) booking deadline', month: 9, day: 16, yearOffset: 0, kind: 'test' },
+      { id: 'ucatuk-last', label: 'UCAT (UK) last test day and bursary deadline', month: 9, day: 24, yearOffset: 0, kind: 'test' },
+    ],
+    validity: 'Only valid for the year you sit it.',
+    url: 'https://www.ucat.ac.uk',
+    sources: [
+      { label: 'UCAT: test cycle dates', url: 'https://www.ucat.ac.uk/about-ucat/ucat-test-cycle/' },
+      { label: 'UCAT FAQs (fees)', url: 'https://www.ucat.ac.uk/FAQs' },
+    ],
+    lastChecked: '2026-12-13',
+    track: 'ucat',
+  },
+  'gamsat-uk': {
+    id: 'gamsat-uk',
+    name: 'GAMSAT (UK)',
+    what: 'The graduate-entry test, sat in March or September. Used by several UK graduate-entry courses (e.g. City St George\'s, Liverpool, Ulster, ScotGEM, Surrey) and by some for non-standard applicants.',
+    fees: ['£303 registration (UK)'],
+    cycle: 2027,
+    keyDates: [
+      { id: 'gamsatuk-reg', label: 'GAMSAT March registrations close (10am GMT)', month: 1, day: 25, yearOffset: 0, kind: 'test' },
+      { id: 'gamsatuk-mar', label: 'GAMSAT March sitting', month: 3, yearOffset: 0, kind: 'test', approx: true },
+      { id: 'gamsatuk-sepreg', label: 'GAMSAT September registrations open', month: 5, yearOffset: 0, kind: 'test', approx: true },
+      { id: 'gamsatuk-sep', label: 'GAMSAT September sitting', month: 9, yearOffset: 0, kind: 'test', approx: true },
+    ],
+    validity: 'UK schools accept results from the last two years of sittings (e.g. 2026 and 2027 for 2028 entry). Check each school.',
+    url: 'https://gamsat.acer.org/university-admission-uk',
+    sources: [
+      { label: 'ACER: GAMSAT for UK admission', url: 'https://gamsat.acer.org/university-admission-uk' },
+      { label: 'ACER: registration and fees', url: 'https://gamsat.acer.org/registration' },
+    ],
+    lastChecked: '2026-12-13',
+  },
   casper: {
     id: 'casper',
     name: 'Casper',
@@ -121,6 +175,37 @@ export const GEMSAS_DATES = {
   ],
   source: { label: 'GEMSAS: how to apply', url: 'https://gemsas.edu.au/applying' },
 };
+
+/** UCAS: one application for every UK medical school. Cycle = year you apply (for entry next September). */
+export const UCAS_MED = {
+  cycle: 2026,
+  fee: 'UCAS application fee £34.50 (2027 cycle)',
+  keyDates: [
+    { id: 'ucas-deadline', label: 'UCAS deadline for medicine (6pm UK time)', month: 10, day: 15, yearOffset: 0, kind: 'apply' as const },
+    { id: 'ucas-interviews', label: 'Medicine interviews (most between November and March)', month: 12, yearOffset: 0, kind: 'interview' as const, approx: true },
+    { id: 'ucas-offers', label: 'Most medicine offers made', month: 3, yearOffset: 1, kind: 'offer' as const, approx: true },
+    { id: 'ucas-results', label: 'Exam results: offers confirmed', month: 8, yearOffset: 1, kind: 'offer' as const, approx: true },
+    { id: 'ucas-start', label: 'Course starts', month: 9, yearOffset: 1, kind: 'start' as const, approx: true },
+  ],
+  sources: [
+    { label: 'UCAS: 2027 medicine deadline', url: 'https://www.ucas.com/events/2027-entry-deadline-for-the-universities-of-oxford-and-cambridge-and-most-courses-in-medicine-475536' },
+    { label: 'UCAS: 2027 application fee', url: 'https://www.ucas.com/faqs/what-is-the-application-fee-for-the-2027-cycle' },
+  ],
+};
+
+export const UK_FEES = {
+  england: 'Home (UK) fee £10,050 a year in 2027/28 (England maximum). NHS Bursary usually covers tuition from year 5 for eligible home students.',
+  scotland: 'Scottish students: £1,820 a year, usually paid by SAAS. Rest of UK: £10,050 a year (2027/28).',
+  wales: 'Home fee set by the Welsh Government (check the university\'s fees page).',
+  ni: 'Home fee for Northern Ireland students set by the NI Executive; rest of UK students pay more (check the university\'s fees page).',
+  intl: 'International fees are much higher, typically £45,000 to £60,000 a year.',
+  sources: [
+    { label: 'GOV.UK: tuition fee limits 2026/27 and 2027/28', url: 'https://www.gov.uk/government/publications/tuition-fees-and-student-support-2026-to-2027-academic-year/changes-to-tuition-fees-2026-to-2027-academic-year-and-2027-to-2028-academic-year' },
+    { label: 'Edinburgh: medicine fees 2027/28', url: 'https://registryservices.ed.ac.uk/tuition-fees/find/undergraduate/2027-2028/medicine' },
+  ],
+};
+
+export const MSC_SOURCE = { label: 'Medical Schools Council: course entry requirements (2027 entry)', url: 'https://www.medschools.ac.uk/for-students/applying-to-medical-school/entry-requirements/' };
 
 // ---- Grade equivalents ------------------------------------------------------
 // Rough guides only. Each university converts qualifications its own way.

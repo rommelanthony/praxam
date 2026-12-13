@@ -102,7 +102,7 @@ export default async function PlanSummaryPage({ searchParams }: { searchParams: 
         <h2 className="font-semibold text-navy text-[1.15rem] mt-10 mb-2">How you can help</h2>
         <ul className="list-disc pl-5 space-y-1 text-[14.5px] text-ink-soft max-w-3xl">
           <li>Put the test registration and application deadlines in the family calendar. Late fees and missed deadlines are the most common avoidable problem.</li>
-          <li>Budget for test fees and application fees early (UCAT ANZ is A$335, GAMSAT A$582, GEMSAS A$275).</li>
+          <li>Budget for test fees and application fees early (for example UCAT ANZ A$335, GAMSAT A$582, UCAT UK £70, UCAS £34.50).</li>
           <li>Help collect documents ahead of time: ID, proof of citizenship and, for rural pathways, proof of every address lived at.</li>
           <li>Practise interview questions together. Ask &quot;why medicine?&quot; and follow up with &quot;tell me about a time…&quot;.</li>
         </ul>

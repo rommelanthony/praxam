@@ -1,10 +1,12 @@
-// Medicine Entry Guide data: Australian and New Zealand medical schools.
+// Medicine Entry Guide data: Australian and New Zealand medical schools
+// (UK schools live in schools-uk.ts and are appended to SCHOOLS).
 // Researched from official university, admissions-centre and test-body pages.
 // HOW TO UPDATE: edit the program, bump its lastChecked, keep a source for every
 // number. Dates are for the `cycle` year (the year the student applies); the
 // planner shifts them to later years and labels them as estimates.
 import type { Program, School, Step } from './types';
 import { CSP_MEDICINE_2027, GEMSAS_DATES } from './shared';
+import { UK_SCHOOLS } from './schools-uk';
 
 const CHECKED = '2026-12-13';
 
@@ -36,7 +38,7 @@ function gemsasMd(p: Partial<Program> & Pick<Program, 'id' | 'interview' | 'sour
   } as Program;
 }
 
-export const SCHOOLS: School[] = [
+const AUNZ_SCHOOLS: School[] = [
   // ───────────────────────────── NSW ─────────────────────────────
   {
     id: 'unsw', name: 'UNSW Sydney', short: 'UNSW', country: 'AU', region: 'NSW', city: 'Sydney (Kensington)',
@@ -967,6 +969,8 @@ export const SCHOOLS: School[] = [
     ],
   },
 ];
+
+export const SCHOOLS: School[] = [...AUNZ_SCHOOLS, ...UK_SCHOOLS];
 
 // ---- Lookups ------------------------------------------------------------------
 
