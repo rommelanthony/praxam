@@ -3,9 +3,10 @@
 // edit goes through a PR review. Safe to import from client and server.
 import nz from './data/nz.json';
 import au from './data/au.json';
+import uk from './data/uk.json';
 import type { Guide } from './frameworks';
 
-export type Edition = 'nz' | 'au';
+export type Edition = 'nz' | 'au' | 'uk';
 export type AttributeKey = 'comm' | 'equity' | 'ethics' | 'critical' | 'cultural' | 'team' | 'resilience' | 'flex';
 
 export type Attribute = {
@@ -58,11 +59,12 @@ export type Preset = {
   mode: 'domains' | 'random';
 };
 
-const BANKS: Record<Edition, Bank> = { nz: nz as Bank, au: au as Bank };
+const BANKS: Record<Edition, Bank> = { nz: nz as Bank, au: au as Bank, uk: uk as Bank };
 
 export const EDITIONS: Record<Edition, { label: string; short: string }> = {
   nz: { label: 'New Zealand (Auckland format)', short: 'NZ' },
   au: { label: 'Australia', short: 'AU' },
+  uk: { label: 'United Kingdom (MMI and panel)', short: 'UK' },
 };
 
 export const PRESETS: Record<Edition, Preset[]> = {
@@ -74,10 +76,16 @@ export const PRESETS: Record<Edition, Preset[]> = {
     { key: 'circuit', label: 'Practice circuit', description: '7 stations, one per area. 30 s prep, 3 min answer.', stations: 7, prepS: 30, responseS: 180, transitionS: 10, mode: 'domains' },
     { key: 'melbourne', label: 'Melbourne MD format', description: '8 mixed stations. 30 s prep, 1 min answer.', stations: 8, prepS: 30, responseS: 60, transitionS: 10, mode: 'random' },
   ],
+  // UK MMIs vary by school (commonly 5–10 stations of 5–7 min); panel interviews are
+  // 15–30 min of questions with no prep. These are practice formats, not a copy of any school's.
+  uk: [
+    { key: 'uk-mmi', label: 'UK MMI circuit', description: '7 stations, one per area. 1 min to read, 5 min answer.', stations: 7, prepS: 60, responseS: 300, transitionS: 15, mode: 'domains' },
+    { key: 'uk-panel', label: 'Panel interview', description: '6 mixed questions, back to back. 10 s to gather your thoughts, 3 min answer.', stations: 6, prepS: 10, responseS: 180, transitionS: 5, mode: 'random' },
+  ],
 };
 
 export function isEdition(x: unknown): x is Edition {
-  return x === 'nz' || x === 'au';
+  return x === 'nz' || x === 'au' || x === 'uk';
 }
 
 /**

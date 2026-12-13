@@ -37,7 +37,7 @@ export type ResultItem = {
 
 type Props = {
   attemptId: string;
-  edition: 'nz' | 'au';
+  edition: 'nz' | 'au' | 'uk';
   kind: 'mock' | 'single';
   expected: number;
   startedAt: string;

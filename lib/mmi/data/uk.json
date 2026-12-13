@@ -1,0 +1,3091 @@
+{
+  "edition": "uk",
+  "place": "the United Kingdom",
+  "lang": "en-GB",
+  "attributes": {
+    "comm": {
+      "label": "Communication",
+      "description": "speaks clearly and fluently at a steady pace, with confidence and good structure",
+      "levels": {
+        "1": "Hard to follow: disorganised, very short or rambling, little sense of the listener.",
+        "3": "Clear enough with some structure; mostly relevant; uses a reasonable share of the time.",
+        "5": "Clear, well organised and engaging from start to finish; signposts points, adapts language to the listener and finishes on time."
+      }
+    },
+    "equity": {
+      "label": "Equity and social justice",
+      "description": "aware of fairness and health inequalities in the UK; can explain how deprivation, discrimination and access create and maintain unequal outcomes",
+      "levels": {
+        "1": "Does not notice unfairness, or blames individuals for structural problems.",
+        "3": "Recognises that some groups are affected more and names one or two causes.",
+        "5": "Explains several structural causes (discrimination, social determinants, access), who is affected and why, and suggests fair, practical responses."
+      }
+    },
+    "ethics": {
+      "label": "Ethical reasoning",
+      "description": "sees more than one side of an issue and applies ethical principles with integrity to reach a fair, reasoned position",
+      "levels": {
+        "1": "Gives a one-sided or unreasoned view; misses the dilemma.",
+        "3": "Identifies the main dilemma and considers more than one side.",
+        "5": "Weighs competing principles and stakeholders fairly, reaches a reasoned position and acknowledges its limits."
+      }
+    },
+    "critical": {
+      "label": "Critical thinking",
+      "description": "identifies the real issue, analyses it, draws logical unbiased conclusions and builds a structured, persuasive argument",
+      "levels": {
+        "1": "Restates the question or makes assertions without reasons.",
+        "3": "Identifies the main issue and gives some reasons and examples.",
+        "5": "Analyses the issue in depth, weighs evidence and trade-offs, and builds a logical, persuasive argument."
+      }
+    },
+    "cultural": {
+      "label": "Respect, dignity and diversity",
+      "description": "treats everyone with respect and dignity, recognises how their own background shapes their view, and adapts to people's culture, beliefs and needs (NHS values: respect and dignity; everyone counts)",
+      "levels": {
+        "1": "Little awareness of others' perspectives or of their own assumptions; may stereotype or judge.",
+        "3": "Respectful and shows some awareness that background and beliefs shape views.",
+        "5": "Shows genuine respect and curiosity, reflects honestly on their own assumptions, and links this to dignified, fair care."
+      }
+    },
+    "team": {
+      "label": "Teamwork and leadership",
+      "description": "draws on real experience of diverse teams: taking initiative, building trust, handling conflict, shared accountability",
+      "levels": {
+        "1": "No concrete example, or describes teamwork only in general terms.",
+        "3": "Gives a relevant example with a clear role and some reflection.",
+        "5": "Gives a specific example showing initiative, trust-building, handling conflict and shared accountability, with clear lessons learned."
+      }
+    },
+    "resilience": {
+      "label": "Resilience and motivation",
+      "description": "handles setbacks constructively, shows realistic motivation for a health career, a growth mindset and deliberate self-care",
+      "levels": {
+        "1": "Little evidence of coping or motivation; vague or unrealistic.",
+        "3": "Describes a real challenge and reasonable coping or motivation.",
+        "5": "Shows realistic understanding of challenges, specific coping and self-care strategies already used, growth from setbacks and well-grounded motivation."
+      }
+    },
+    "flex": {
+      "label": "Flexible problem solving",
+      "description": "thinks fluently, combines ideas in new ways and suggests creative, practical solutions",
+      "levels": {
+        "1": "No solutions, or only one obvious idea.",
+        "3": "Offers a few sensible ideas.",
+        "5": "Generates several creative, practical ideas, adapts when considering new angles and is open to changing their mind."
+      }
+    }
+  },
+  "domains": [
+    "Motivation and insight",
+    "Ethics and law",
+    "NHS and healthcare issues",
+    "Health inequalities",
+    "Teamwork and experience",
+    "Communication and role play",
+    "Values and professionalism",
+    "Situational"
+  ],
+  "anchors": {
+    "Motivation and insight": [
+      "resilience",
+      "comm"
+    ],
+    "Ethics and law": [
+      "ethics"
+    ],
+    "NHS and healthcare issues": [
+      "critical",
+      "flex"
+    ],
+    "Health inequalities": [
+      "equity"
+    ],
+    "Teamwork and experience": [
+      "team"
+    ],
+    "Communication and role play": [
+      "comm"
+    ],
+    "Values and professionalism": [
+      "cultural"
+    ]
+  },
+  "stations": [
+    {
+      "id": "uk-why-not-pa",
+      "style": "core",
+      "domain": "Motivation and insight",
+      "attributes": [
+        "resilience",
+        "comm",
+        "critical"
+      ],
+      "title": "Why a doctor, and not another role?",
+      "scenario": "Patients in the NHS are now cared for by many professionals: nurses, pharmacists, paramedics, physician associates and doctors. Several of these roles diagnose, prescribe or treat.",
+      "question": "Why do you want to be a doctor rather than one of these other health professionals?",
+      "keyPoints": [
+        "Honest, specific motivation rather than \"I want to help people\"",
+        "Shows real knowledge of what other roles do and respects them",
+        "Identifies what is distinctive about a doctor: overall responsibility, diagnosis under uncertainty, breadth of training, leadership of care",
+        "Draws on tested experience (work experience, volunteering, conversations with staff)",
+        "Realistic about the downsides: length of training, rotas, pressure",
+        "Clear and well structured"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "career",
+        "whatItTests": "Whether your motivation is genuine, tested against reality and specific to medicine, while showing respect for other professions. Marked on motivation, communication and critical thinking.",
+        "goodLooksLike": [
+          {
+            "point": "Gives a specific, personal reason in the first sentence, not a cliché.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Shows accurate knowledge of what nurses, pharmacists or physician associates do, without putting them down.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Names what is distinctive about a doctor: taking overall responsibility for diagnosis and management when things are uncertain.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Backs it with something seen or done: a placement, volunteering, or a conversation with a doctor.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Acknowledges the hard parts of the job and how they would cope.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Answers in a clear order and finishes on time.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "“I want to help people and I love science.”",
+          "competent": "Gives reasons and an example, but they would fit nursing just as well.",
+          "strong": "Is specific about the doctor’s role, shows respect for other roles, backs it with experience and is honest about the costs."
+        },
+        "steps": [
+          {
+            "key": "honest",
+            "say": "I want the responsibility of working out what is wrong when it isn’t obvious, and being accountable for the plan."
+          },
+          {
+            "key": "tested",
+            "say": "Volunteering on a ward and a day with a GP: what I saw the doctor actually do."
+          },
+          {
+            "key": "reality",
+            "say": "Long training, nights and weekends, uncertainty, being the one who makes the final call."
+          },
+          {
+            "key": "support",
+            "say": "Habits and people that keep me well; asking for help early."
+          },
+          {
+            "key": "forward",
+            "say": "The kind of doctor I want to be: one who works well with the whole team."
+          }
+        ],
+        "modelAnswer": "I want to be a doctor because I’m drawn to the part of care where someone has to pull everything together, work out what is going on when it isn’t obvious, and take responsibility for the plan.\n\nI should say I have a lot of respect for the other roles. When I volunteered on an elderly care ward, the nurses knew the patients far better than anyone, and the pharmacist caught a medication problem that had been missed. So it isn’t that doctors are more important. It’s that the role is different.\n\nWhat I noticed on that ward, and on a day with a GP, was that the doctor was the one holding the uncertainty. The GP saw a man with tiredness and weight loss, and had to decide what to test, what to rule out, and how to explain it without frightening him. That mix of science, judgement and talking to people is what I want to do every day.\n\nI’m also realistic. It’s a long training, the rotas are hard, and sometimes you make decisions with incomplete information and get it wrong. I’ve talked to a junior doctor about this, and what struck me was how much she relied on her team and on asking for help early. I already find that I cope better when I plan ahead and talk things through, and I’d want to keep doing that.\n\nSo, in short, I want the responsibility of diagnosis and decision-making, inside a team I respect.",
+        "modelNotes": [
+          {
+            "step": "honest",
+            "why": "Opens with a specific reason, not a cliché."
+          },
+          {
+            "step": "tested",
+            "why": "Uses real observations to show what a doctor does differently."
+          },
+          {
+            "step": "reality",
+            "why": "Names the hard parts and a coping strategy."
+          }
+        ],
+        "pitfalls": [
+          "Saying doctors are “higher” than nurses or PAs.",
+          "“I want to help people” with nothing specific.",
+          "Reasons that apply equally to any health job.",
+          "Reciting facts about training with no personal link."
+        ],
+        "followUps": [
+          "What would you do if you didn’t get into medicine?",
+          "What do you think a physician associate can’t do that a doctor can?",
+          "What has put you off medicine at any point?"
+        ],
+        "practice": [
+          {
+            "prompt": "Why not nursing?",
+            "twist": "Same idea, one comparison."
+          },
+          {
+            "prompt": "Why medicine and not biomedical research?",
+            "twist": "Lab vs patient."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The independent Leng review (2025) recommended renaming physician associates “physician assistants” and set out limits on their scope.",
+            "source": "BMA summary of the Leng review, bma.org.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-why-this-school",
+      "style": "core",
+      "domain": "Motivation and insight",
+      "attributes": [
+        "resilience",
+        "comm",
+        "flex"
+      ],
+      "title": "Why this medical school?",
+      "scenario": "UK medical schools teach in different ways: some use problem-based learning, some integrate patient contact from year one, some are traditional with pre-clinical years first, and some offer an intercalated degree.",
+      "question": "Why have you applied to this medical school, and how would its course suit the way you learn?",
+      "keyPoints": [
+        "Knows the school’s actual course structure and teaching style",
+        "Links features to how they learn, with an example",
+        "Mentions something beyond league tables: patient contact, community placements, the local population",
+        "Shows they have researched it (open day, website, students)",
+        "Avoids flattery and generic answers",
+        "Clear structure"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "career",
+        "whatItTests": "Whether you have chosen the school for real reasons that fit how you learn, not because of rankings or location alone. Marked on motivation, communication and adaptability.",
+        "goodLooksLike": [
+          {
+            "point": "Names two or three specific features of this school’s course.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Links each feature to how they learn best, with a real example.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Mentions the local population or placements and why that interests them.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Shows how they found out: open day, talking to students, the course handbook.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Is honest about a challenge in that style of learning and how they’d handle it.",
+            "attribute": "flex"
+          }
+        ],
+        "levels": {
+          "developing": "“It’s a great university with a good reputation.”",
+          "competent": "Names the teaching style but links it to themselves only loosely.",
+          "strong": "Specific features, linked to their own learning with evidence, plus the local population and a realistic challenge."
+        },
+        "steps": [
+          {
+            "key": "honest",
+            "say": "Two concrete reasons, in one sentence."
+          },
+          {
+            "key": "tested",
+            "say": "Open day, a student’s description, how I learnt in a project or the EPQ."
+          },
+          {
+            "key": "reality",
+            "say": "What would be hard in this style for me."
+          },
+          {
+            "key": "support",
+            "say": "How I’d adapt: study groups, asking tutors."
+          },
+          {
+            "key": "forward",
+            "say": "What it would help me become."
+          }
+        ],
+        "modelAnswer": "There are two main reasons. The first is the teaching style. You use problem-based learning, with small groups working through cases. I learn best when I have to explain something to other people. In my Extended Project I had to teach my group about antibiotic resistance, and I understood it far better than when I’d just read about it.\n\nThe second is early patient contact. At the open day a second-year student told me she’d been in a GP practice in her first term. I like that, because it keeps the science linked to real people and I think I’d stay more motivated.\n\nI’m also interested in the local population. The region has a mix of cities and coastal towns with high deprivation, and I’d like to train where I’d see the health inequalities I’ve been reading about, not only in textbooks.\n\nTo be honest, PBL would stretch me. I like structure, and self-directed learning means deciding for myself what is enough. I’d manage that by planning my week and using the study group well, and by asking a tutor early if I felt lost.\n\nSo for me it’s the learning style, the early contact with patients, and the community the school serves.",
+        "modelNotes": [
+          {
+            "step": "honest",
+            "why": "Opens with two concrete reasons."
+          },
+          {
+            "step": "tested",
+            "why": "Uses a real example of how they learn."
+          },
+          {
+            "step": "reality",
+            "why": "Admits a challenge, which makes it believable."
+          }
+        ],
+        "pitfalls": [
+          "Only mentioning rankings, the city or nightlife.",
+          "Getting the course structure wrong.",
+          "Flattery with no detail."
+        ],
+        "followUps": [
+          "What would you do if PBL didn’t suit you?",
+          "Would you intercalate, and in what?",
+          "What do you know about the health needs of this area?"
+        ],
+        "practice": [
+          {
+            "prompt": "Why a traditional course rather than PBL?",
+            "twist": "Opposite style."
+          },
+          {
+            "prompt": "Why a graduate-entry course?",
+            "twist": "Graduate route."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-good-doctor-gmp",
+      "style": "core",
+      "domain": "Motivation and insight",
+      "attributes": [
+        "resilience",
+        "comm",
+        "ethics"
+      ],
+      "title": "What makes a good doctor?",
+      "scenario": "The General Medical Council’s Good medical practice (2024) sets out what is expected of every doctor in the UK, under four headings: knowledge, skills and development; patients, partnership and communication; colleagues, culture and safety; and trust and professionalism.",
+      "question": "Which of these do you think is hardest for a new doctor, and which of your own qualities would help?",
+      "keyPoints": [
+        "Knows Good medical practice and its four areas",
+        "Picks one, explains why it is hard for a new doctor with a concrete situation",
+        "Links a real personal quality with evidence",
+        "Honest about a weakness",
+        "Connects to patient safety and teamwork",
+        "Clear, reasoned answer"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "insight",
+        "whatItTests": "Whether you understand the professional standards doctors are held to, can reason about why they are hard in practice, and can reflect honestly on yourself. Marked on motivation, communication and ethical reasoning.",
+        "goodLooksLike": [
+          {
+            "point": "Shows they know Good medical practice is the GMC’s standard for all doctors.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Chooses one area and explains why it is hard with a realistic example.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Names a quality of their own, with a specific example as evidence.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Admits a related weakness and what they are doing about it.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Speaks clearly and in a logical order.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "Lists generic qualities (“caring, hard-working”) without using the framework.",
+          "competent": "Picks an area and a quality, but the example is thin.",
+          "strong": "Uses the framework, gives a realistic example of difficulty, backs a quality with evidence and is honest about a weakness."
+        },
+        "steps": [
+          {
+            "key": "claim",
+            "say": "Colleagues, culture and safety is hardest: speaking up as the most junior person."
+          },
+          {
+            "key": "evidence",
+            "say": "A time I raised a concern in a group even though it was awkward."
+          },
+          {
+            "key": "downside",
+            "say": "I can hold back when I’m unsure if I’m right."
+          },
+          {
+            "key": "managing",
+            "say": "I check facts, then say it early and calmly."
+          },
+          {
+            "key": "link",
+            "say": "Patient safety depends on the junior doctor speaking up."
+          }
+        ],
+        "modelAnswer": "Good medical practice is the GMC’s standard for every doctor, and I think the hardest area for a new doctor is colleagues, culture and safety, especially speaking up.\n\nAs a new doctor you’re the most junior person on the team. If you notice something that worries you, say a drug dose that looks wrong or a senior who seems exhausted, it’s hard to raise it. You might think you’ve misunderstood, or worry about how it will look. But a lot of patient safety failures happen because someone noticed and didn’t say.\n\nThe quality I think helps me is that I will raise a problem when it matters. In my volunteering at a lunch club, I noticed one of the older members kept leaving without eating, and that she seemed confused. I wasn’t sure it was my place, but I told the coordinator, who called her daughter, and it turned out she had an infection.\n\nThe honest weakness is that I can hesitate when I’m not sure I’m right. What I do now is quickly check the facts, then say it early and calmly, as a question rather than an accusation. I think that’s a habit I’d need as a doctor too.\n\nSo for me, speaking up is the hardest standard, and the one I most want to build on.",
+        "modelNotes": [
+          {
+            "step": "claim",
+            "why": "Uses the GMC framework accurately."
+          },
+          {
+            "step": "evidence",
+            "why": "Concrete example, not a list of adjectives."
+          },
+          {
+            "step": "managing",
+            "why": "Shows the weakness is being worked on."
+          }
+        ],
+        "pitfalls": [
+          "Listing qualities with no evidence.",
+          "Choosing an area but not saying why it is hard.",
+          "Pretending to have no weaknesses."
+        ],
+        "followUps": [
+          "What would you do if a consultant dismissed your concern?",
+          "What does “duty of candour” mean?",
+          "How do doctors keep their knowledge up to date?"
+        ],
+        "practice": [
+          {
+            "prompt": "Which NHS value matters most to you?",
+            "twist": "NHS Constitution instead of GMC."
+          },
+          {
+            "prompt": "What is professionalism?",
+            "twist": "Define it, then example."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "Good medical practice (in effect from 30 January 2024) has four domains: knowledge, skills and development; patients, partnership and communication; colleagues, culture and safety; trust and professionalism.",
+            "source": "GMC, gmc-uk.org/professional-standards",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-gillick",
+      "style": "core",
+      "domain": "Ethics and law",
+      "attributes": [
+        "ethics",
+        "critical",
+        "comm"
+      ],
+      "title": "A 15-year-old and contraception",
+      "scenario": "A 15-year-old girl comes alone to her GP asking for the contraceptive pill. She has a boyfriend of the same age and asks the GP not to tell her parents.",
+      "question": "What should the GP consider, and what should they do?",
+      "keyPoints": [
+        "Knows under-16s can consent if they are competent (Gillick competence) and the Fraser guidelines for contraception",
+        "Respects confidentiality while explaining its limits (risk of serious harm, safeguarding)",
+        "Encourages, but does not force, involving a parent or trusted adult",
+        "Considers safeguarding: age of partner, coercion, exploitation",
+        "Gives sexual health advice: condoms, STIs",
+        "Reaches a clear, reasoned decision"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you can balance a young person’s right to confidential care with the duty to protect them, using the UK legal framework. Marked on ethical reasoning, critical thinking and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Frames the tension: autonomy and confidentiality versus protection from harm.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Knows that a competent under-16 can consent (Gillick) and that the Fraser guidelines apply to contraception.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Asks the safeguarding questions: partner’s age, pressure, exploitation.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Encourages involving a parent or trusted adult without making it a condition.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Explains the limits of confidentiality honestly to her.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Lands on a clear decision with safety-netting.",
+            "attribute": "ethics"
+          }
+        ],
+        "levels": {
+          "developing": "“She’s under 16, so the GP must tell her parents.”",
+          "competent": "Mentions Gillick and confidentiality but skips safeguarding.",
+          "strong": "Uses Gillick and Fraser correctly, checks for harm, keeps confidence within honest limits and safety-nets."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Her right to confidential care versus protecting a minor."
+          },
+          {
+            "key": "facts",
+            "say": "Does she understand the advice? Partner’s age? Any pressure or exploitation?"
+          },
+          {
+            "key": "people",
+            "say": "Her, her partner, her parents, the GP."
+          },
+          {
+            "key": "options",
+            "say": "Refuse; tell parents; prescribe confidentially with safeguards."
+          },
+          {
+            "key": "weigh",
+            "say": "Gillick competence and Fraser guidelines; risk if she is turned away."
+          },
+          {
+            "key": "decide",
+            "say": "If competent and no safeguarding concern, prescribe and keep confidence."
+          },
+          {
+            "key": "safeguard",
+            "say": "Encourage a trusted adult, condoms and STI advice, follow-up, escalate if harm."
+          }
+        ],
+        "modelAnswer": "The tension here is between her right to confidential care and the GP’s duty to protect a young person.\n\nIn the UK, a young person under 16 can consent to treatment if they understand it fully. That’s Gillick competence. For contraception specifically, the Fraser guidelines say the doctor can prescribe if she understands the advice, can’t be persuaded to tell her parents, is likely to have sex anyway, her health would suffer without contraception, and it’s in her best interests.\n\nBefore deciding, I’d want to know more. Is her boyfriend really the same age? Is she under any pressure? Are there signs of exploitation or abuse? If there were, that would change things, and the GP would need to follow safeguarding procedures, ideally telling her first.\n\nIf there are no concerns, I think the right thing is to prescribe and keep her confidence. If the GP refuses or insists on telling her parents, she may still have sex, just without protection, and she may not come back to a doctor at all.\n\nThe GP should still encourage her to talk to a parent or another trusted adult, without making it a condition. They should also talk about condoms and sexually transmitted infections, and be honest that confidentiality has limits: if she were at risk of serious harm, they would have to share information.\n\nSo my answer is to assess her competence and any risk, then prescribe confidentially with good advice and follow-up.",
+        "modelNotes": [
+          {
+            "step": "weigh",
+            "why": "Names Gillick and Fraser accurately, which is UK-specific depth."
+          },
+          {
+            "step": "facts",
+            "why": "Checks for safeguarding before deciding."
+          },
+          {
+            "step": "safeguard",
+            "why": "Is honest about the limits of confidentiality."
+          }
+        ],
+        "pitfalls": [
+          "Saying the GP must tell her parents.",
+          "Prescribing without any safeguarding questions.",
+          "Confusing Gillick competence with the Fraser guidelines.",
+          "Lecturing her about having sex."
+        ],
+        "followUps": [
+          "What if her boyfriend was 19?",
+          "What if she was 12?",
+          "What would you say if her mother rang the practice asking why she was there?"
+        ],
+        "practice": [
+          {
+            "prompt": "A 14-year-old wants to refuse a vaccine her parents want.",
+            "twist": "Refusal, not consent."
+          },
+          {
+            "prompt": "A 16-year-old asks you not to tell anyone she self-harms.",
+            "twist": "Risk of serious harm."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "Gillick v West Norfolk and Wisbech AHA (1985): under-16s can consent if they have enough understanding and intelligence to understand what is proposed.",
+            "source": "House of Lords judgment; NSPCC Learning summary",
+            "checked": "13 Dec 2026"
+          },
+          {
+            "fact": "The Fraser guidelines set criteria for giving contraceptive advice to under-16s without parental consent.",
+            "source": "NSPCC Learning: Gillick competence and Fraser guidelines",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-capacity-refusal",
+      "style": "core",
+      "domain": "Ethics and law",
+      "attributes": [
+        "ethics",
+        "critical",
+        "cultural"
+      ],
+      "title": "Refusing a blood transfusion",
+      "scenario": "A 34-year-old woman who is a Jehovah’s Witness has lost a lot of blood after an operation. Doctors advise a transfusion. She is alert and says she does not want blood, even if she might die.",
+      "question": "What should the team do?",
+      "keyPoints": [
+        "Presumes capacity and checks it properly (Mental Capacity Act 2005 test in England and Wales)",
+        "Respects a capacitous adult’s refusal, even of life-saving treatment",
+        "Checks the decision is voluntary and informed; speaks with her alone",
+        "Explores alternatives acceptable to her (cell salvage, iron, medicines to reduce bleeding)",
+        "Respects her faith without judging it; recognises own view",
+        "Involves seniors, documents carefully, checks for an advance decision"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you understand that an adult with capacity can refuse treatment even if they may die, and how to make sure the decision is truly hers. Marked on ethical reasoning, critical thinking and cultural respect.",
+        "goodLooksLike": [
+          {
+            "point": "Frames it: her autonomy versus the team’s wish to save her life.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Knows capacity is presumed and is decision-specific, and outlines the test: understand, retain, weigh, communicate.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Checks she is choosing freely, by talking with her alone.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Explores alternatives she might accept.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Respects her faith and acknowledges their own reaction.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Concludes that a capacitous refusal must be respected, with senior support and documentation.",
+            "attribute": "ethics"
+          }
+        ],
+        "levels": {
+          "developing": "“They should give blood to save her life.”",
+          "competent": "Says her wishes must be respected but doesn’t mention capacity or alternatives.",
+          "strong": "Assesses capacity correctly, checks voluntariness, offers alternatives, respects the refusal and involves seniors."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Respect for her choice versus preserving life."
+          },
+          {
+            "key": "facts",
+            "say": "Does she have capacity for this decision? Is it voluntary? Any advance decision?"
+          },
+          {
+            "key": "people",
+            "say": "Her, her family and faith community, the team."
+          },
+          {
+            "key": "options",
+            "say": "Transfuse anyway; accept refusal and stop; accept refusal and use alternatives."
+          },
+          {
+            "key": "weigh",
+            "say": "Mental Capacity Act: presumption of capacity; an unwise decision is not incapacity."
+          },
+          {
+            "key": "decide",
+            "say": "Respect a capacitous refusal."
+          },
+          {
+            "key": "safeguard",
+            "say": "Speak alone, alternatives, senior and hospital liaison support, document, keep checking."
+          }
+        ],
+        "modelAnswer": "This is a conflict between her right to decide what happens to her body and the team’s wish to save her life.\n\nThe starting point in UK law is that adults are presumed to have capacity. Under the Mental Capacity Act, the team would check whether she can understand the information, retain it, weigh it up and communicate a decision. Importantly, making a decision others think is unwise doesn’t mean she lacks capacity.\n\nI’d also want to be sure the choice is really hers. Someone should talk with her alone, so she isn’t under pressure from family or anyone else, and make sure she knows exactly what refusing could mean.\n\nIf she has capacity and the refusal is voluntary, I think it has to be respected, even though that’s very hard for the team. Giving blood against her will would be assault and a serious breach of trust.\n\nThat doesn’t mean doing nothing. Many Jehovah’s Witnesses accept some alternatives, such as cell salvage, iron, or drugs that reduce bleeding, so the team should explore those with her. Hospitals often have liaison contacts who can help.\n\nPersonally, it would be hard to watch someone refuse a treatment I’d accept. But my own values shouldn’t override hers.\n\nSo the team should assess capacity carefully, check it’s voluntary, offer every acceptable alternative, involve senior doctors, and document everything.",
+        "modelNotes": [
+          {
+            "step": "weigh",
+            "why": "Accurate summary of the Mental Capacity Act test."
+          },
+          {
+            "step": "facts",
+            "why": "Talking to her alone checks voluntariness."
+          },
+          {
+            "step": "safeguard",
+            "why": "Alternatives show it isn’t a choice between blood and nothing."
+          }
+        ],
+        "pitfalls": [
+          "Treating an unwise decision as lack of capacity.",
+          "Suggesting the team transfuse “to save her”.",
+          "Judging her religion.",
+          "Forgetting to check for pressure from others."
+        ],
+        "followUps": [
+          "What if she became unconscious and had no advance decision?",
+          "What if the patient were her 10-year-old son?",
+          "What if she seemed confused?"
+        ],
+        "practice": [
+          {
+            "prompt": "A man with capacity refuses amputation of a gangrenous foot.",
+            "twist": "Different reason, same principle."
+          },
+          {
+            "prompt": "A woman in labour refuses a caesarean.",
+            "twist": "Two lives involved."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "Under the Mental Capacity Act 2005 (England and Wales), a person is assumed to have capacity unless shown otherwise, and is not treated as lacking capacity just because they make an unwise decision.",
+            "source": "Mental Capacity Act 2005, section 1; legislation.gov.uk",
+            "checked": "13 Dec 2026"
+          },
+          {
+            "fact": "Scotland uses the Adults with Incapacity (Scotland) Act 2000.",
+            "source": "legislation.gov.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-dvla-epilepsy",
+      "style": "core",
+      "domain": "Ethics and law",
+      "attributes": [
+        "ethics",
+        "critical",
+        "flex"
+      ],
+      "title": "A patient who keeps driving",
+      "scenario": "A 40-year-old delivery driver has had two seizures and is diagnosed with epilepsy. The doctor tells him he must stop driving and inform the DVLA. Two weeks later, the doctor sees him driving his van.",
+      "question": "What should the doctor do?",
+      "keyPoints": [
+        "Recognises confidentiality is important but not absolute",
+        "Knows patients must tell the DVLA, and GMC guidance allows disclosure if they will not",
+        "Tries persuasion first, explores why (job, money, fear)",
+        "Tells the patient before disclosing",
+        "Weighs public safety",
+        "Supportive: income, work adjustments, documentation"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you can weigh patient confidentiality against public safety, using a proportionate, stepwise approach. Marked on ethical reasoning, critical thinking and problem solving.",
+        "goodLooksLike": [
+          {
+            "point": "Frames it: confidentiality and trust versus the risk to the public.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Explores why he is still driving: income, job, denial.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Tries persuasion again and gives him the chance to tell the DVLA himself.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Knows GMC guidance allows disclosure to the DVLA if he won’t stop, after telling him.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Offers practical support for his livelihood.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Documents and seeks advice.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "“Call the police straight away.”",
+          "competent": "Says the DVLA should be told but misses the steps or support.",
+          "strong": "Stepwise: explore, persuade, inform him, disclose to DVLA if needed, support him, document."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Patient confidentiality versus public safety."
+          },
+          {
+            "key": "facts",
+            "say": "Has he told the DVLA? Why is he still driving? Any seizures since?"
+          },
+          {
+            "key": "people",
+            "say": "Him, his family, other road users, his employer."
+          },
+          {
+            "key": "options",
+            "say": "Do nothing; disclose immediately; persuade, then disclose if he refuses."
+          },
+          {
+            "key": "weigh",
+            "say": "Serious risk of harm to others can justify disclosure."
+          },
+          {
+            "key": "decide",
+            "say": "Persuade first; if he keeps driving, tell him and inform the DVLA."
+          },
+          {
+            "key": "safeguard",
+            "say": "Support with work and money; document; seek advice from a defence body."
+          }
+        ],
+        "modelAnswer": "The tension is between keeping a patient’s confidence and protecting other people on the road.\n\nConfidentiality matters, because if people think doctors will report them, they may hide symptoms. But it isn’t absolute. A seizure at the wheel of a van could kill someone.\n\nFirst, I’d want to talk to him. Why is he still driving? I suspect it’s about his job and money, which is a real worry. I’d explain the risk again, clearly and without judging, and remind him it’s his legal duty to tell the DVLA. I’d also explain that his insurance probably isn’t valid.\n\nIf he agrees to stop and tells the DVLA, that’s the best outcome. I’d help him with that, maybe a letter for his employer about other duties, or pointing him to benefits advice.\n\nIf he refuses, or I see him driving again, GMC guidance says the doctor can disclose to the DVLA. I’d tell him before I do it, explain why, and keep to only the information needed.\n\nI’d document every conversation and might get advice from a medical defence organisation or a senior colleague.\n\nSo I’d try persuasion and support first, but if he keeps driving, public safety wins and I’d tell the DVLA, openly.",
+        "modelNotes": [
+          {
+            "step": "facts",
+            "why": "Asks why he is driving before judging."
+          },
+          {
+            "step": "weigh",
+            "why": "Shows confidentiality has limits."
+          },
+          {
+            "step": "safeguard",
+            "why": "Thinks about his job and money too."
+          }
+        ],
+        "pitfalls": [
+          "Reporting immediately with no conversation.",
+          "Doing nothing to protect confidentiality.",
+          "Disclosing to the employer or police without reason.",
+          "Forgetting to tell him before disclosing."
+        ],
+        "followUps": [
+          "What if he was a taxi driver?",
+          "What if he said he’d stop seeing you if you reported him?",
+          "Should doctors have to report this by law?"
+        ],
+        "practice": [
+          {
+            "prompt": "A patient tells you he has HIV and hasn’t told his partner.",
+            "twist": "Different harm, same steps."
+          },
+          {
+            "prompt": "An older driver’s family say she’s getting lost.",
+            "twist": "Capacity and driving."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "GMC confidentiality guidance allows doctors to tell the DVLA if a patient who is not fit to drive continues to drive, and says to inform the patient first where practicable.",
+            "source": "GMC, Confidentiality: patients’ fitness to drive and reporting concerns to the DVLA or DVA",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-waiting-lists",
+      "style": "core",
+      "domain": "NHS and healthcare issues",
+      "attributes": [
+        "critical",
+        "flex",
+        "comm"
+      ],
+      "title": "NHS waiting lists",
+      "scenario": "Millions of people in England are waiting for planned hospital treatment, and many have waited longer than the 18-week target.",
+      "question": "Why are waiting lists so long, and what would you do about them?",
+      "keyPoints": [
+        "Several causes: demand from an ageing population, the pandemic backlog, staff shortages, beds and social care delays, strikes",
+        "Considers both short- and long-term solutions",
+        "Mentions harms: deterioration, pain, mental health, inequity",
+        "Discusses trade-offs: private sector capacity, cost, fairness",
+        "Suggests prevention and community care",
+        "Reasoned position and measures"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "issue",
+        "whatItTests": "Whether you understand the causes of a major NHS problem and can suggest realistic, balanced solutions. Marked on critical thinking, problem solving and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Explains several causes, not just “not enough money”.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Links hospital delays to social care: patients who can’t be discharged.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Describes the harm of waiting, including who is hit hardest.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Offers solutions at different levels and timescales.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Weighs a controversial option, such as using private hospitals.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Says how success would be measured.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "“The government should give the NHS more money.”",
+          "competent": "Lists causes and solutions but doesn’t weigh them.",
+          "strong": "Explains linked causes, weighs options and trade-offs, and ends with clear measures."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Long waits cause pain, worse outcomes and lost work."
+          },
+          {
+            "key": "causes",
+            "say": "Ageing population, pandemic backlog, staff and bed shortages, delayed discharges."
+          },
+          {
+            "key": "sides",
+            "say": "Use private capacity vs strengthen NHS capacity; targets vs clinical priority."
+          },
+          {
+            "key": "position",
+            "say": "Short term: extra capacity and prioritising by need. Long term: workforce, social care, prevention."
+          },
+          {
+            "key": "actions",
+            "say": "Surgical hubs, day surgery, community diagnostics, social care funding."
+          },
+          {
+            "key": "measure",
+            "say": "Waiting times by group, harm while waiting, cancelled operations."
+          }
+        ],
+        "modelAnswer": "Waiting lists matter because a long wait isn’t just inconvenient. People live in pain, lose work, and some conditions get worse.\n\nI think there are several causes that feed into each other. Demand has risen because people are living longer with more long-term conditions. The pandemic created a huge backlog. And there aren’t enough staff or beds. One thing I found interesting is that hospital beds are often filled by people who are well enough to leave but can’t, because there’s no social care package for them. So operations get cancelled for lack of beds.\n\nOn solutions, in the short term the NHS can add capacity: dedicated surgical hubs that aren’t disrupted by emergencies, more day surgery, and community diagnostic centres. Using private hospitals is controversial. It can clear waits faster, but it may draw staff away from the NHS and doesn’t fix the underlying problem.\n\nI’d also prioritise by clinical need rather than strictly by time, so people at risk of getting worse are seen first, while checking that this doesn’t disadvantage some groups.\n\nIn the long term, it’s workforce, social care and prevention. Fewer people needing operations in the first place is the most sustainable answer.\n\nI’d judge success not just by average waits, but by how many people come to harm while waiting, and whether the gap between richer and poorer areas narrows.",
+        "modelNotes": [
+          {
+            "step": "causes",
+            "why": "Links hospitals and social care, which shows real understanding."
+          },
+          {
+            "step": "sides",
+            "why": "Treats private capacity as a genuine trade-off."
+          },
+          {
+            "step": "measure",
+            "why": "Measures harm and equity, not just averages."
+          }
+        ],
+        "pitfalls": [
+          "Blaming one cause only.",
+          "Political point-scoring.",
+          "Solutions with no trade-offs.",
+          "Quoting figures you’re unsure of."
+        ],
+        "followUps": [
+          "Should patients be able to pay to skip the queue?",
+          "Is the 18-week target the right measure?",
+          "How would you fix social care?"
+        ],
+        "practice": [
+          {
+            "prompt": "Why is it hard to get a GP appointment?",
+            "twist": "Primary care version."
+          },
+          {
+            "prompt": "Should the NHS charge for missed appointments?",
+            "twist": "Policy debate."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The NHS Constitution gives patients in England a right to start consultant-led treatment within 18 weeks of referral for non-urgent conditions.",
+            "source": "NHS Constitution for England, gov.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-physician-associates",
+      "style": "core",
+      "domain": "NHS and healthcare issues",
+      "attributes": [
+        "critical",
+        "flex",
+        "team"
+      ],
+      "title": "New roles in the NHS",
+      "scenario": "The NHS has expanded roles such as physician associates (now often called physician assistants), advanced nurse practitioners and clinical pharmacists. Some doctors have raised concerns about patient safety and the blurring of roles. An independent review (the Leng review, 2025) looked at these roles.",
+      "question": "What are the benefits and risks of these roles, and how should they be used?",
+      "keyPoints": [
+        "Benefits: workforce gaps, continuity, freeing doctors’ time",
+        "Risks: patient confusion about who they see, scope creep, supervision burden, effect on doctors’ training",
+        "Clear role boundaries, supervision, regulation, transparency with patients",
+        "Respectful of colleagues in these roles",
+        "Reasoned position",
+        "Links to patient safety"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "issue",
+        "whatItTests": "Whether you can discuss a contested workforce issue fairly, with respect for colleagues, and reach a position centred on patient safety. Marked on critical thinking, problem solving and teamwork.",
+        "goodLooksLike": [
+          {
+            "point": "Explains why the roles were expanded: demand and doctor shortages.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Names the risks fairly: patients not knowing who they saw, unclear scope, supervision load.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Mentions the 2025 independent review and that it recommended clearer names and limits.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Suggests practical safeguards: clear titles, scope, supervision, regulation.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Speaks respectfully about colleagues in these roles.",
+            "attribute": "team"
+          },
+          {
+            "point": "Reaches a position based on patient safety.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "“PAs are taking doctors’ jobs.”",
+          "competent": "Gives pros and cons but no position or safeguards.",
+          "strong": "Balanced, respectful, knows the review, proposes safeguards and lands on a safety-centred view."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "More clinicians helps access; unclear roles can risk safety."
+          },
+          {
+            "key": "causes",
+            "say": "Demand, doctor shortages, training time for doctors."
+          },
+          {
+            "key": "sides",
+            "say": "Access and continuity vs confusion, scope creep, supervision burden."
+          },
+          {
+            "key": "position",
+            "say": "Valuable if roles are clear, supervised and transparent."
+          },
+          {
+            "key": "actions",
+            "say": "Clear titles and badges, defined scope, protected supervision, regulation."
+          },
+          {
+            "key": "measure",
+            "say": "Incidents, patient understanding, doctors’ training time."
+          }
+        ],
+        "modelAnswer": "This matters because the NHS needs more clinical staff, but patients also need to know who is treating them and that it’s safe.\n\nThe roles were expanded because demand is rising faster than we can train doctors, and some tasks don’t need a doctor. A pharmacist reviewing medicines, or a nurse practitioner running a clinic, can improve access and continuity.\n\nThe concerns are real too. There have been cases where patients thought they had seen a doctor when they hadn’t. If the scope of a role isn’t clear, people can end up doing things beyond their training. Supervision takes doctors’ time, and some resident doctors worry about losing training opportunities.\n\nThe independent review in 2025 recommended clearer names, which is why you now hear “physician assistant”, and clearer limits on what these roles do.\n\nMy view is that these roles are valuable, as long as they complement doctors rather than substitute for them. That means clear titles so patients know who they’re seeing, a defined scope, proper supervision built into rotas, and regulation.\n\nI’d also want to speak respectfully. The people in these roles are colleagues, and the debate is about how the system is designed, not about them as individuals.\n\nI’d measure success by safety incidents, whether patients understand who they’ve seen, and whether doctors’ training is protected.",
+        "modelNotes": [
+          {
+            "step": "sides",
+            "why": "Takes both sides seriously."
+          },
+          {
+            "step": "position",
+            "why": "A clear, safety-centred view."
+          },
+          {
+            "step": "actions",
+            "why": "Practical safeguards, not just opinion."
+          }
+        ],
+        "pitfalls": [
+          "Attacking the people in these roles.",
+          "Getting the review details wrong. Keep it general if unsure.",
+          "No position."
+        ],
+        "followUps": [
+          "Should physician assistants be able to prescribe?",
+          "How would you feel being supervised by an advanced nurse practitioner?",
+          "What makes a doctor different?"
+        ],
+        "practice": [
+          {
+            "prompt": "Should pharmacists treat more minor illnesses?",
+            "twist": "Pharmacy First."
+          },
+          {
+            "prompt": "Should AI take some of doctors’ tasks?",
+            "twist": "Technology version."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The Leng review (July 2025) recommended renaming physician associates “physician assistants” and setting national standards on their scope and supervision.",
+            "source": "BMA, The Leng review; NHS Employers summary",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-doctors-strike",
+      "style": "core",
+      "domain": "NHS and healthcare issues",
+      "attributes": [
+        "critical",
+        "flex",
+        "ethics"
+      ],
+      "title": "Should doctors strike?",
+      "scenario": "Resident doctors in England have taken strike action several times since 2023 over pay and working conditions. During strikes, senior doctors cover emergency care, but thousands of planned appointments are postponed.",
+      "question": "Is it ever right for doctors to strike?",
+      "keyPoints": [
+        "Sees the ethical tension: duty to current patients vs improving the system for future patients",
+        "Understands the causes: pay erosion, workload, retention",
+        "Knows emergency care is maintained",
+        "Considers harms of postponed care and of staff leaving",
+        "Reasoned, balanced position",
+        "Respects different views"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "issue",
+        "whatItTests": "Whether you can discuss a divisive professional issue calmly, see the ethics on both sides and reach a reasoned position. You are not marked on which side you take. Marked on critical thinking, problem solving and ethical reasoning.",
+        "goodLooksLike": [
+          {
+            "point": "Frames the dilemma: harm to patients now versus a sustainable workforce for patients later.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Explains why doctors strike: pay, workload, retention.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Notes that emergency and urgent care continues.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Weighs the harm of postponed care fairly.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Suggests alternatives or conditions.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Gives a clear, respectful position.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "“Doctors should never strike, it’s selfish.”",
+          "competent": "Lists pros and cons but sits on the fence.",
+          "strong": "Explains the tension, weighs harms fairly, states conditions for a justified strike, and respects other views."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Duty to patients now versus fixing problems that harm future patients."
+          },
+          {
+            "key": "causes",
+            "say": "Pay, workload, rota gaps, doctors leaving."
+          },
+          {
+            "key": "sides",
+            "say": "Postponed care and trust vs retention and safety."
+          },
+          {
+            "key": "position",
+            "say": "Justified as a last resort with emergency cover."
+          },
+          {
+            "key": "actions",
+            "say": "Negotiation first; protect urgent care; communicate with patients."
+          },
+          {
+            "key": "measure",
+            "say": "Patients harmed by delays; retention afterwards."
+          }
+        ],
+        "modelAnswer": "I think this is a genuine dilemma between a doctor’s duty to the patients in front of them and the wider duty to keep a safe health service for the future.\n\nDoctors say pay has fallen in real terms, workloads are high, and many are leaving for other countries or careers. If the NHS can’t keep doctors, future patients suffer. So strikes are partly about patient safety in the long run.\n\nOn the other hand, each strike postpones thousands of operations and appointments. For someone who has already waited months, that’s a real harm, and it can damage trust in doctors.\n\nIt’s important that emergency care continues, with senior doctors covering. That makes the risk smaller, though not zero.\n\nMy view is that a strike can be justified, but only as a last resort, after negotiation has genuinely failed, with emergency and urgent care fully protected, and with clear communication so patients aren’t left in the dark. I can see why others would disagree, especially patients whose care was delayed.\n\nI’d want to see both sides working to avoid strikes in the first place, for example through an independent pay process that both trust.\n\nIn the end, I’d judge it by whether patients come to harm during strikes, and whether retention improves afterwards.",
+        "modelNotes": [
+          {
+            "step": "frame",
+            "why": "Names the dilemma in one sentence."
+          },
+          {
+            "step": "position",
+            "why": "Takes a view with clear conditions."
+          },
+          {
+            "step": "sides",
+            "why": "Respects people who disagree."
+          }
+        ],
+        "pitfalls": [
+          "Political point-scoring.",
+          "Ignoring the harm to patients.",
+          "Refusing to give a view."
+        ],
+        "followUps": [
+          "Would you strike as a resident doctor?",
+          "Should nurses be allowed to strike?",
+          "How should doctors’ pay be decided?"
+        ],
+        "practice": [
+          {
+            "prompt": "Should NHS staff be paid more than private sector staff?",
+            "twist": "Pay debate."
+          },
+          {
+            "prompt": "Should doctors have to work in the NHS for a few years after graduating?",
+            "twist": "Retention."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "Resident doctors in England took repeated strike action from 2023 over pay and conditions.",
+            "source": "BMA media centre, bma.org.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-deprivation-gap",
+      "style": "core",
+      "domain": "Health inequalities",
+      "attributes": [
+        "equity",
+        "critical",
+        "flex"
+      ],
+      "title": "The life expectancy gap",
+      "scenario": "In England, people in the most deprived areas live, on average, many fewer years than people in the least deprived areas, and spend more of their lives in poor health.",
+      "question": "Why does this gap exist, and what could reduce it?",
+      "keyPoints": [
+        "Explains social determinants: income, housing, education, work, environment",
+        "Links to health behaviours without blaming individuals",
+        "Access to care: inverse care law",
+        "Solutions at individual, service and government level",
+        "Partnership with communities and local government",
+        "Measures: healthy life expectancy by area"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "equity",
+        "whatItTests": "Whether you can explain health inequalities as the result of social and structural causes, not personal failings, and suggest fair responses. Marked on equity, critical thinking and problem solving.",
+        "goodLooksLike": [
+          {
+            "point": "Names the social determinants: income, housing, education, work, air quality.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Explains behaviours like smoking in context, not as blame.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Mentions access: deprived areas often have fewer GPs per patient (the inverse care law).",
+            "attribute": "critical"
+          },
+          {
+            "point": "Suggests actions beyond the NHS: housing, employment, schools.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Involves communities and local councils as partners.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Ends with how progress would be measured.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "“Poor people should eat better and stop smoking.”",
+          "competent": "Names some causes and solutions; little on structure.",
+          "strong": "Explains structural causes and the inverse care law, proposes actions across sectors, and measures the gap."
+        },
+        "steps": [
+          {
+            "key": "who",
+            "say": "People in deprived areas, especially with several disadvantages."
+          },
+          {
+            "key": "why",
+            "say": "Income, damp housing, insecure work, stress, less access to care."
+          },
+          {
+            "key": "impact",
+            "say": "More years in poor health, earlier death, more pressure on services."
+          },
+          {
+            "key": "actions",
+            "say": "Person: stop-smoking support. Service: more GPs where need is highest. System: housing, income, clean air."
+          },
+          {
+            "key": "partner",
+            "say": "Councils, schools, community groups."
+          },
+          {
+            "key": "measure",
+            "say": "Healthy life expectancy by area, over time."
+          }
+        ],
+        "modelAnswer": "This gap matters because it isn’t random. It follows deprivation very closely, which tells us it’s mostly about the conditions people live in.\n\nThe biggest drivers are the social determinants of health. People on low incomes are more likely to live in damp or overcrowded housing, work in insecure jobs, and live with chronic stress. Behaviours like smoking are more common, but often as a way of coping with that stress, so blaming individuals misses the point.\n\nAccess to care matters too. There’s an idea called the inverse care law: the areas with the greatest need often have the fewest GPs per patient. So people who need care most can find it hardest to get.\n\nTo reduce the gap, I’d act at several levels. For individuals, accessible stop-smoking and weight services. For the NHS, funding GP practices according to need and running outreach, like health checks in community centres. But a lot of it lies outside the NHS: housing standards, decent work, education and clean air.\n\nI’d work with local councils, schools and community groups, because they know their areas and people trust them.\n\nI’d measure progress by healthy life expectancy in each area, and whether the gap is narrowing, not just whether the average improves.",
+        "modelNotes": [
+          {
+            "step": "why",
+            "why": "Explains behaviour in context, avoiding blame."
+          },
+          {
+            "step": "why",
+            "why": "Inverse care law shows depth."
+          },
+          {
+            "step": "actions",
+            "why": "Goes beyond the NHS."
+          }
+        ],
+        "pitfalls": [
+          "Blaming individual choices.",
+          "Only suggesting NHS solutions.",
+          "Quoting precise figures you aren’t sure of."
+        ],
+        "followUps": [
+          "Should unhealthy food be taxed more?",
+          "Is it the NHS’s job to fix housing?",
+          "How would you persuade the Treasury to fund this?"
+        ],
+        "practice": [
+          {
+            "prompt": "Why do some groups have lower vaccination rates?",
+            "twist": "Trust and access."
+          },
+          {
+            "prompt": "Why are coastal towns struggling to recruit doctors?",
+            "twist": "Geography."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The inverse care law: the availability of good medical care tends to vary inversely with the need for it (Tudor Hart, 1971).",
+            "source": "The Lancet, 1971",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-maternal-ethnicity",
+      "style": "core",
+      "domain": "Health inequalities",
+      "attributes": [
+        "equity",
+        "critical",
+        "cultural"
+      ],
+      "title": "Maternal deaths and ethnicity",
+      "scenario": "A national report found that in 2022–24, Black women in the UK were nearly three times more likely to die during or soon after pregnancy than white women. Women in the most deprived areas were about twice as likely to die as those in the least deprived.",
+      "question": "What might explain this, and what should be done?",
+      "keyPoints": [
+        "Avoids biological explanations as the main cause",
+        "Considers racism and bias, symptoms not taken seriously, communication barriers",
+        "Deprivation and overlapping disadvantage",
+        "Listening to women, interpreters, continuity of carer",
+        "Partnership with communities, diverse workforce",
+        "Data and accountability"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "equity",
+        "whatItTests": "Whether you can discuss an ethnic health inequality thoughtfully, including the role of bias and racism, and suggest practical, respectful solutions. Marked on equity, critical thinking and cultural awareness.",
+        "goodLooksLike": [
+          {
+            "point": "Interprets the figures correctly and doesn’t jump to biology.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Considers bias and racism, including women not being listened to.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Notes overlapping disadvantage: deprivation, language, migration status.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Suggests listening, interpreters, continuity of carer, training.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Reflects on how their own background shapes their view.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Wants better data and accountability.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "“It must be genetic.”",
+          "competent": "Mentions deprivation and access but not bias.",
+          "strong": "Weighs several causes including bias, suggests practical changes with communities and measures them."
+        },
+        "steps": [
+          {
+            "key": "who",
+            "say": "Black women, Asian women, women in deprived areas, those facing language barriers."
+          },
+          {
+            "key": "why",
+            "say": "Bias, symptoms dismissed, communication gaps, deprivation, pre-existing conditions."
+          },
+          {
+            "key": "impact",
+            "say": "Avoidable deaths; loss of trust that stops women seeking care."
+          },
+          {
+            "key": "actions",
+            "say": "Listen to concerns, interpreters, continuity of carer, bias training."
+          },
+          {
+            "key": "partner",
+            "say": "Women’s groups, community organisations, a diverse workforce."
+          },
+          {
+            "key": "measure",
+            "say": "Deaths and near-misses by ethnicity and deprivation."
+          }
+        ],
+        "modelAnswer": "This is a striking finding. When one group is nearly three times more likely to die, I think we have to ask what the health system is doing differently for them, rather than looking only at the women themselves.\n\nThere are probably several causes. Some women may have more pre-existing conditions, partly linked to deprivation. But reports and women’s own accounts also describe symptoms not being taken seriously, and assumptions based on race. That’s uncomfortable, but I think it has to be named. Language barriers and insecure immigration status can also stop women seeking care early.\n\nOn solutions, the simplest is listening. If a woman says something is wrong, that should be taken seriously and escalated. Professional interpreters, not family members, matter. Continuity of carer, where a woman sees the same midwife team, helps build trust. Training on bias can help if it’s linked to real cases.\n\nI’d work with community groups and women from these communities to design services, and a more diverse workforce helps too.\n\nI’m aware my own background means I haven’t experienced this, so I’d want to learn from the women affected.\n\nFinally, I’d keep publishing the data by ethnicity and deprivation, so we can see if changes work.",
+        "modelNotes": [
+          {
+            "step": "why",
+            "why": "Names bias honestly without sounding accusatory."
+          },
+          {
+            "step": "actions",
+            "why": "Practical: listening, interpreters, continuity."
+          },
+          {
+            "step": "measure",
+            "why": "Accountability through data."
+          }
+        ],
+        "pitfalls": [
+          "Biological explanations as the main answer.",
+          "Avoiding the topic of racism altogether.",
+          "Generic “more funding”."
+        ],
+        "followUps": [
+          "How would you challenge a colleague who dismissed a patient’s concerns?",
+          "Should hospitals be ranked on these outcomes?",
+          "What does cultural competence mean to you?"
+        ],
+        "practice": [
+          {
+            "prompt": "Why are some ethnic minority groups less likely to receive pain relief?",
+            "twist": "Pain and bias."
+          },
+          {
+            "prompt": "Why are people with learning disabilities dying younger?",
+            "twist": "Another group."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "MBRRACE-UK: in 2022–24 Black women had a maternal mortality rate ratio of 2.72 compared with white women; women in the most deprived fifth of areas had a ratio of 1.94 compared with the least deprived.",
+            "source": "MBRRACE-UK data brief, maternal mortality 2022–24, npeu.ox.ac.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-language-barrier",
+      "style": "core",
+      "domain": "Health inequalities",
+      "attributes": [
+        "equity",
+        "flex",
+        "comm"
+      ],
+      "title": "When patients don’t speak English",
+      "scenario": "A GP practice serves a community where many patients speak little English. Staff often rely on family members, sometimes children, to interpret.",
+      "question": "What problems could this cause, and how would you improve things?",
+      "keyPoints": [
+        "Risks: misunderstanding, missed diagnoses, consent not valid, confidentiality, burden on children",
+        "Professional interpreters (phone, video, in person)",
+        "Practical barriers: cost, time, booking",
+        "Translated materials, longer appointments, bilingual staff",
+        "Involving the community",
+        "Measuring access"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "equity",
+        "whatItTests": "Whether you can see how a practical barrier creates unequal care and suggest workable fixes. Marked on equity, problem solving and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Explains risks to safety, consent and confidentiality.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Recognises the harm of using children as interpreters.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Suggests professional interpreters and why they are better.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Addresses practical barriers: time, cost, booking.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Involves the community in improvements.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Says how they would measure improvement.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "“They should learn English.”",
+          "competent": "Suggests interpreters but misses the risks or barriers.",
+          "strong": "Explains risks, proposes several practical fixes, deals with time and cost, and involves the community."
+        },
+        "steps": [
+          {
+            "key": "who",
+            "say": "Patients with limited English, often recent migrants, older people."
+          },
+          {
+            "key": "why",
+            "say": "No interpreter booked, short appointments, relying on family."
+          },
+          {
+            "key": "impact",
+            "say": "Missed diagnoses, invalid consent, embarrassment, children burdened."
+          },
+          {
+            "key": "actions",
+            "say": "Professional interpreters, flag needs on records, double appointments, translated leaflets."
+          },
+          {
+            "key": "partner",
+            "say": "Community groups, bilingual staff, patients."
+          },
+          {
+            "key": "measure",
+            "say": "Interpreter use, missed appointments, patient feedback."
+          }
+        ],
+        "modelAnswer": "Relying on family, especially children, to interpret creates real risks.\n\nThe first is safety. A family member may not know medical words, may leave things out, or may change what’s said to protect the patient. That can lead to a missed diagnosis or a medication error. Second, consent may not be valid if the patient didn’t really understand. Third, confidentiality. A woman may not want to discuss a gynaecological problem or domestic abuse through her son. And it’s an unfair burden on children.\n\nSo I’d move to professional interpreters as standard, by phone, video or in person. The barriers are usually practical: it takes time and needs booking. So I’d flag interpreter needs on the patient record, give longer appointments automatically, and make the booking process simple for reception staff.\n\nI’d also use translated leaflets and text messages, and make use of bilingual staff where it’s appropriate.\n\nI’d involve community groups to find out what patients find hardest, and to spread the word that free interpreters are available, because many people don’t know.\n\nI’d measure success by how often interpreters are used, missed appointments, and feedback from patients who needed them.",
+        "modelNotes": [
+          {
+            "step": "impact",
+            "why": "Covers safety, consent and confidentiality."
+          },
+          {
+            "step": "actions",
+            "why": "Deals with the practical reasons interpreters aren’t used."
+          },
+          {
+            "step": "partner",
+            "why": "Community involvement."
+          }
+        ],
+        "pitfalls": [
+          "Blaming patients for not speaking English.",
+          "Ignoring practical barriers.",
+          "Missing the confidentiality risk."
+        ],
+        "followUps": [
+          "What would you do in an emergency with no interpreter?",
+          "Is it ever acceptable to use a family member?",
+          "How would you explain a complex diagnosis through an interpreter?"
+        ],
+        "practice": [
+          {
+            "prompt": "Deaf patients and BSL interpreters.",
+            "twist": "Disability access."
+          },
+          {
+            "prompt": "Patients who can’t read well.",
+            "twist": "Health literacy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-team-conflict",
+      "style": "core",
+      "domain": "Teamwork and experience",
+      "attributes": [
+        "team",
+        "comm",
+        "resilience"
+      ],
+      "title": "A team that wasn’t working",
+      "scenario": "Healthcare relies on teams of people with different roles and personalities. Disagreements happen.",
+      "question": "Tell us about a time you were in a team that wasn’t working well. What did you do, and what did you learn?",
+      "keyPoints": [
+        "Specific real example with their own role",
+        "Describes the problem fairly without blaming others",
+        "Concrete actions they took",
+        "Honest result",
+        "Reflection and what they would do differently",
+        "Links to healthcare teams"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "experience",
+        "whatItTests": "Whether you can describe a real team problem, your part in solving it, and what you learnt. Marked on teamwork, communication and resilience.",
+        "goodLooksLike": [
+          {
+            "point": "Sets the scene briefly with a specific example.",
+            "attribute": "team"
+          },
+          {
+            "point": "Describes their own role and view honestly.",
+            "attribute": "team"
+          },
+          {
+            "point": "Explains concrete actions: listening, reorganising tasks, speaking up.",
+            "attribute": "team"
+          },
+          {
+            "point": "Gives an honest result, even if mixed.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Reflects on what they learnt and would change.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Links the lesson to working in a health team.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "Vague story where everyone else was the problem.",
+          "competent": "Clear example with actions, but shallow reflection.",
+          "strong": "Specific, fair, clear actions, honest outcome and real reflection linked to healthcare."
+        },
+        "steps": [
+          {
+            "key": "situation",
+            "say": "Year 12 charity event committee, four of us, two weeks to go."
+          },
+          {
+            "key": "role",
+            "say": "I was organising the stalls; two members had stopped replying."
+          },
+          {
+            "key": "action",
+            "say": "Spoke to each privately, found one was overwhelmed; we split tasks by strengths."
+          },
+          {
+            "key": "result",
+            "say": "Event happened, raised less than hoped, but the team worked again."
+          },
+          {
+            "key": "reflect",
+            "say": "Ask before assuming; check in early."
+          },
+          {
+            "key": "link",
+            "say": "Ward teams under pressure need the same."
+          }
+        ],
+        "modelAnswer": "In Year 12 I was on a committee of four organising a charity quiz night for a local hospice. Two weeks before, two members had stopped replying to messages and tasks weren’t getting done. I was in charge of the raffle and stalls, and I was getting frustrated.\n\nMy first instinct was to send a slightly sharp group message, but I decided to speak to each person privately instead. One of them told me she was struggling with a family illness and felt she couldn’t say so. The other thought someone else was doing the tickets.\n\nSo we met and redistributed the work by what people could realistically do. I took on more of the ticket sales, and we gave the member who was struggling a smaller, fixed task. We also set a quick check-in every couple of days.\n\nThe event went ahead. We raised less than we’d hoped because ticket sales started late, but the team was working again and we were still friends afterwards.\n\nWhat I learnt is not to assume someone is being lazy. Asking privately got me information I would never have got from a group chat. And setting regular check-ins early would have avoided the problem.\n\nI think that applies in a ward team too. When someone isn’t coping, a quiet word is often what makes the difference.",
+        "modelNotes": [
+          {
+            "step": "action",
+            "why": "Concrete actions, not just “I communicated”."
+          },
+          {
+            "step": "result",
+            "why": "Honest about a mixed result."
+          },
+          {
+            "step": "link",
+            "why": "Clear, natural link to healthcare."
+          }
+        ],
+        "pitfalls": [
+          "Blaming others.",
+          "A story with no personal actions.",
+          "A perfect result with no learning."
+        ],
+        "followUps": [
+          "What would you have done if they still didn’t engage?",
+          "How do you handle someone senior who isn’t pulling their weight?",
+          "What role do you usually take in a team?"
+        ],
+        "practice": [
+          {
+            "prompt": "A time you led a team.",
+            "twist": "Leadership."
+          },
+          {
+            "prompt": "A time you disagreed with a decision.",
+            "twist": "Disagreement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-work-experience-reflect",
+      "style": "core",
+      "domain": "Teamwork and experience",
+      "attributes": [
+        "team",
+        "resilience",
+        "comm"
+      ],
+      "title": "What you learnt from experience",
+      "scenario": "UK medical schools do not require clinical work experience. They want applicants to have reflected on any experience of caring for or helping people, in person or online.",
+      "question": "Tell us about an experience that taught you something about being a doctor or about caring for people.",
+      "keyPoints": [
+        "Specific experience: volunteering, caring, job, placement or virtual (e.g. Observe GP)",
+        "Describes what they saw and did, not just attended",
+        "Reflection on what it showed about medicine: teamwork, communication, compassion, pressures",
+        "Honest about limits of their experience",
+        "Links to NHS values or their motivation",
+        "Clear structure"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "experience",
+        "whatItTests": "Whether you can reflect on an experience and draw real insight from it, rather than list what you did. Marked on teamwork, resilience and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Chooses one specific experience and sets it up briefly.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Describes a particular moment, not the whole placement.",
+            "attribute": "team"
+          },
+          {
+            "point": "Explains what they did or observed that mattered.",
+            "attribute": "team"
+          },
+          {
+            "point": "Reflects on what it taught them about caring or medicine.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Is honest about the limits of what they saw.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Links it to the doctor they want to be.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "A list of places and what they watched.",
+          "competent": "A clear experience with some reflection.",
+          "strong": "One vivid moment, clear insight, honest limits, linked to their future practice."
+        },
+        "steps": [
+          {
+            "key": "situation",
+            "say": "Weekly volunteering in a care home for a year."
+          },
+          {
+            "key": "role",
+            "say": "Running activities and chatting with residents."
+          },
+          {
+            "key": "action",
+            "say": "Noticed a resident with dementia was distressed; sat with her and found out why."
+          },
+          {
+            "key": "result",
+            "say": "She settled; I told the carer, who adjusted her routine."
+          },
+          {
+            "key": "reflect",
+            "say": "Small things matter; listening is a skill; carers are under real pressure."
+          },
+          {
+            "key": "link",
+            "say": "Doctors depend on the whole team noticing things."
+          }
+        ],
+        "modelAnswer": "For about a year I volunteered every Saturday at a care home, mainly running activities and talking to residents.\n\nOne moment stuck with me. A resident with dementia, I’ll call her Mrs A, became very distressed one afternoon, calling for her husband. The carers were busy with a fall in another room. I sat with her, and instead of correcting her, I asked about him. She told me he always came home at four. It turned out that afternoons were when she used to wait for him.\n\nShe gradually settled. I told the senior carer, and they started planning a quiet activity with her at that time of day.\n\nWhat it taught me is that care is often about small things that aren’t on any chart. Listening properly, and understanding someone’s history, can matter as much as any treatment. I also saw how stretched the carers were. They cared a lot, but had very little time.\n\nI know I only saw one setting, and not what doctors do directly. But it showed me how much a doctor depends on the whole team noticing things and passing them on, and that’s the kind of doctor I want to be, one who listens to carers and nurses.",
+        "modelNotes": [
+          {
+            "step": "action",
+            "why": "One specific moment is far stronger than a list."
+          },
+          {
+            "step": "reflect",
+            "why": "Real insight about care and teams."
+          },
+          {
+            "step": "link",
+            "why": "Honest about limits and still links to medicine."
+          }
+        ],
+        "pitfalls": [
+          "Listing everything you did.",
+          "Claiming clinical insight you couldn’t have.",
+          "Breaking patient confidentiality with names or details."
+        ],
+        "followUps": [
+          "What did you find difficult?",
+          "What did you learn about the role of a doctor?",
+          "How did the experience change your view of medicine?"
+        ],
+        "practice": [
+          {
+            "prompt": "What did you learn from Observe GP or a virtual work experience?",
+            "twist": "Online experience."
+          },
+          {
+            "prompt": "What has your part-time job taught you?",
+            "twist": "Non-clinical."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The Medical Schools Council says clinical shadowing is helpful but not essential; caring roles, part-time jobs and virtual work experience all count if you reflect on them.",
+            "source": "Medical Schools Council, work experience guidance, medschools.ac.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-leadership",
+      "style": "core",
+      "domain": "Teamwork and experience",
+      "attributes": [
+        "team",
+        "flex",
+        "resilience"
+      ],
+      "title": "Taking the lead",
+      "scenario": "Doctors lead teams, from managing a ward round to running a resuscitation. Good leaders also know when to follow.",
+      "question": "Tell us about a time you took on a leadership role. What went well, and what would you do differently?",
+      "keyPoints": [
+        "Specific example with clear responsibility",
+        "Actions that show leadership: organising, deciding, motivating, delegating",
+        "Handling a challenge or setback",
+        "Honest about mistakes",
+        "Knowing when to follow",
+        "Link to medical leadership"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "experience",
+        "whatItTests": "Whether you can show real leadership, reflect on it honestly and understand that good leaders also listen and follow. Marked on teamwork, problem solving and resilience.",
+        "goodLooksLike": [
+          {
+            "point": "Gives a specific role with real responsibility.",
+            "attribute": "team"
+          },
+          {
+            "point": "Describes leadership actions: planning, delegating, deciding.",
+            "attribute": "team"
+          },
+          {
+            "point": "Shows how they handled a setback.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Admits something they’d do differently.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Mentions when they let others lead.",
+            "attribute": "team"
+          },
+          {
+            "point": "Links to leadership in medicine.",
+            "attribute": "team"
+          }
+        ],
+        "levels": {
+          "developing": "“I was captain so I led the team.”",
+          "competent": "Example with actions, little on setbacks or reflection.",
+          "strong": "Specific, shows real leadership and a setback, honest reflection, and knows when to follow."
+        },
+        "steps": [
+          {
+            "key": "situation",
+            "say": "Captain of the school netball team."
+          },
+          {
+            "key": "role",
+            "say": "Responsible for training plans and team morale."
+          },
+          {
+            "key": "action",
+            "say": "After losing three games, asked players for feedback and changed training."
+          },
+          {
+            "key": "result",
+            "say": "Won four of the next six; morale improved."
+          },
+          {
+            "key": "reflect",
+            "say": "I tried to do too much myself at first."
+          },
+          {
+            "key": "link",
+            "say": "Ward rounds need leaders who ask for input."
+          }
+        ],
+        "modelAnswer": "Last year I was captain of my school’s netball team. As well as playing, I planned training sessions and tried to keep morale up.\n\nEarly in the season we lost three games in a row, and people were getting fed up. My first reaction was to work harder myself, planning longer sessions and giving lots of instructions during games. It didn’t help, and a couple of players started skipping training.\n\nSo I changed approach. I asked everyone, individually, what they thought wasn’t working. Several said training felt repetitive and they didn’t understand their positions. One of the younger players had good ideas about drills from her club. I asked her to run part of each session, and we spent time on set plays.\n\nWe won four of the next six games, and more importantly people were turning up and enjoying it.\n\nWhat I’d do differently is ask for input earlier. I thought leading meant having all the answers, but it actually meant listening and using other people’s strengths, including letting someone younger lead part of it.\n\nI think that’s true in medicine too. A good leader on a ward round asks the nurses and juniors what they’ve noticed, and lets the right person take the lead.",
+        "modelNotes": [
+          {
+            "step": "action",
+            "why": "Shows a change of approach, not just success."
+          },
+          {
+            "step": "reflect",
+            "why": "Honest about an early mistake."
+          },
+          {
+            "step": "link",
+            "why": "Understands leadership as listening."
+          }
+        ],
+        "pitfalls": [
+          "Describing a title rather than actions.",
+          "Only success, no learning.",
+          "Leadership as bossing people."
+        ],
+        "followUps": [
+          "What makes a good leader in medicine?",
+          "When should a junior doctor take the lead?",
+          "Tell me about a time you followed someone else’s lead."
+        ],
+        "practice": [
+          {
+            "prompt": "A time you had to motivate others.",
+            "twist": "Motivation."
+          },
+          {
+            "prompt": "A time you made an unpopular decision.",
+            "twist": "Hard decision."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-role-cancelled-op",
+      "style": "core",
+      "domain": "Communication and role play",
+      "attributes": [
+        "comm",
+        "flex",
+        "cultural"
+      ],
+      "title": "Role play: a cancelled operation",
+      "scenario": "You are a medical student on a surgical ward. Mr Patel’s knee operation has been cancelled on the day for the second time because there are no beds. His daughter, who took the day off work, is angry and wants to speak to someone. The actor will play the daughter.",
+      "question": "Speak to her.",
+      "keyPoints": [
+        "Introduces self and role honestly; finds a private space",
+        "Lets her speak; acknowledges anger without defensiveness",
+        "Explores her concerns: pain, work, impact on her father",
+        "Explains what they can within their role; doesn’t make promises",
+        "Offers concrete next steps: involve the nurse in charge, PALS, new date",
+        "Checks understanding and closes respectfully"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "communicate",
+        "whatItTests": "Whether you can stay calm with an upset relative, listen, acknowledge feelings, stay within your role and agree practical next steps. Marked on communication, flexibility and respect.",
+        "goodLooksLike": [
+          {
+            "point": "Introduces themselves and their role honestly.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Lets her speak without interrupting or defending.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Names the feeling: frustration and worry.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Explores the impact on her father and on her.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Doesn’t blame colleagues or make promises they can’t keep.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Agrees next steps: nurse in charge, PALS, follow-up.",
+            "attribute": "flex"
+          }
+        ],
+        "levels": {
+          "developing": "Defends the hospital or promises a new date.",
+          "competent": "Apologises and listens but no clear next steps.",
+          "strong": "Calm, listens, acknowledges, stays in role, gets the right person and agrees a plan."
+        },
+        "steps": [
+          {
+            "key": "open",
+            "say": "Introduce myself as a medical student; offer to sit down somewhere quieter."
+          },
+          {
+            "key": "explore",
+            "say": "Ask what has happened and how her dad is."
+          },
+          {
+            "key": "acknowledge",
+            "say": "It’s understandable you’re angry; this is the second time."
+          },
+          {
+            "key": "explain",
+            "say": "Be honest about my role and what I can do."
+          },
+          {
+            "key": "check",
+            "say": "Check I’ve understood what matters most to her."
+          },
+          {
+            "key": "plan",
+            "say": "Fetch the nurse in charge; explain PALS; follow up."
+          }
+        ],
+        "modelAnswer": "[Sample opening and key lines]\n\n“Hello, I’m Sam, I’m a medical student working on this ward. I understand you’re upset about your dad’s operation. Would you like to sit down somewhere a bit quieter so we can talk?”\n\n[Let her speak. Don’t interrupt.]\n\n“I’m really sorry. That’s the second time, and you took the day off work. I can completely understand why you’re angry.”\n\n“Can I ask how your dad is doing? Is his knee very painful at the moment?”\n\n[She explains he can barely walk and she’s been helping him at home.]\n\n“That sounds really hard for both of you. I want to be honest: as a student I can’t rebook the operation myself, and I don’t want to promise something I can’t deliver. But I can make sure the right person hears this today.”\n\n“What I’d like to do is get the nurse in charge to come and speak with you, and ask the surgical team about a new date. There’s also the Patient Advice and Liaison Service, PALS, if you want to raise a concern formally. I can give you their details.”\n\n“Is there anything else worrying you, like his pain relief at home?”\n\n“So, I’ll fetch the nurse in charge now, and I’ll make sure his pain is mentioned. Is that OK?”",
+        "modelNotes": [
+          {
+            "step": "acknowledge",
+            "why": "Names the feeling before explaining."
+          },
+          {
+            "step": "explain",
+            "why": "Honest about role limits without hiding behind them."
+          },
+          {
+            "step": "plan",
+            "why": "Concrete next steps including PALS, a UK-specific detail."
+          }
+        ],
+        "pitfalls": [
+          "Defending the hospital or blaming bed managers.",
+          "Promising a date.",
+          "Talking over her.",
+          "Standing in a corridor."
+        ],
+        "followUps": [
+          "What would you do if she started shouting?",
+          "What is PALS?",
+          "How do you calm someone who is angry?"
+        ],
+        "practice": [
+          {
+            "prompt": "A patient angry about waiting four hours in A&E.",
+            "twist": "Different setting."
+          },
+          {
+            "prompt": "A relative who wants information you can’t share.",
+            "twist": "Confidentiality twist."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "PALS (Patient Advice and Liaison Service) offers confidential advice and helps with concerns in NHS trusts in England.",
+            "source": "NHS, nhs.uk: What is PALS",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-explain-antibiotics",
+      "style": "core",
+      "domain": "Communication and role play",
+      "attributes": [
+        "comm",
+        "critical",
+        "flex"
+      ],
+      "title": "Role play: no antibiotics",
+      "scenario": "You are shadowing in a GP surgery. A 30-year-old man has had a cold for five days and wants antibiotics because he has an important work presentation. The GP has asked you to explain why antibiotics won’t help. The actor will play the patient.",
+      "question": "Explain to him.",
+      "keyPoints": [
+        "Explores his ideas, concerns and expectations first",
+        "Plain explanation: viruses vs bacteria, side effects, resistance",
+        "Acknowledges his worry about work",
+        "Offers practical self-care and what to expect",
+        "Safety-netting: when to come back",
+        "Teach-back and agreed plan"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "communicate",
+        "whatItTests": "Whether you can explain a decision the patient doesn’t want, in plain words, while respecting his concerns. Marked on communication, critical thinking and flexibility.",
+        "goodLooksLike": [
+          {
+            "point": "Asks what he thinks and why he wants antibiotics before explaining.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Explains viruses vs bacteria simply, with an analogy.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Mentions side effects and resistance without lecturing.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Acknowledges the presentation and helps with it.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Safety-nets: signs to come back.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Checks understanding and agrees a plan.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "“You can’t have antibiotics.” End of discussion.",
+          "competent": "Explains correctly but ignores his worries.",
+          "strong": "Explores concerns, explains simply, offers real help for the presentation, safety-nets and checks understanding."
+        },
+        "steps": [
+          {
+            "key": "open",
+            "say": "Introduce myself; explain the GP asked me to talk it through."
+          },
+          {
+            "key": "explore",
+            "say": "What does he think is going on? What is he hoping for?"
+          },
+          {
+            "key": "acknowledge",
+            "say": "The presentation is important and feeling rough is miserable."
+          },
+          {
+            "key": "explain",
+            "say": "Colds are viruses; antibiotics only work on bacteria, like a key that doesn’t fit."
+          },
+          {
+            "key": "check",
+            "say": "Ask him to explain it back in his own words."
+          },
+          {
+            "key": "plan",
+            "say": "Rest, fluids, paracetamol; come back if breathless, high fever or over 3 weeks."
+          }
+        ],
+        "modelAnswer": "[Sample opening and key lines]\n\n“Hi, I’m Alex, a medical student. Dr Shah asked me to talk through your cold with you. Can I ask what you’re hoping we can do today?”\n\n[He explains the presentation on Thursday.]\n\n“That makes sense. You’ve got something important coming up and you want to feel better quickly. What have you heard about antibiotics for colds?”\n\n“Colds are caused by viruses. Antibiotics work against bacteria, not viruses. It’s a bit like a key that doesn’t fit the lock. So they won’t make you better faster, and they can give you side effects like an upset stomach. They also make bacteria more resistant over time, so they may not work when you really need them.”\n\n“What will help is rest, fluids and paracetamol or ibuprofen for the aches. Most colds clear up in about a week to ten days. For Thursday, a decongestant and keeping water nearby might help.”\n\n“Please come back if you get short of breath, a high temperature that won’t settle, chest pain, or if it’s lasting more than three weeks.”\n\n“Just to check I’ve explained it clearly, could you tell me in your own words why antibiotics won’t help?”",
+        "modelNotes": [
+          {
+            "step": "explore",
+            "why": "Starts with his expectations."
+          },
+          {
+            "step": "explain",
+            "why": "Analogy makes it clear."
+          },
+          {
+            "step": "plan",
+            "why": "Safety-netting is essential in UK general practice."
+          }
+        ],
+        "pitfalls": [
+          "Lecturing about resistance.",
+          "Ignoring the presentation.",
+          "No safety-netting.",
+          "Medical jargon."
+        ],
+        "followUps": [
+          "What if he insists?",
+          "What would make you think it was bacterial?",
+          "Why is antibiotic resistance a public health issue?"
+        ],
+        "practice": [
+          {
+            "prompt": "A parent wants antibiotics for a child’s ear infection.",
+            "twist": "Parent version."
+          },
+          {
+            "prompt": "A patient wants a scan for back pain.",
+            "twist": "Imaging instead."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-mmr-hesitant",
+      "style": "core",
+      "domain": "Communication and role play",
+      "attributes": [
+        "comm",
+        "cultural",
+        "critical"
+      ],
+      "title": "Role play: a parent unsure about MMR",
+      "scenario": "Measles cases have risen in parts of England. A mother brings her 13-month-old son to the practice nurse but says she has read online that the MMR vaccine causes autism and isn’t sure she wants him to have it. The actor will play the mother.",
+      "question": "Talk with her.",
+      "keyPoints": [
+        "Respectful, non-judgemental opening",
+        "Explores her specific concerns and sources",
+        "Acknowledges she wants the best for her child",
+        "Explains clearly: no link to autism, measles risks, safety record",
+        "Respects her right to decide; doesn’t pressure",
+        "Offers leaflet, time, follow-up"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "communicate",
+        "whatItTests": "Whether you can address misinformation respectfully, explain risks clearly and respect a parent’s decision. Marked on communication, cultural respect and critical thinking.",
+        "goodLooksLike": [
+          {
+            "point": "Opens without judgement and asks what she has read.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Acknowledges she is trying to protect her son.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Explains the evidence clearly, without jargon or ridicule.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Explains the risks of measles.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Respects her decision and leaves the door open.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Offers reliable information and a follow-up.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "Tells her she is wrong and lists statistics.",
+          "competent": "Explains the evidence but doesn’t explore her concerns.",
+          "strong": "Explores, acknowledges, explains clearly, respects her choice and agrees a next step."
+        },
+        "steps": [
+          {
+            "key": "open",
+            "say": "Introduce myself; ask how she’s feeling about today."
+          },
+          {
+            "key": "explore",
+            "say": "What has she read, and what worries her most?"
+          },
+          {
+            "key": "acknowledge",
+            "say": "Wanting to protect him is exactly right."
+          },
+          {
+            "key": "explain",
+            "say": "The original claim was withdrawn; large studies found no link; measles can be serious."
+          },
+          {
+            "key": "check",
+            "say": "Ask what she makes of that and what questions remain."
+          },
+          {
+            "key": "plan",
+            "say": "NHS leaflet; time to think; book a follow-up."
+          }
+        ],
+        "modelAnswer": "[Sample opening and key lines]\n\n“Hi, I’m Jo, a medical student working with the nurse today. I understand you’ve got some worries about the MMR. Would you like to tell me what you’ve read?”\n\n[Let her explain.]\n\n“Thank you for telling me. It’s clear you’re trying to do the best for your son, and asking questions is the right thing to do.”\n\n“The worry about autism came from a study in 1998. That study was later withdrawn and the doctor who wrote it was struck off. Since then, very large studies, including over a million children, have found no link between MMR and autism.”\n\n“Measles, on the other hand, is very infectious, and it can cause pneumonia, brain swelling and occasionally death, especially in young children. There have been outbreaks in England recently.”\n\n“What do you make of that? Is there anything else that worries you?”\n\n“It’s your decision, and I don’t want you to feel pressured. Could I give you the NHS leaflet, and we could book another time to talk once you’ve read it?”",
+        "modelNotes": [
+          {
+            "step": "explore",
+            "why": "Lets her explain first."
+          },
+          {
+            "step": "explain",
+            "why": "Facts without ridicule."
+          },
+          {
+            "step": "plan",
+            "why": "Respects her choice and keeps contact."
+          }
+        ],
+        "pitfalls": [
+          "Mocking the claim.",
+          "Overloading with statistics.",
+          "Pressuring her.",
+          "Giving up without offering follow-up."
+        ],
+        "followUps": [
+          "What if she still refuses?",
+          "Should vaccination be compulsory for school?",
+          "Why do people trust online sources over doctors?"
+        ],
+        "practice": [
+          {
+            "prompt": "A patient who refuses a flu vaccine.",
+            "twist": "Adult version."
+          },
+          {
+            "prompt": "A patient who wants to stop statins after reading online.",
+            "twist": "Medication."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The 1998 Wakefield paper linking MMR and autism was retracted by The Lancet in 2010, and Andrew Wakefield was struck off the UK medical register.",
+            "source": "The Lancet retraction, 2010; GMC",
+            "checked": "13 Dec 2026"
+          },
+          {
+            "fact": "UKHSA reported rising measles cases in England in 2024.",
+            "source": "UK Health Security Agency, gov.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-nhs-values",
+      "style": "core",
+      "domain": "Values and professionalism",
+      "attributes": [
+        "cultural",
+        "ethics",
+        "comm"
+      ],
+      "title": "NHS values",
+      "scenario": "The NHS Constitution for England sets out six values: working together for patients; respect and dignity; commitment to quality of care; compassion; improving lives; and everyone counts.",
+      "question": "Choose one of these values. Tell us what it means to you and when you have shown it.",
+      "keyPoints": [
+        "Knows the values and chooses one with a reason",
+        "Explains what it means in practice, not just a definition",
+        "Gives a specific personal example",
+        "Reflects on when it is hard to live up to",
+        "Links to patient care",
+        "Clear structure"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "insight",
+        "whatItTests": "Whether you understand the NHS values in practice and can show them in your own behaviour. Marked on respect, ethical reasoning and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Chooses one value and explains why.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Says what it looks like day to day, not just a definition.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Gives a specific example of showing it.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Admits when it’s hard to live up to.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Links it to patient care.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "Recites the value with no example.",
+          "competent": "Gives an example but little reflection.",
+          "strong": "Explains the value in practice, gives a real example, is honest about difficulty and links to care."
+        },
+        "steps": [
+          {
+            "key": "claim",
+            "say": "Respect and dignity: treating people as individuals, especially when they are vulnerable."
+          },
+          {
+            "key": "evidence",
+            "say": "Helping a disabled customer at work without taking over."
+          },
+          {
+            "key": "downside",
+            "say": "When I’m rushed, I can do things for people instead of with them."
+          },
+          {
+            "key": "managing",
+            "say": "I ask first, and slow down."
+          },
+          {
+            "key": "link",
+            "say": "Patients in hospital can lose control; dignity gives some back."
+          }
+        ],
+        "modelAnswer": "I’d choose respect and dignity. To me it means treating people as individuals, especially when they’re vulnerable and have lost some control, which is what being a patient often feels like.\n\nIn practice it’s small things: knocking before you go in, asking how someone wants to be addressed, explaining what you’re doing, and not talking over them.\n\nAn example is from my Saturday job in a supermarket. A regular customer used a wheelchair and found the high shelves difficult. At first I’d just grab things for her, but one day she said, quite sharply, that she could manage if the shelf was lower. I realised I’d been taking over. After that I asked what would help, and we worked out that a reacher and a basket on her lap worked best. She preferred doing her own shopping.\n\nIt taught me that respect isn’t doing things for people, it’s doing things with them. The honest difficulty is that when I’m busy, I default to just doing it myself because it’s quicker. I think that pressure would be even greater on a ward.\n\nSo I try to ask first. In hospital, where patients lose so much control, I think respecting their choices in small things really matters.",
+        "modelNotes": [
+          {
+            "step": "claim",
+            "why": "Defines the value in their own words."
+          },
+          {
+            "step": "evidence",
+            "why": "Non-clinical but strong example."
+          },
+          {
+            "step": "downside",
+            "why": "Honest about time pressure."
+          }
+        ],
+        "pitfalls": [
+          "Listing all six values.",
+          "A definition with no example.",
+          "An example where they are the hero with no learning."
+        ],
+        "followUps": [
+          "Which value do you think the NHS struggles with most?",
+          "How would you show compassion when you’re exhausted?",
+          "What does “everyone counts” mean?"
+        ],
+        "practice": [
+          {
+            "prompt": "What does compassion mean to you?",
+            "twist": "Another value."
+          },
+          {
+            "prompt": "Tell us about a time you were treated without dignity.",
+            "twist": "Patient’s side."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The NHS Constitution for England lists six values: working together for patients; respect and dignity; commitment to quality of care; compassion; improving lives; everyone counts.",
+            "source": "NHS Constitution for England, gov.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-social-media",
+      "style": "core",
+      "domain": "Values and professionalism",
+      "attributes": [
+        "cultural",
+        "ethics",
+        "critical"
+      ],
+      "title": "A post on social media",
+      "scenario": "A first-year medical student posts a photo on Instagram from their first hospital visit. In the background, a patient’s face and name board are visible. The post gets lots of likes from friends.",
+      "question": "What issues does this raise, and what should happen?",
+      "keyPoints": [
+        "Confidentiality and consent breached",
+        "Professionalism applies to students (fitness to practise)",
+        "Patient harm and trust",
+        "Proportionate response: remove, report, reflect",
+        "Learning rather than only punishment",
+        "Knows GMC guidance on social media"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you understand that professional standards apply to medical students, including online, and can suggest a proportionate response. Marked on respect, ethical reasoning and critical thinking.",
+        "goodLooksLike": [
+          {
+            "point": "Identifies the breach of confidentiality and lack of consent.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Recognises the patient’s dignity and trust are harmed.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Knows medical students are held to professional standards (fitness to practise).",
+            "attribute": "critical"
+          },
+          {
+            "point": "Suggests removing the post, telling the school, apologising.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Balances accountability with learning.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Thinks about prevention: training, clear rules.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "“It’s just a photo, no big deal.”",
+          "competent": "Says it’s wrong and should be removed, little more.",
+          "strong": "Explains the harm and standards, suggests a proportionate response and prevention."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Sharing a positive moment vs a patient’s confidentiality and dignity."
+          },
+          {
+            "key": "facts",
+            "say": "Was the post removed? Did the student realise? Has it been shared?"
+          },
+          {
+            "key": "people",
+            "say": "The patient, the student, the hospital, the school, public trust."
+          },
+          {
+            "key": "options",
+            "say": "Ignore; remove quietly; remove and report and reflect."
+          },
+          {
+            "key": "weigh",
+            "say": "Confidentiality; GMC guidance applies to students; intent matters for the response."
+          },
+          {
+            "key": "decide",
+            "say": "Remove immediately, report to the school, apologise if appropriate."
+          },
+          {
+            "key": "safeguard",
+            "say": "Reflection, training for the cohort, check where it was shared."
+          }
+        ],
+        "modelAnswer": "The core problem is that a patient has been identified online without their consent. That’s a breach of confidentiality and of their dignity. They were in hospital at a vulnerable time, and they didn’t choose to be on someone’s Instagram.\n\nI think the student probably didn’t mean any harm. They were excited about their first visit. But intent doesn’t change the effect on the patient.\n\nMedical students are held to professional standards, and the GMC has guidance on social media for doctors and students. Medical schools have fitness to practise processes for exactly this kind of situation.\n\nSo the first step is to remove the post straight away. If I were their friend, I’d tell them directly. Then the student should tell their medical school. Being honest early matters, because hiding it would be much more serious.\n\nI think the response should be proportionate. For a first mistake with no intent to harm, reflection and learning are probably right, but the hospital may also need to tell the patient, which is their right.\n\nFinally, it’s a sign that students might need clearer guidance before hospital visits, so the school could use this for training.\n\nSo: remove, report honestly, reflect, and prevent it happening again.",
+        "modelNotes": [
+          {
+            "step": "frame",
+            "why": "Starts with the patient."
+          },
+          {
+            "step": "weigh",
+            "why": "Separates intent from impact."
+          },
+          {
+            "step": "safeguard",
+            "why": "Proportionate, with prevention."
+          }
+        ],
+        "pitfalls": [
+          "Minimising it.",
+          "Calling for expulsion straight away.",
+          "Ignoring the patient’s perspective."
+        ],
+        "followUps": [
+          "What if you saw a friend’s post like this?",
+          "Should medical students be allowed to post about placements at all?",
+          "What is fitness to practise?"
+        ],
+        "practice": [
+          {
+            "prompt": "A doctor posts political opinions on X.",
+            "twist": "Freedom of speech vs professionalism."
+          },
+          {
+            "prompt": "A student is filmed drunk at a party.",
+            "twist": "Off-duty behaviour."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "GMC guidance “Using social media as a medical professional” applies to doctors, and medical schools expect students to follow the same principles.",
+            "source": "GMC, gmc-uk.org; Medical Schools Council, Achieving good medical practice",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-candour",
+      "style": "core",
+      "domain": "Values and professionalism",
+      "attributes": [
+        "cultural",
+        "ethics",
+        "comm"
+      ],
+      "title": "Owning up to a mistake",
+      "scenario": "A junior doctor realises she prescribed a patient the wrong dose of a medicine yesterday. The patient had a mild reaction but is now fine and doesn’t know why it happened.",
+      "question": "What should the doctor do?",
+      "keyPoints": [
+        "Patient safety first: check the patient is safe now",
+        "Professional duty of candour: tell the patient, apologise, explain",
+        "Report through the incident system",
+        "Tell her senior; learning, not blame",
+        "Support for the doctor",
+        "System fixes"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you understand the duty to be open and honest when things go wrong, and how that fits with learning and support. Marked on respect, ethical reasoning and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Puts the patient’s safety first.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Knows the duty of candour: tell the patient, apologise and explain.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Reports the incident so others can learn.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Involves a senior and seeks support.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Sees mistakes as a system issue as well as a personal one.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Reflects on how hard it is to own up.",
+            "attribute": "cultural"
+          }
+        ],
+        "levels": {
+          "developing": "“It’s fine now, so no need to tell anyone.”",
+          "competent": "Says to tell the patient, but misses reporting or support.",
+          "strong": "Safety, candour, reporting, senior involvement, support and system learning."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Fear of blame versus honesty with the patient."
+          },
+          {
+            "key": "facts",
+            "say": "Is the patient safe? What exactly happened? Any ongoing risk?"
+          },
+          {
+            "key": "people",
+            "say": "Patient, family, the doctor, the team, future patients."
+          },
+          {
+            "key": "options",
+            "say": "Say nothing; tell a senior only; be open with the patient and report."
+          },
+          {
+            "key": "weigh",
+            "say": "Duty of candour; trust; learning culture."
+          },
+          {
+            "key": "decide",
+            "say": "Check safety, tell a senior, tell the patient, apologise, report."
+          },
+          {
+            "key": "safeguard",
+            "say": "Reflection, support, system fix like prescribing checks."
+          }
+        ],
+        "modelAnswer": "The first thing is to make sure the patient is safe now, and that there’s no ongoing risk from the wrong dose.\n\nThen she has a professional duty of candour. Doctors must be open and honest with patients when something goes wrong. That means telling the patient what happened, apologising, explaining what it means for them and what’s being done. Saying sorry isn’t admitting legal liability. It’s the right thing to do.\n\nShe should tell her senior, who can help her plan the conversation and support her. She should also report it through the hospital’s incident reporting system. That isn’t about punishment. Reporting helps the hospital spot patterns, such as a confusing prescribing screen, and stop it happening to someone else.\n\nI think it would be very hard to own up. You’d be frightened about what people think of you. But hiding it would damage trust far more if it came out, and the patient has a right to know.\n\nAfterwards, she should reflect on what happened, and get support. Doctors who make mistakes can be badly affected too.\n\nSo: make the patient safe, tell a senior, tell the patient honestly with an apology, report it, and learn from it.",
+        "modelNotes": [
+          {
+            "step": "decide",
+            "why": "Clear sequence of actions."
+          },
+          {
+            "step": "weigh",
+            "why": "Knows an apology isn’t an admission of liability."
+          },
+          {
+            "step": "safeguard",
+            "why": "Mentions support for the doctor and system learning."
+          }
+        ],
+        "pitfalls": [
+          "Saying nothing because no harm was done.",
+          "Treating it as purely personal blame.",
+          "Forgetting incident reporting."
+        ],
+        "followUps": [
+          "What if her senior told her not to tell the patient?",
+          "Why do doctors sometimes hide mistakes?",
+          "What is a no-blame culture?"
+        ],
+        "practice": [
+          {
+            "prompt": "You notice a colleague’s mistake.",
+            "twist": "Someone else’s error."
+          },
+          {
+            "prompt": "You made a mistake on placement as a student.",
+            "twist": "Student version."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "The GMC and NMC joint guidance “Openness and honesty when things go wrong: the professional duty of candour” requires telling patients, apologising and explaining.",
+            "source": "GMC, gmc-uk.org",
+            "checked": "13 Dec 2026"
+          },
+          {
+            "fact": "In England, providers also have a statutory duty of candour (Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 20).",
+            "source": "Care Quality Commission, cqc.org.uk",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-sit-exam-cheating",
+      "style": "situational",
+      "domain": "Situational",
+      "attributes": [
+        "ethics",
+        "team",
+        "comm"
+      ],
+      "title": "A friend cheating in an exam",
+      "scenario": "You are a second-year medical student. Before an exam, your close friend tells you they have seen the questions, which were leaked online, and offers to share them.",
+      "question": "What would you do?",
+      "keyPoints": [
+        "Refuses to look",
+        "Encourages friend not to use them and to report",
+        "Considers patient safety and fairness",
+        "Reports to the medical school if needed",
+        "Supports the friend",
+        "Reflects on loyalty vs integrity"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you put honesty and fairness first while treating your friend with care. Marked on ethical reasoning, teamwork and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Refuses to look at the questions.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Talks to the friend honestly about the risks.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Recognises unfairness to others and the link to patient safety.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Knows the school must be told about a leak.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Supports the friend through it.",
+            "attribute": "team"
+          },
+          {
+            "point": "Acknowledges the pull of loyalty.",
+            "attribute": "ethics"
+          }
+        ],
+        "levels": {
+          "developing": "Looks at them “just once”.",
+          "competent": "Refuses but doesn’t act on the leak.",
+          "strong": "Refuses, encourages the friend to come forward, ensures the school knows, and supports the friend."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Loyalty to a friend versus honesty and fairness."
+          },
+          {
+            "key": "facts",
+            "say": "Is it real? How widely shared? Has the friend used it?"
+          },
+          {
+            "key": "people",
+            "say": "Friend, other students, the school, future patients."
+          },
+          {
+            "key": "options",
+            "say": "Look; ignore; refuse and encourage friend to report; report myself."
+          },
+          {
+            "key": "weigh",
+            "say": "Fairness, patient safety, probity, the friend’s future."
+          },
+          {
+            "key": "decide",
+            "say": "Refuse, urge them to tell the school; tell the school if they won’t."
+          },
+          {
+            "key": "safeguard",
+            "say": "Support them; be honest with them about what I’ll do."
+          }
+        ],
+        "modelAnswer": "My first response would be not to look at them.\n\nThis is a conflict between loyalty to a friend and honesty. Medical exams exist to make sure doctors are safe, so cheating isn’t just unfair to other students. It could mean someone becomes a doctor without the knowledge they need. And honesty, or probity, is central to being a doctor.\n\nI’d talk to my friend privately. I’d ask whether they’d actually looked at them, and explain that if this comes out, it could end their career, whereas coming forward now would be treated very differently.\n\nThe leak itself has to be dealt with, because it affects the whole year. I’d encourage my friend to tell the medical school, and offer to go with them. If they refused, I’d tell them honestly that I’d have to tell the school myself, because I couldn’t sit the exam knowing it was compromised. I’d focus on the leak rather than trying to get my friend in trouble.\n\nIt would be really hard, and I might lose the friendship for a while. But I think a good friend tells you the truth, and I’d still support them afterwards.",
+        "modelNotes": [
+          {
+            "step": "decide",
+            "why": "Clear action with loyalty respected."
+          },
+          {
+            "step": "weigh",
+            "why": "Links to patient safety and probity."
+          },
+          {
+            "step": "safeguard",
+            "why": "Honest with the friend about next steps."
+          }
+        ],
+        "pitfalls": [
+          "Looking “just once”.",
+          "Reporting the friend without speaking to them.",
+          "Ignoring the leak."
+        ],
+        "followUps": [
+          "What if the friend had already used them?",
+          "Would you report a stranger?",
+          "What is probity?"
+        ],
+        "practice": [
+          {
+            "prompt": "You see a classmate copying in an exam.",
+            "twist": "Witnessing."
+          },
+          {
+            "prompt": "A friend asks you to sign them in to a lecture.",
+            "twist": "Lower stakes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-sit-alcohol-colleague",
+      "style": "situational",
+      "domain": "Situational",
+      "attributes": [
+        "ethics",
+        "team",
+        "comm"
+      ],
+      "title": "A colleague who smells of alcohol",
+      "scenario": "You are a foundation doctor arriving for a morning shift. A senior colleague you like and respect smells strongly of alcohol and seems unsteady. They are about to start a clinic.",
+      "question": "What would you do?",
+      "keyPoints": [
+        "Patient safety first",
+        "Speaks privately and kindly to the colleague",
+        "Escalates to the consultant or clinical lead if needed",
+        "Doesn’t confront publicly",
+        "Considers colleague’s wellbeing and support",
+        "Follows local policy"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you put patient safety first while treating a colleague with compassion and escalating appropriately. Marked on ethical reasoning, teamwork and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Puts patient safety first: the clinic shouldn’t go ahead with this colleague.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Speaks to them privately and kindly.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Escalates to a senior if they don’t step back.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Avoids public confrontation or gossip.",
+            "attribute": "team"
+          },
+          {
+            "point": "Thinks about the colleague’s wellbeing and support.",
+            "attribute": "team"
+          },
+          {
+            "point": "Knows GMC guidance on raising concerns.",
+            "attribute": "ethics"
+          }
+        ],
+        "levels": {
+          "developing": "Ignores it because they’re senior.",
+          "competent": "Escalates but without compassion.",
+          "strong": "Safety first, private and kind approach, escalation if needed, and support for the colleague."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Patient safety versus loyalty and hierarchy."
+          },
+          {
+            "key": "facts",
+            "say": "Am I sure? Could there be another explanation?"
+          },
+          {
+            "key": "people",
+            "say": "Patients, colleague, team, me."
+          },
+          {
+            "key": "options",
+            "say": "Ignore; confront publicly; speak privately and escalate if needed."
+          },
+          {
+            "key": "weigh",
+            "say": "Duty to raise concerns; compassion for colleague."
+          },
+          {
+            "key": "decide",
+            "say": "Speak privately; if they continue, tell the consultant or clinical lead immediately."
+          },
+          {
+            "key": "safeguard",
+            "say": "Support via occupational health; document."
+          }
+        ],
+        "modelAnswer": "My priority would be the patients. If someone is under the influence and unsteady, they shouldn’t be seeing patients this morning.\n\nI’d speak to my colleague privately and gently. Something like, ‘I’m worried about you. You don’t seem yourself this morning.’ It’s possible there’s another explanation, like illness, so I’d keep an open mind. But I’d say honestly that I don’t think they should run clinic.\n\nIf they agreed to step back, I’d help them go home safely and let the consultant or clinical lead know so the clinic can be covered.\n\nIf they refused, I’d have to escalate straight away to the consultant or clinical lead. That would be very hard, especially with someone I respect. But GMC guidance is clear that doctors must raise concerns when patient safety is at risk.\n\nI wouldn’t confront them in front of others or talk about it with colleagues, because they deserve dignity.\n\nI’d also think about them as a person. Drinking before work might mean they’re struggling, and there is support, like occupational health and services for doctors. The aim is to protect patients and help the colleague, not to punish them.",
+        "modelNotes": [
+          {
+            "step": "decide",
+            "why": "Safety-first with a clear escalation route."
+          },
+          {
+            "step": "weigh",
+            "why": "Knows the duty to raise concerns."
+          },
+          {
+            "step": "safeguard",
+            "why": "Compassion and support."
+          }
+        ],
+        "pitfalls": [
+          "Ignoring it because they are senior.",
+          "Confronting them in public.",
+          "Calling the police first."
+        ],
+        "followUps": [
+          "What if they asked you to keep it quiet?",
+          "What support exists for doctors with addiction?",
+          "What if it happened again?"
+        ],
+        "practice": [
+          {
+            "prompt": "A colleague seems exhausted after nights.",
+            "twist": "Fatigue."
+          },
+          {
+            "prompt": "A nurse is rude to a patient.",
+            "twist": "Behaviour concern."
+          }
+        ],
+        "knowledge": [
+          {
+            "fact": "GMC guidance “Raising and acting on concerns about patient safety” says doctors must act promptly when patient safety may be at risk.",
+            "source": "GMC, gmc-uk.org",
+            "checked": "13 Dec 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk-sit-prioritise",
+      "style": "situational",
+      "domain": "Situational",
+      "attributes": [
+        "flex",
+        "critical",
+        "team"
+      ],
+      "title": "Too many tasks",
+      "scenario": "You are a foundation doctor at 4.30 pm. You have five tasks: (A) a patient’s blood results show a dangerously high potassium; (B) a relative wants an update; (C) discharge letters for two patients waiting to go home; (D) your consultant asked you to book a scan for tomorrow; (E) you haven’t eaten since breakfast.",
+      "question": "In what order would you do these, and why?",
+      "keyPoints": [
+        "Urgent clinical risk first (A)",
+        "Clear criteria: urgency, risk, deadlines, who else can help",
+        "Delegates or asks for help where possible",
+        "Doesn’t forget the relative; sets expectations",
+        "Discharges unblock beds",
+        "Self-care matters for safety"
+      ],
+      "status": "staging",
+      "guide": {
+        "type": "prioritise",
+        "whatItTests": "Whether you can prioritise clearly by risk, explain your reasons, use the team and look after yourself. Marked on problem solving, critical thinking and teamwork.",
+        "goodLooksLike": [
+          {
+            "point": "States the criteria first: patient safety, urgency, deadlines.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Puts the high potassium first and escalates.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Recognises discharges free beds and matter to patients.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Manages the relative’s expectations rather than ignoring them.",
+            "attribute": "team"
+          },
+          {
+            "point": "Delegates or asks for help where appropriate.",
+            "attribute": "team"
+          },
+          {
+            "point": "Includes eating, as tired doctors make mistakes.",
+            "attribute": "flex"
+          }
+        ],
+        "levels": {
+          "developing": "Random order with no reasons.",
+          "competent": "Correct first choice, weaker reasoning for the rest.",
+          "strong": "Clear criteria, a justified order, delegation, and self-care framed as safety."
+        },
+        "steps": [
+          {
+            "key": "criteria",
+            "say": "Risk to life, time-critical tasks, who else can help."
+          },
+          {
+            "key": "rank",
+            "say": "A, then quick message to B, then D, then C, with E squeezed in."
+          },
+          {
+            "key": "justify",
+            "say": "Potassium can cause heart arrhythmias; scans need booking before cut-off; discharges free beds."
+          },
+          {
+            "key": "delegate",
+            "say": "Ask the nurse to tell the relative when I’ll come; ask a colleague to help with letters."
+          },
+          {
+            "key": "review",
+            "say": "If another patient becomes unwell, re-prioritise."
+          }
+        ],
+        "modelAnswer": "I’d prioritise by risk to patients first, then time deadlines, then what others can help with.\n\nFirst is A, the high potassium. That can cause dangerous heart rhythms, so I’d review the patient, check an ECG, start treatment and tell my senior straight away.\n\nWhile that’s happening, I’d ask the nurse to let the relative know I’ll come and update them in, say, an hour. I don’t want to ignore them, but it’s not as urgent, and setting expectations stops them waiting anxiously.\n\nNext I’d book the scan, D, because departments often have a cut-off time for next-day requests, and it’s quick.\n\nThen the discharge letters, C. Patients are waiting to go home, and their beds are needed. If I’m behind, I’d ask another doctor on the team if they could help with one.\n\nThen I’d update the relative, B, properly.\n\nAnd E. Eating can feel like the least important, but it isn’t optional. Tired, hungry doctors make mistakes. I’d grab something quickly between tasks.\n\nIf another patient became unwell, I’d re-prioritise, and I’d tell my senior if I couldn’t get everything done safely.",
+        "modelNotes": [
+          {
+            "step": "criteria",
+            "why": "States criteria before ranking."
+          },
+          {
+            "step": "delegate",
+            "why": "Uses the team."
+          },
+          {
+            "step": "review",
+            "why": "Knows the plan can change."
+          }
+        ],
+        "pitfalls": [
+          "Doing tasks in the order listed.",
+          "Ignoring the relative.",
+          "Skipping food as a badge of honour."
+        ],
+        "followUps": [
+          "What if the consultant insisted the scan came first?",
+          "What if you couldn’t reach your senior?",
+          "How do you know when to ask for help?"
+        ],
+        "practice": [
+          {
+            "prompt": "Revision, a shift at work and a friend’s birthday on the same day.",
+            "twist": "Personal version."
+          },
+          {
+            "prompt": "Three patients ask for you at once.",
+            "twist": "Ward version."
+          }
+        ]
+      }
+    }
+  ]
+}

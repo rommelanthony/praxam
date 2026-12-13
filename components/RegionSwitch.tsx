@@ -17,7 +17,7 @@ const content: Record<Region, { title: string; rows: { k: string; v: string }[] 
     rows: [
       { k: 'UCAT', v: 'All four subtests with official timings, passage sets, full mocks and topic analytics. Mocks show SJ as an estimated Band 1–4, the way UCAT (UK) reports it.' },
       { k: 'Pathway', v: 'All UK medical schools in the free Pathway Planner, with UCAS deadlines, UCAT and GAMSAT timing, and personal statement feedback.' },
-      { k: 'Interviews', v: 'MMI drills and the story bank work for UK MMIs and panel interviews. Stations are written for NZ and AU schools for now.' },
+      { k: 'Interviews', v: 'UK MMI stations and a panel-interview format: motivation, ethics and UK law, the NHS, health inequalities, role-plays, NHS values and Good medical practice, each with an answer guide.' },
       { k: 'Casper', v: 'Few UK schools use Casper. The practice is here if one of yours does.' },
     ],
   },
