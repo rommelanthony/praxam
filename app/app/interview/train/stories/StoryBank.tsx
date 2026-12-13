@@ -8,16 +8,19 @@ import { openPaywall } from '@/components/PaywallModal';
 import { postAi } from '@/components/mmi/TrainAiResult';
 import { missingParts, PRIVACY_NOTE, STORY_FIELDS, STORY_LIMIT, STORY_TARGET, TITLE_MAX, type StoryField } from '@/lib/mmi/train/stories';
 
-export type StoryRow = { id: string; title: string; situation: string; action: string; result: string; reflection: string; attributes: string[]; tightened: string | null };
+export type StoryRow = { id: string; title: string; situation: string; action: string; result: string; reflection: string; attributes: string[]; tightened: string | null; experienceId: string | null };
 type Attr = { key: string; label: string; description: string };
+export type ActivityOption = { id: string; title: string };
 type Draft = Omit<StoryRow, 'id' | 'tightened'> & { id?: string };
 
-const EMPTY: Draft = { title: '', situation: '', action: '', result: '', reflection: '', attributes: [] };
+const EMPTY: Draft = { title: '', situation: '', action: '', result: '', reflection: '', attributes: [], experienceId: null };
 const PART_LABEL: Record<StoryField, string> = { situation: 'situation', action: 'what you did', result: 'result', reflection: 'reflection' };
 
-export default function StoryBank({ edition, pro, attributes, initial }: { edition: Edition; pro: boolean; attributes: Attr[]; initial: StoryRow[] }) {
+export default function StoryBank({ edition, pro, attributes, initial, activities = [], start }: { edition: Edition; pro: boolean; attributes: Attr[]; initial: StoryRow[]; activities?: ActivityOption[]; start?: ActivityOption | null }) {
   const [stories, setStories] = useState<StoryRow[]>(initial);
-  const [draft, setDraft] = useState<Draft | null>(initial.length ? null : { ...EMPTY });
+  // Opened from the experience planner (?activity=): start a draft linked to that activity.
+  const [draft, setDraft] = useState<Draft | null>(start ? { ...EMPTY, title: start.title, experienceId: start.id } : initial.length ? null : { ...EMPTY });
+  const activityTitle = (id: string | null) => (id ? activities.find((a) => a.id === id)?.title ?? null : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
@@ -74,7 +77,10 @@ export default function StoryBank({ edition, pro, attributes, initial }: { editi
       <p className="text-ink-soft mb-2 max-w-[66ch]">
         Interviewers ask about your own experiences. Have {STORY_TARGET} or so ready, each written as what happened, what you did, how it turned out and what you learnt. One good story can answer several questions.
       </p>
-      <p className="mb-6 rounded-md bg-surface-cool p-3 text-[14px] text-ink-soft">🔒 {PRIVACY_NOTE}</p>
+      <p className="mb-3 rounded-md bg-surface-cool p-3 text-[14px] text-ink-soft">🔒 {PRIVACY_NOTE}</p>
+      <p className="mb-6 text-[14px] text-ink-soft">
+        This is also your STAR journal for the <Link href="/pathway/experiences" className="text-teal-deep underline underline-offset-2">experience planner</Link>: link a story to an activity to see your gaps in one place.
+      </p>
 
       <section className="mb-8" aria-labelledby="cov">
         <div className="flex flex-wrap items-end justify-between gap-2 mb-2">
@@ -92,7 +98,7 @@ export default function StoryBank({ edition, pro, attributes, initial }: { editi
       </section>
 
       {draft ? (
-        <StoryForm draft={draft} setDraft={setDraft} attributes={attributes} onSave={save} onCancel={() => { setDraft(null); setError(''); }} busy={busy} error={error} canCancel={stories.length > 0} />
+        <StoryForm draft={draft} setDraft={setDraft} attributes={attributes} activities={activities} onSave={save} onCancel={() => { setDraft(null); setError(''); }} busy={busy} error={error} canCancel={stories.length > 0} />
       ) : (
         <div className="mb-6 flex flex-wrap gap-3">
           <button type="button" className="btn btn-teal" onClick={() => setDraft({ ...EMPTY, attributes: gaps.slice(0, 1).map((g) => g.key) })} disabled={stories.length >= STORY_LIMIT}>
@@ -126,6 +132,7 @@ export default function StoryBank({ edition, pro, attributes, initial }: { editi
                   )}
                 </div>
               </div>
+              {activityTitle(s.experienceId) && <p className="mb-2 text-[13.5px] text-ink-muted">From: {activityTitle(s.experienceId)}</p>}
               {s.attributes.length > 0 && (
                 <ul className="mb-3 flex flex-wrap gap-2">
                   {s.attributes.map((a) => <li key={a} className="rounded-pill bg-surface-cool px-2 py-0.5 text-[12.5px] font-semibold text-navy">{label(a)}</li>)}
@@ -171,10 +178,11 @@ export default function StoryBank({ edition, pro, attributes, initial }: { editi
   );
 }
 
-function StoryForm({ draft, setDraft, attributes, onSave, onCancel, busy, error, canCancel }: {
+function StoryForm({ draft, setDraft, attributes, activities, onSave, onCancel, busy, error, canCancel }: {
   draft: Draft;
   setDraft: (d: Draft) => void;
   attributes: Attr[];
+  activities: ActivityOption[];
   onSave: () => void;
   onCancel: () => void;
   busy: boolean;
@@ -193,6 +201,20 @@ function StoryForm({ draft, setDraft, attributes, onSave, onCancel, busy, error,
         placeholder="For example: Running the junior coding club"
         className="mt-1 mb-4 w-full min-h-[44px] rounded-md border-2 border-line bg-surface px-3 text-[15px] text-ink focus:border-navy focus:outline-none"
       />
+      {activities.length > 0 && (
+        <>
+          <label htmlFor="st-activity" className="block font-semibold text-navy">Which activity is it from? <span className="font-normal text-ink-muted">· optional</span></label>
+          <select
+            id="st-activity"
+            value={draft.experienceId ?? ''}
+            onChange={(e) => setDraft({ ...draft, experienceId: e.target.value || null })}
+            className="mt-1 mb-4 w-full min-h-[44px] rounded-md border-2 border-line bg-surface px-3 text-[15px] text-ink focus:border-navy focus:outline-none"
+          >
+            <option value="">Not linked</option>
+            {activities.map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
+          </select>
+        </>
+      )}
       {STORY_FIELDS.map((f) => (
         <div key={f.key} className="mb-4">
           <label htmlFor={`st-${f.key}`} className="block font-semibold text-navy">{f.label} <span className="font-normal text-ink-muted">· {f.hint}</span></label>

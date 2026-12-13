@@ -5,6 +5,7 @@
 // ?view=plan opens the plan; ?year=&add= (share links, old /guide/planner links)
 // merge into the saved plan.
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { usePlan } from '@/lib/guide/usePlan';
 import GuideExplorer from './GuideExplorer';
@@ -69,6 +70,13 @@ export default function Pathway() {
               {label}
             </button>
           ))}
+          <Link
+            href="/pathway/experiences"
+            className="flex items-center gap-2 rounded-md px-4 py-2 text-[15px] text-ink-soft hover:text-navy transition-colors"
+          >
+            <span className="num w-5 h-5 rounded-full grid place-items-center text-[11.5px] bg-surface-cool text-ink-soft">3</span>
+            Experiences
+          </Link>
         </div>
         <label className="flex items-center gap-2 text-[14.5px] text-ink-soft">
           I finish school in
