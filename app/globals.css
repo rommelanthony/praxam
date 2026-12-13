@@ -113,8 +113,8 @@
   /* Hero */
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 8vw, 104px); }
   .hero-title {
-    font-size: clamp(2.7rem, 6.2vw, 4.9rem);
-    line-height: 1.0; letter-spacing: -0.025em;
+    font-size: clamp(2.4rem, 4.6vw, 3.7rem);
+    line-height: 1.04; letter-spacing: -0.025em;
     @apply font-semibold mb-6 text-navy;
   }
   .hero-sub {
