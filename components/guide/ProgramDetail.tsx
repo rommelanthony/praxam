@@ -1,12 +1,15 @@
-// One medicine program, fully expanded. Works in server and client components.
+'use client';
+// One medicine program: four key facts up front, everything else behind tabs so
+// students aren't hit with the whole page at once.
+import { useState } from 'react';
 import Link from 'next/link';
 import type { Program, School } from '@/lib/guide/types';
 import { ENTRY_HELP, ENTRY_LABEL } from '@/lib/guide/schools';
-import { NCEA_NOTE, PORTALS, TESTS, alevelFor, ibFor } from '@/lib/guide/shared';
-import { MONTHS } from '@/lib/guide/planner';
+import { PORTALS, TESTS, alevelFor, ibFor } from '@/lib/guide/shared';
+import { MONTHS, nextDeadline } from '@/lib/guide/planner';
 import { findTemplate } from '@/lib/guide/templates';
 
-const TEST_LABEL: Record<string, string> = { ucat: 'UCAT ANZ', gamsat: 'GAMSAT', casper: 'Casper', psychometric: 'Own psychometric test', none: 'No admissions test' };
+export const TEST_LABEL: Record<string, string> = { ucat: 'UCAT ANZ', gamsat: 'GAMSAT', casper: 'Casper', psychometric: 'Own online test', none: 'No test' };
 
 export function EntryBadge({ entry }: { entry: Program['entry'] }) {
   const tone = entry === 'undergrad' ? 'bg-teal-soft text-teal-deep' : entry === 'provisional' ? 'bg-mark text-navy' : 'bg-violet-soft text-violet';
@@ -17,131 +20,247 @@ export function EntryBadge({ entry }: { entry: Program['entry'] }) {
   );
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+/** Short score line for summaries and the compare table. */
+export function scoreLine(p: Program): string {
+  if (p.atar?.min !== undefined) return `ATAR ${p.atar.min}+`;
+  if (p.entry === 'graduate') return 'Degree + GPA';
+  if (p.timing === 'first-year') return 'First-year GPA';
+  return 'No set minimum';
+}
+
+function scoreSub(p: Program): string | undefined {
+  const min = p.atar?.min;
+  if (min === undefined) return p.grades ? p.grades.split('.')[0] : undefined;
+  const eq = `≈ ${ibFor(min).replace('about ', '')}${min <= 98 ? ` · A-levels ${alevelFor(min).replace('about ', '')}` : ''}`;
+  return p.atar?.typical ? `${p.atar.typical} · ${eq}` : eq;
+}
+
+export function testsLine(p: Program): string {
+  return p.tests.map((t) => TEST_LABEL[t]).join(' + ');
+}
+
+export function hasInterview(p: Program): boolean {
+  return !/^No interview/i.test(p.interview);
+}
+
+function Fact({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
-    <div className="grid sm:grid-cols-[170px_1fr] gap-1 sm:gap-6 py-3.5 border-t border-line">
-      <dt className="font-mono text-[12px] uppercase tracking-wider text-ink-muted pt-0.5">{label}</dt>
-      <dd className="text-[15px] text-ink leading-relaxed">{children}</dd>
+    <div className="min-w-0">
+      <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{label}</dt>
+      <dd className="text-[15px] font-semibold text-navy leading-snug mt-0.5">{value}</dd>
+      {sub && <dd className="text-[12.5px] text-ink-muted leading-snug mt-0.5">{sub}</dd>}
     </div>
   );
 }
+
+const TABS = ['Requirements', 'Tests & interview', 'Dates', 'How to apply', 'Costs', 'Pathways'] as const;
+type Tab = (typeof TABS)[number];
 
 function fmtDate(month: number, day: number | undefined, year: number, approx?: boolean) {
   return `${approx || !day ? '' : day + ' '}${MONTHS[month - 1]} ${year}${approx ? ' (approx.)' : ''}`;
 }
 
-export default function ProgramDetail({ school, program }: { school: School; program: Program }) {
-  const realTests = program.tests.filter((t) => t === 'ucat' || t === 'gamsat' || t === 'casper');
-  const templates = program.steps.map((s) => s.templateId).filter((x): x is string => !!x);
+const linkCls = 'underline decoration-line-strong underline-offset-2 hover:decoration-navy';
+
+export default function ProgramDetail({
+  school, program, defaultOpen = false, compare,
+}: {
+  school: School;
+  program: Program;
+  defaultOpen?: boolean;
+  compare?: { checked: boolean; disabled: boolean; toggle: () => void };
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const [tab, setTab] = useState<Tab>('Requirements');
+  const tabs = TABS.filter((t) => t !== 'Pathways' || program.pathways.length > 0);
+  const deadline = nextDeadline(program);
+
   return (
-    <article id={program.id} className="panel p-5 md:p-7 scroll-mt-24">
-      <div className="flex flex-wrap items-center gap-2 mb-2">
-        <EntryBadge entry={program.entry} />
-        <span className="font-mono text-[12px] text-ink-muted">{school.short} · {school.city}</span>
+    <article id={program.id} className="panel scroll-mt-24 overflow-hidden">
+      <div className="p-5 md:p-6">
+        <div className="flex flex-wrap items-center gap-2 mb-1">
+          <EntryBadge entry={program.entry} />
+          <span className="font-mono text-[12px] text-ink-muted">{school.city}</span>
+        </div>
+        <h3 className="font-display text-[1.45rem] md:text-[1.6rem] leading-tight font-semibold text-navy">{school.short}</h3>
+        <p className="text-[14.5px] text-ink-soft leading-snug mb-4">{program.name}</p>
+
+        <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-4">
+          <Fact label="Length" value={program.length.replace(/\s*\([^()]*\)$/, '')} sub={ENTRY_HELP[program.entry]} />
+          <Fact label={program.atar ? 'Minimum ATAR' : 'Grades'} value={scoreLine(program)} sub={scoreSub(program)} />
+          <Fact label="Tests" value={testsLine(program)} sub={hasInterview(program) ? 'Plus an interview' : 'No interview'} />
+          <Fact
+            label="Next deadline"
+            value={deadline ? deadline.label.replace('~ ', '') : 'See the school'}
+            sub={program.timing === 'graduate' ? 'For people who already have a degree' : deadline?.estimated ? 'Estimated from last year' : deadline ? 'Confirmed date' : undefined}
+          />
+        </dl>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="btn btn-outline !py-1.5 text-[14px]">
+            {open ? 'Hide details' : 'Show details'}
+          </button>
+          <Link href={`/guide/planner?add=${program.id}`} className="text-[14px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4">Add to my plan →</Link>
+          {compare && (
+            <label className={`ml-auto flex items-center gap-2 text-[14px] ${compare.disabled && !compare.checked ? 'text-ink-muted' : 'text-ink-soft'} cursor-pointer`}>
+              <input type="checkbox" checked={compare.checked} disabled={compare.disabled && !compare.checked} onChange={compare.toggle} className="accent-[#0F7B57]" />
+              Compare
+            </label>
+          )}
+        </div>
       </div>
-      <h3 className="font-display text-[1.45rem] md:text-[1.6rem] leading-tight font-semibold text-navy mb-4">{program.name}</h3>
 
-      <dl>
-        <Row label="Length">{program.length}{program.campus ? ` · ${program.campus}` : ''}</Row>
-        <Row label="Admissions test">
-          {program.tests.map((t) => TEST_LABEL[t]).join(' + ')}
-          {program.testNote && <span className="block text-ink-soft text-[14px] mt-1">{program.testNote}</span>}
-        </Row>
-        <Row label="Interview">{program.interview}</Row>
-        {program.atar && (
-          <Row label="ATAR">
-            {program.atar.min !== undefined && <span className="num font-semibold text-navy mr-2">{program.atar.min.toFixed(2)}</span>}
-            {program.atar.note}
-            {program.atar.min !== undefined && (
-              <span className="block text-[14px] text-ink-soft mt-1.5">
-                Rough equivalents: <strong className="font-semibold">{ibFor(program.atar.min)}</strong> (IB Diploma) · <strong className="font-semibold">{alevelFor(program.atar.min)}</strong> (A-levels) · NCEA: converted by NZQA, no fixed table.{' '}
-                <Link href="/guide#equivalents" className="underline decoration-line-strong underline-offset-2">How equivalents work</Link>
-              </span>
-            )}
-          </Row>
-        )}
-        {program.grades && <Row label="Grades">{program.grades}</Row>}
-        <Row label="Prerequisites">
-          <ul className="list-disc pl-5 space-y-0.5">{program.prerequisites.map((p) => <li key={p}>{p}</li>)}</ul>
-        </Row>
-        {program.selection && <Row label="Selection">{program.selection}</Row>}
-        <Row label="How to apply">
-          <span className="flex flex-wrap gap-2 mb-1">
-            {program.applyVia.map((p) => (
-              <a key={p} href={PORTALS[p].url} target="_blank" rel="noopener noreferrer" className="btn btn-outline !py-1 !px-2.5 text-[13.5px]">{PORTALS[p].name} ↗</a>
+      {open && (
+        <div className="border-t border-line bg-paper">
+          <div role="tablist" aria-label={`${school.short} details`} className="flex overflow-x-auto no-scrollbar px-3 md:px-4 border-b border-line">
+            {tabs.map((t) => (
+              <button
+                key={t}
+                role="tab"
+                type="button"
+                aria-selected={tab === t}
+                onClick={() => setTab(t)}
+                className={`whitespace-nowrap px-3 py-3 text-[14px] border-b-2 -mb-px transition-colors ${tab === t ? 'border-navy text-navy font-semibold' : 'border-transparent text-ink-soft hover:text-navy'}`}
+              >
+                {t}
+              </button>
             ))}
-          </span>
-          {program.applyNote && <span className="block text-[14px] text-ink-soft">{program.applyNote}</span>}
-        </Row>
-        {program.keyDates.length > 0 && (
-          <Row label={`Key dates (${program.cycle} cycle)`}>
-            <ul className="space-y-1">
-              {program.keyDates.map((d) => (
-                <li key={d.id} className="flex gap-3">
-                  <span className="num text-[13.5px] text-navy whitespace-nowrap min-w-[112px]">{fmtDate(d.month, d.day, program.cycle + d.yearOffset, d.approx)}</span>
-                  <span>{d.label}</span>
-                </li>
-              ))}
-            </ul>
-            {realTests.length > 0 && (
-              <span className="block text-[14px] text-ink-soft mt-2">
-                Plus {realTests.map((t) => TESTS[t].name).join(' and ')} dates: see <Link href="/guide#tests" className="underline decoration-line-strong underline-offset-2">admissions tests</Link>.
-                Your own dates: <Link href={`/guide/planner?add=${program.id}`} className="underline decoration-line-strong underline-offset-2">add to the planner</Link>.
-              </span>
-            )}
-          </Row>
-        )}
-        <Row label="Costs">
-          <ul className="list-disc pl-5 space-y-0.5">{program.costs.map((c) => <li key={c}>{c}</li>)}</ul>
-        </Row>
-        {program.places && <Row label="Places">{program.places}</Row>}
-        {program.pathways.length > 0 && (
-          <Row label="Pathways">
-            <ul className="space-y-2">
-              {program.pathways.map((p) => (
-                <li key={p.name}>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-teal-deep mr-2">{p.kind}</span>
-                  <strong className="font-semibold">{p.name}.</strong> {p.detail}
-                </li>
-              ))}
-            </ul>
-          </Row>
-        )}
-        {templates.length > 0 && (
-          <Row label="Templates">
-            {templates.map((id) => {
-              const t = findTemplate(id);
-              return t ? <Link key={id} href={`/guide/templates/${id}`} className="underline decoration-line-strong underline-offset-2 mr-4">{t.title}</Link> : null;
-            })}
-          </Row>
-        )}
-        {program.notes?.map((n) => <Row key={n} label="Note">{n}</Row>)}
-        <Row label="Sources">
-          <ul className="space-y-0.5">
-            {program.sources.map((s) => (
-              <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:decoration-navy">{s.label} ↗</a></li>
+          </div>
+          <div role="tabpanel" className="p-5 md:p-6 text-[15px] text-ink leading-relaxed">
+            <TabBody tab={tab} school={school} program={program} />
+          </div>
+          <div className="px-5 md:px-6 pb-5 text-[13px] text-ink-muted">
+            Sources:{' '}
+            {program.sources.map((s, i) => (
+              <span key={s.url}>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noopener noreferrer" className={linkCls}>{s.label} ↗</a></span>
             ))}
-          </ul>
-          <span className="block text-[13px] text-ink-muted mt-1.5">Last checked {program.lastChecked}. Always confirm on the university&apos;s own page.</span>
-        </Row>
-      </dl>
-
-      <PrepNudge program={program} />
+            . Last checked {program.lastChecked}.
+          </div>
+          <PrepNudge program={program} />
+        </div>
+      )}
     </article>
   );
 }
 
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="font-mono text-[11.5px] uppercase tracking-wider text-ink-muted mb-1 mt-4 first:mt-0">{children}</p>;
+}
+
+function TabBody({ tab, school, program }: { tab: Tab; school: School; program: Program }) {
+  switch (tab) {
+    case 'Requirements':
+      return (
+        <div>
+          {program.atar && (
+            <>
+              <Label>ATAR</Label>
+              <p>{program.atar.note}</p>
+              {program.atar.min !== undefined && (
+                <p className="text-[14px] text-ink-soft mt-1">
+                  Rough equivalents: {ibFor(program.atar.min)} (IB Diploma), {alevelFor(program.atar.min)} (A-levels). NCEA is converted by NZQA with no fixed table.{' '}
+                  <Link href="/guide#equivalents" className={linkCls}>How this works</Link>
+                </p>
+              )}
+            </>
+          )}
+          {program.grades && (<><Label>Grades</Label><p>{program.grades}</p></>)}
+          <Label>Subjects and eligibility</Label>
+          <ul className="list-disc pl-5 space-y-0.5">{program.prerequisites.map((p) => <li key={p}>{p}</li>)}</ul>
+          {program.selection && (<><Label>How they choose</Label><p>{program.selection}</p></>)}
+        </div>
+      );
+    case 'Tests & interview':
+      return (
+        <div>
+          <Label>Admissions test</Label>
+          <p>{testsLine(program)}</p>
+          {program.testNote && <p className="text-[14px] text-ink-soft mt-1">{program.testNote}</p>}
+          {program.tests.some((t) => t === 'ucat' || t === 'gamsat' || t === 'casper') && (
+            <p className="text-[14px] mt-1">Test dates and fees: <Link href="/guide#tests" className={linkCls}>admissions tests</Link>.</p>
+          )}
+          <Label>Interview</Label>
+          <p>{program.interview}</p>
+        </div>
+      );
+    case 'Dates':
+      return program.keyDates.length ? (
+        <div>
+          <Label>Last published cycle ({program.cycle})</Label>
+          <ul className="space-y-1">
+            {program.keyDates.map((d) => (
+              <li key={d.id} className="grid grid-cols-[120px_1fr] gap-3">
+                <span className="num text-[13.5px] text-navy">{fmtDate(d.month, d.day, program.cycle + d.yearOffset, d.approx)}</span>
+                <span>{d.label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[14px] text-ink-soft mt-3">
+            Want these for your year, with test dates included? <Link href={`/guide/planner?add=${program.id}`} className={linkCls}>Add {school.short} to the planner</Link>.
+          </p>
+        </div>
+      ) : (
+        <p>{school.short} doesn&apos;t publish dates on the pages we checked. See the source links below.</p>
+      );
+    case 'How to apply':
+      return (
+        <div>
+          <Label>Where</Label>
+          <div className="flex flex-wrap gap-2">
+            {program.applyVia.map((p) => (
+              <a key={p} href={PORTALS[p].url} target="_blank" rel="noopener noreferrer" className="btn btn-outline !py-1 !px-2.5 text-[13.5px] bg-surface">{PORTALS[p].name} ↗</a>
+            ))}
+          </div>
+          {program.applyNote && <p className="text-[14px] text-ink-soft mt-2">{program.applyNote}</p>}
+          <Label>Steps</Label>
+          <ol className="list-decimal pl-5 space-y-1">
+            {program.steps.map((s) => {
+              const t = s.templateId ? findTemplate(s.templateId) : undefined;
+              return (
+                <li key={s.label}>
+                  {s.label}
+                  {t && <> · <Link href={`/guide/templates/${t.id}`} className="text-teal-deep underline decoration-teal/40 underline-offset-2">template</Link></>}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      );
+    case 'Costs':
+      return (
+        <div>
+          <ul className="list-disc pl-5 space-y-0.5">{program.costs.map((c) => <li key={c}>{c}</li>)}</ul>
+          {program.places && (<><Label>Places</Label><p>{program.places}</p></>)}
+          {program.tests.filter((t): t is 'ucat' | 'gamsat' => t === 'ucat' || t === 'gamsat').map((t) => (
+            <p key={t} className="text-[14px] text-ink-soft mt-2">{TESTS[t].name}: {TESTS[t].fees[0]}.</p>
+          ))}
+        </div>
+      );
+    case 'Pathways':
+      return (
+        <ul className="space-y-2.5">
+          {program.pathways.map((p) => (
+            <li key={p.name}>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-teal-deep mr-2">{p.kind}</span>
+              <strong className="font-semibold">{p.name}.</strong> {p.detail}
+            </li>
+          ))}
+        </ul>
+      );
+  }
+}
+
 function PrepNudge({ program }: { program: Program }) {
-  const items: { href: string; text: string }[] = [];
-  if (program.tests.includes('ucat')) items.push({ href: '/sign-up', text: 'Practise UCAT with full mocks' });
-  if (/MMI|mini|interview/i.test(program.interview) && !/^No interview/i.test(program.interview)) items.push({ href: '/sign-up', text: 'Train for the MMI' });
-  if (program.tests.includes('casper')) items.push({ href: '/sign-up', text: 'Try Casper-style scenarios' });
+  const items: string[] = [];
+  if (program.tests.includes('ucat')) items.push('Practise UCAT with full mocks');
+  if (/MMI|mini/i.test(program.interview)) items.push('Train for the MMI');
+  if (program.tests.includes('casper')) items.push('Try Casper-style scenarios');
   if (!items.length) return null;
   return (
-    <div className="mt-5 pt-4 border-t border-line flex flex-wrap gap-x-5 gap-y-2 items-center">
+    <div className="px-5 md:px-6 py-4 border-t border-line bg-surface flex flex-wrap gap-x-5 gap-y-2 items-center">
       <span className="font-mono text-[11.5px] uppercase tracking-wider text-ink-muted">Prepare with PracXAM</span>
-      {items.map((i) => (
-        <Link key={i.text} href={i.href} className="text-[14.5px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4 hover:decoration-teal">{i.text} →</Link>
+      {items.map((t) => (
+        <Link key={t} href="/sign-up" className="text-[14.5px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4 hover:decoration-teal">{t} →</Link>
       ))}
     </div>
   );

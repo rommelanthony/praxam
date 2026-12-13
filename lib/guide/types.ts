@@ -66,7 +66,7 @@ export type Program = {
   testNote?: string;
   interview: string;
   /** Minimum or guide ATAR / selection rank (school-leaver routes). */
-  atar?: { min?: number; note: string };
+  atar?: { min?: number; note: string; /** What offers actually look like, when the minimum is misleadingly low. */ typical?: string };
   /** Grade requirement for graduate / first-year routes. */
   grades?: string;
   prerequisites: string[];

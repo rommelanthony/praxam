@@ -74,3 +74,13 @@ test('grade equivalents', () => {
   assert.equal(alevelFor(90), 'about BBB');
   assert.equal(alevelFor(99.95), 'above AAA (A* grades likely needed)');
 });
+
+test('next deadline projects forward once the checked date has passed', async () => {
+  const { nextDeadline } = await import('../lib/guide/planner');
+  const unsw = allPrograms().find((x) => x.program.id === 'unsw-bmed-md')!.program;
+  const d = nextDeadline(unsw, new Date('2026-12-13'))!;
+  assert.equal(d.year, 2027);
+  assert.equal(d.estimated, true);
+  const early = nextDeadline(unsw, new Date('2026-08-01'))!;
+  assert.equal(early.label, '30 Sep 2026');
+});

@@ -198,3 +198,18 @@ export function toIcs(items: TimelineItem[]): string {
   lines.push('END:VCALENDAR');
   return lines.join('\r\n');
 }
+
+/** The next application deadline for a program on or after `today`, projecting
+ *  the checked cycle forward when its dates have passed. */
+export function nextDeadline(program: Program, today = new Date()): ResolvedDate | undefined {
+  const applies = program.keyDates.filter((d) => d.kind === 'apply');
+  if (!applies.length) return undefined;
+  for (let y = program.cycle; y <= program.cycle + 4; y++) {
+    const hits = applies
+      .map((kd) => resolveDate(kd, y, program.cycle))
+      .filter((d) => !isPast(d, today))
+      .sort((a, b) => sortValue(a) - sortValue(b));
+    if (hits.length) return hits[0];
+  }
+  return undefined;
+}

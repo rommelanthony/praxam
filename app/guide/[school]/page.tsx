@@ -38,7 +38,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ school:
           <p className="text-ink-soft mb-6">{school.city} · {school.programs.length} medicine program{school.programs.length > 1 ? 's' : ''}</p>
           <div className="mb-6"><Disclaimer compact /></div>
           <div className="space-y-5">
-            {school.programs.map((p) => <ProgramDetail key={p.id} school={school} program={p} />)}
+            {school.programs.map((p) => <ProgramDetail key={p.id} school={school} program={p} defaultOpen={school.programs.length === 1} />)}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/guide/planner?add=${school.programs.map((p) => p.id).join(',')}`} className="btn btn-navy">Add {school.short} to my plan</Link>

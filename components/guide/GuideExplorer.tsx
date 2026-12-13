@@ -7,7 +7,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SCHOOLS, ENTRY_HELP, ENTRY_LABEL } from '@/lib/guide/schools';
 import { COUNTRIES, REGIONS } from '@/lib/guide/shared';
 import type { EntryType } from '@/lib/guide/types';
-import ProgramDetail, { EntryBadge } from './ProgramDetail';
+import ProgramDetail from './ProgramDetail';
+import CompareTable from './CompareTable';
 
 const ENTRIES: EntryType[] = ['undergrad', 'provisional', 'graduate'];
 
@@ -61,6 +62,12 @@ export default function GuideExplorer() {
     [chosen, schools, entries],
   );
 
+  const [compare, setCompare] = useState<string[]>([]);
+  const [showCompare, setShowCompare] = useState(false);
+  function toggleCompare(id: string) {
+    setCompare((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < 3 ? [...cur, id] : cur));
+  }
+
   function toggle(e: EntryType) {
     setEntries((cur) => (cur.includes(e) ? (cur.length > 1 ? cur.filter((x) => x !== e) : cur) : [...cur, e]));
   }
@@ -68,14 +75,14 @@ export default function GuideExplorer() {
   return (
     <div>
       <div className="panel p-5 md:p-6 grid gap-4 md:grid-cols-3">
-        <Select id="g-country" label="1 · Country" value={country} onChange={(v) => { setCountry(v); setState(''); setUni(''); }}>
+        <Select id="g-country" label="Country" value={country} onChange={(v) => { setCountry(v); setState(''); setUni(''); }}>
           {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </Select>
-        <Select id="g-state" label={country === 'NZ' ? '2 · Region' : '2 · State or territory'} value={state} onChange={(v) => { setState(v); setUni(''); }}>
+        <Select id="g-state" label={country === 'NZ' ? 'Region' : 'State or territory'} value={state} onChange={(v) => { setState(v); setUni(''); }}>
           <option value="">All</option>
           {regions.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
         </Select>
-        <Select id="g-uni" label="3 · University" value={uni} onChange={setUni}>
+        <Select id="g-uni" label="University" value={uni} onChange={setUni}>
           <option value="">All universities ({schools.length})</option>
           {schools.map((s) => (
             <option key={s.id} value={s.id}>
@@ -100,44 +107,62 @@ export default function GuideExplorer() {
         </div>
       </div>
 
-      <p className="text-[14px] text-ink-muted mt-4 mb-6" aria-live="polite">
-        {list.length} program{list.length === 1 ? '' : 's'}
-        {chosen ? ` at ${chosen.short}` : ''}.{' '}
-        <Link href={`/guide/planner${list.length ? `?add=${list.map((x) => x.program.id).join(',')}` : ''}`} className="underline decoration-line-strong underline-offset-2 hover:decoration-navy">
-          Plan {list.length === 1 ? 'this' : list.length > 6 ? 'some of these' : 'these'} in the application planner →
-        </Link>
-      </p>
+      {(state || uni) && (
+        <p className="text-[14px] text-ink-muted mt-4 mb-5" aria-live="polite">
+          {list.length} program{list.length === 1 ? '' : 's'}{chosen ? ` at ${chosen.short}` : ''}. Tap <strong className="font-semibold text-ink-soft">Show details</strong> for requirements, dates, costs and how to apply, or tick <strong className="font-semibold text-ink-soft">Compare</strong> on up to three.
+        </p>
+      )}
+      {!state && !uni && <div className="mt-6" />}
 
-      {chosen ? (
-        <div className="space-y-5">
-          {list.map(({ school, program }) => <ProgramDetail key={program.id} school={school} program={program} />)}
-          <Link href={`/guide/${chosen.id}`} className="inline-block text-[14.5px] text-ink-soft underline decoration-line-strong underline-offset-4">Shareable page for {chosen.short} →</Link>
+      {!state && !uni ? (
+        <div>
+          <p className="text-[15px] text-ink-soft mb-3">Pick {country === 'NZ' ? 'a region' : 'a state or territory'} to see its medical schools:</p>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {regions.map((r) => {
+              const n = SCHOOLS.filter((s) => s.region === r.code);
+              if (!n.length) return null;
+              return (
+                <li key={r.code}>
+                  <button type="button" onClick={() => setState(r.code)} className="panel w-full text-left p-4 hover:border-navy transition-colors">
+                    <span className="block font-semibold text-navy">{r.name}</span>
+                    <span className="block text-[13px] text-ink-muted mt-0.5">{n.map((s) => s.short).join(', ')}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ) : (
-        <ul className="grid md:grid-cols-2 gap-4">
-          {list.map(({ school, program }) => (
-            <li key={program.id}>
-              <button
-                type="button"
-                onClick={() => { setState(school.region); setUni(school.id); }}
-                className="panel w-full text-left p-5 hover:border-navy transition-colors h-full"
-              >
-                <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <EntryBadge entry={program.entry} />
-                  <span className="font-mono text-[12px] text-ink-muted">{school.region}</span>
-                </div>
-                <div className="font-semibold text-navy text-[16px]">{school.short}</div>
-                <div className="text-[14.5px] text-ink-soft leading-snug mt-0.5">{program.name}</div>
-                <div className="num text-[12.5px] text-ink-muted mt-3">
-                  {program.tests.filter((t) => t !== 'none').map((t) => t.toUpperCase()).join(' + ') || 'No test'}
-                  {program.atar?.min !== undefined ? ` · ATAR ${program.atar.min}` : ''}
-                  {' · '}{program.length}
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
+      <div className="space-y-4">
+        {list.map(({ school, program }) => (
+          <ProgramDetail
+            key={program.id}
+            school={school}
+            program={program}
+            defaultOpen={!!chosen && list.length === 1}
+            compare={{ checked: compare.includes(program.id), disabled: compare.length >= 3, toggle: () => toggleCompare(program.id) }}
+          />
+        ))}
+      </div>
       )}
+      {chosen && (
+        <Link href={`/guide/${chosen.id}`} className="inline-block mt-5 text-[14.5px] text-ink-soft underline decoration-line-strong underline-offset-4">Shareable page for {chosen.short} →</Link>
+      )}
+
+      {compare.length > 0 && (
+        <div className="sticky bottom-3 z-40 mt-6">
+          <div className="panel shadow-lg px-4 py-3 flex flex-wrap items-center gap-3">
+            <span className="text-[14px] text-ink-soft">
+              Comparing <strong className="text-navy">{compare.length}</strong> of 3
+            </span>
+            <button type="button" className="btn btn-navy !py-1.5" disabled={compare.length < 2} onClick={() => setShowCompare(true)}>
+              {compare.length < 2 ? 'Pick one more to compare' : 'Compare side by side'}
+            </button>
+            <button type="button" className="text-[13.5px] text-ink-muted underline ml-auto" onClick={() => setCompare([])}>Clear</button>
+          </div>
+        </div>
+      )}
+      {showCompare && compare.length >= 2 && <CompareTable ids={compare} onClose={() => setShowCompare(false)} />}
     </div>
   );
 }
