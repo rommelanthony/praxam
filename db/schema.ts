@@ -232,7 +232,7 @@ export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
 export const mmiAiCalls = pgTable('mmi_ai_calls', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  kind: text('kind', { enum: ['unpack', 'opening', 'ladder', 'tighten', 'personal', 'experiences'] }).notNull(),
+  kind: text('kind', { enum: ['unpack', 'opening', 'ladder', 'tighten', 'personal', 'experiences', 'statement'] }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

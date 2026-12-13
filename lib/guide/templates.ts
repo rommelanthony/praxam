@@ -19,7 +19,7 @@ export const TEMPLATES: Template[] = [
     id: 'personal-statement',
     title: 'Personal statement: why medicine',
     summary: 'A one-page statement on why you want to study medicine and what has prepared you.',
-    usedFor: ['Sydney MD Dubbo stream', 'Otago Alternative category (one page)', 'Scholarship and special-entry applications'],
+    usedFor: ['Sydney MD Dubbo stream', 'Otago Alternative category (one page)', 'Scholarship and special-entry applications', 'UK: the UCAS personal statement uses three set questions (4,000 characters in total). Use sections 1–2 for question 1, your studies for question 2 and sections 3–5 for question 3, and don\'t name one university'],
     length: 'One page or the school\'s word limit (often 300–600 words)',
     tips: [
       'Answer the exact question the school asks. Reuse ideas, never a whole statement.',

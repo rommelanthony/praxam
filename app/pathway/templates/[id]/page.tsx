@@ -45,6 +45,12 @@ export default async function TemplatePage({ params }: { params: Promise<{ id: s
         <p className="text-[14px] text-ink-muted mt-6">
           Don&apos;t submit a template as-is. Admissions teams can spot copied statements, and many check them. Use it to organise your own words.
         </p>
+        {['personal-statement', 'rural-statement', 'equity-statement'].includes(t.id) && (
+          <div className="panel p-5 mt-6 border-navy">
+            <p className="text-[15px]"><strong className="font-semibold text-navy">Written a draft?</strong> Get feedback on what panels look for, the lines to fix first and the questions an interviewer will ask.</p>
+            <Link href={`/pathway/statement?kind=${t.id === 'rural-statement' ? 'rural' : t.id === 'equity-statement' ? 'equity' : 'anz'}`} className="inline-block mt-2 text-[14.5px] font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4">Get statement feedback (Pro) →</Link>
+          </div>
+        )}
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/pathway?view=plan" className="btn btn-navy">Open my plan</Link>
           <Link href="/sign-up" className="btn btn-outline">Practise your interview answers</Link>
