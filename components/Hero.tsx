@@ -73,12 +73,16 @@ function HeroPanel() {
 export default function Hero() {
   return (
     <header className="hero">
-      <div className="container-px grid gap-12 lg:gap-16 items-center lg:grid-cols-[1.05fr_1fr]">
+      <div className="container-px grid gap-12 lg:gap-16 items-center lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <p className="eyebrow mb-5">Medicine entry prep &nbsp;/&nbsp; UK, Australia, New Zealand</p>
+          <p className="eyebrow mb-4">Medicine entry prep &nbsp;/&nbsp; UK, Australia, New Zealand</p>
+          <p className="font-display text-[clamp(1.3rem,2.2vw,1.6rem)] font-semibold text-teal-deep mb-2">Train hard.</p>
           <h1 className="hero-title">
-            Medicine entry, <span className="hl">trained properly.</span>
+            Crush the exams.<br />
+            Nail the interviews.<br />
+            <span className="hl">Get the offer.</span>
           </h1>
+          <p className="font-display italic text-[clamp(1.4rem,2.4vw,1.8rem)] text-navy -mt-2 mb-6">Become a doctor.</p>
           <p className="hero-sub">
             The UCAT, MMI interviews, Casper and the reading and reasoning skills underneath them, in one
             place. Every answer is explained, and every session tells you what to fix next.
