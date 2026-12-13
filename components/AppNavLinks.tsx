@@ -2,24 +2,25 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const links = [
+const links: { href: string; label: string; exact?: boolean; also?: string[] }[] = [
   { href: '/app', label: 'Home', exact: true },
   { href: '/app/practice', label: 'UCAT' },
   { href: '/app/mock', label: 'Mocks' },
   { href: '/app/review', label: 'Review' },
-  { href: '/app/interview', label: 'MMI' },
-  { href: '/app/casper', label: 'Casper' },
+  { href: '/app/interviews', label: 'Interviews', also: ['/app/interview', '/app/casper'] },
   { href: '/app/training', label: 'Skills' },
   { href: '/app/progress', label: 'Progress' },
 ];
 
 export default function AppNavLinks() {
   const path = usePathname() ?? '';
-  const isActive = (href: string, exact?: boolean) => (exact ? path === href : path === href || path.startsWith(href + '/'));
+  const under = (href: string) => path === href || path.startsWith(href + '/');
+  const isActive = (href: string, exact?: boolean, also?: string[]) =>
+    exact ? path === href : under(href) || (also ?? []).some(under);
   return (
     <div className="flex gap-1 items-center overflow-x-auto no-scrollbar -mx-1 px-1">
       {links.map((l) => {
-        const active = isActive(l.href, l.exact);
+        const active = isActive(l.href, l.exact, l.also);
         return (
           <Link
             key={l.href}

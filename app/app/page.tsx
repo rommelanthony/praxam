@@ -187,18 +187,18 @@ export default async function DashboardPage({
           </div>
         </section>
 
-        {/* Interview tracks */}
+        {/* Interview prep + daily */}
         <section className="flex flex-col gap-6">
-          <Link href="/app/interview" className="panel p-6 hover:border-navy transition-colors block">
-            <p className="font-mono text-[12px] font-semibold tracking-wider text-teal-deep mb-2">MMI</p>
-            <h2 className="text-[1.3rem] text-navy mb-1.5">Interview training</h2>
-            <p className="text-[14.5px] text-ink-soft">Timed stations, drills and your story bank. NZ and AU editions.</p>
-          </Link>
-          <Link href="/app/casper" className="panel p-6 hover:border-navy transition-colors block">
-            <p className="font-mono text-[12px] font-semibold tracking-wider text-teal-deep mb-2">CASPER</p>
-            <h2 className="text-[1.3rem] text-navy mb-1.5">Casper-style scenarios</h2>
-            <p className="text-[14.5px] text-ink-soft">Video and typed responses on the real timings, with example answers.</p>
-          </Link>
+          <div className="panel p-6">
+            <p className="font-mono text-[12px] font-semibold tracking-wider text-teal-deep mb-2">INTERVIEW PREP</p>
+            <h2 className="text-[1.3rem] text-navy mb-1.5">MMI and Casper</h2>
+            <p className="text-[14.5px] text-ink-soft mb-4">Timed MMI stations, training drills and Casper-style scenarios on the real timings.</p>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/app/interview" className="btn btn-outline">MMI stations</Link>
+              <Link href="/app/interview/train" className="btn btn-outline">MMI training</Link>
+              <Link href="/app/casper" className="btn btn-outline">Casper</Link>
+            </div>
+          </div>
           <Link href="/app/qotd" className="panel p-6 hover:border-navy transition-colors block">
             <p className="font-mono text-[12px] font-semibold tracking-wider text-teal-deep mb-2">DAILY</p>
             <h2 className="text-[1.3rem] text-navy mb-1.5">Question of the day</h2>

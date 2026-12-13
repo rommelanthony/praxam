@@ -10,6 +10,8 @@ export type Track = {
   points: string[];
   /** Parts of a live track that are still being built. Shown as 'coming'. */
   soon?: string[];
+  /** Optional sub-groups, e.g. MMI and Casper inside Interview prep. */
+  sections?: { label: string; points: string[] }[];
   cta: string;
 };
 
@@ -32,37 +34,36 @@ export const TRACKS: Track[] = [
   {
     id: 'interviews',
     status: 'live',
-    tag: '02 · MMI',
-    title: 'Multiple mini interviews',
-    blurb: 'Stations across ethics, communication, motivation, teamwork and data, with separate New Zealand and Australian editions.',
-    points: [
-      'Timed circuits with prep and answer clocks',
-      'Answer out loud or type; get feedback on structure',
-      'Drills: spot the type, strong or weak, follow-up ladder',
-      'Story bank for your own experiences',
-      'Answer guides with what strong answers cover',
+    tag: '02 · Interview prep',
+    title: 'MMI and Casper',
+    blurb: 'Everything after the exam: multiple mini interviews with NZ and Australian editions, and Casper-style scenarios on the real clock.',
+    points: [],
+    sections: [
+      {
+        label: 'MMI',
+        points: [
+          'Timed circuits with prep and answer clocks',
+          'Answer out loud or type; get feedback on structure',
+          'Drills: spot the type, strong or weak, follow-up ladder',
+          'Story bank and answer guides',
+        ],
+      },
+      {
+        label: 'Casper',
+        points: [
+          'Video and typed scenarios on official timings',
+          'Full and half-length sittings',
+          'Example answers at four levels',
+          'Typing-speed drill',
+        ],
+      },
     ],
-    cta: 'Try an MMI station',
-  },
-  {
-    id: 'casper',
-    status: 'live',
-    tag: '03 · Casper',
-    title: 'Casper-style situational test',
-    blurb: 'Video and typed scenarios on the same clock as the real thing, with example responses at four levels so you can see what good looks like.',
-    points: [
-      'Video: 2 questions, 1 minute each',
-      'Typed: 2 questions, 3.5 minutes for both',
-      'Full and half-length practice sittings',
-      'Feedback against the nine competencies',
-      'Typing-speed drill',
-    ],
-    cta: 'Try a Casper scenario',
+    cta: 'Start interview prep',
   },
   {
     id: 'skills',
     status: 'live',
-    tag: '04 · Skills',
+    tag: '03 · Skills',
     title: 'Core skills trainers',
     blurb: 'The skills underneath the scores. Short daily drills that make you faster and more accurate across every test.',
     points: [

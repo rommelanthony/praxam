@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { currentUser, getRecentCasperAttempts } from '@/lib/casper/server';
 import { COMPETENCIES, COMPETENCY_KEYS, MOCKS, getScenarios } from '@/lib/casper/content';
 import ScenarioBrowser from './ScenarioBrowser';
+import InterviewTabs from '../interview/InterviewTabs';
 
 export const metadata = { title: 'Casper-style practice — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,7 @@ export default async function CasperHome() {
 
   return (
     <div className="container-px py-12">
+      <InterviewTabs active="casper" />
       <div className="mb-8">
         <p className="text-[13px] font-semibold uppercase tracking-wider text-teal-deep mb-2">Situational judgement</p>
         <h1 className="text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold tracking-tight text-navy mb-2">Casper-style practice</h1>
