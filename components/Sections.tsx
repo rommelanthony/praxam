@@ -222,11 +222,13 @@ export function Footer() {
             independent and not affiliated with either.
           </p>
         </div>
-        <div className="flex gap-6 text-[14px] text-ink-soft">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-soft">
           <Link href="/pathway" className="hover:text-navy">Pathway Planner</Link>
           <Link href="/pricing" className="hover:text-navy">Pricing</Link>
           <Link href="/#faq" className="hover:text-navy">FAQ</Link>
           <a href="mailto:hello@pracxam.com" className="hover:text-navy">Contact</a>
+          <Link href="/privacy" className="hover:text-navy">Privacy</Link>
+          <Link href="/terms" className="hover:text-navy">Terms</Link>
         </div>
         <div className="text-[13px] text-ink-muted">© 2026 PracXAM Ltd. Medicine entry prep.</div>
       </div>

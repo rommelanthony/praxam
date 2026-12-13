@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getMock } from '@/lib/mock/server';
+import { getOrCreateProfile } from '@/lib/practice';
+import { sjBandFromScaled, SJ_BAND_LABEL } from '@/lib/mock/plan';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
 import { formatClock } from '@/lib/exam/pace';
 
@@ -28,6 +30,10 @@ export default async function MockResults({ params }: { params: Promise<{ id: st
 
   const r = mock.results;
   const sj = r.sections.find((s) => s.subtest === 'situational_judgement');
+  // UCAT (UK) reports SJ as Band 1–4; UCAT ANZ reports it on 300–900.
+  const profile = await getOrCreateProfile(user.id, user.email!);
+  const uk = profile.ucatRegion === 'UK';
+  const band = uk && sj ? sjBandFromScaled(sj.scaled) : null;
 
   return (
     <div className="container-px py-10 max-w-3xl">
@@ -42,13 +48,25 @@ export default async function MockResults({ params }: { params: Promise<{ id: st
         </div>
         <div className="bg-surface border border-line rounded-xl p-5">
           <p className="text-[13px] text-ink-muted mb-1">Situational Judgement</p>
-          <p className="text-4xl font-bold text-navy font-mono">{sj?.scaled ?? '—'}</p>
-          <p className="text-[12px] text-ink-muted mt-1">out of 300–900, reported separately</p>
+          {band ? (
+            <>
+              <p className="text-4xl font-bold text-navy font-mono">Band {band}</p>
+              <p className="text-[12px] text-ink-muted mt-1">{SJ_BAND_LABEL[band]}. Band 1 is highest; reported separately.</p>
+            </>
+          ) : (
+            <>
+              <p className="text-4xl font-bold text-navy font-mono">{sj?.scaled ?? '—'}</p>
+              <p className="text-[12px] text-ink-muted mt-1">out of 300–900, reported separately</p>
+            </>
+          )}
         </div>
       </div>
       <p className="text-[13px] text-ink-muted mb-8">
         These are estimates, not official UCAT scores. UCAT doesn&apos;t publish how raw marks convert to scaled scores, so
-        PracXAM maps your marks onto 300–900 in a straight line. Use them to track progress between mocks.
+        PracXAM maps your marks onto 300–900 in a straight line
+        {uk ? ', and estimates your SJ band from your share of SJ marks (80%+ Band 1, 65%+ Band 2, 50%+ Band 3)' : ''}. Use
+        them to track progress between mocks.
+        {profile.ucatRegion ? '' : ' Set your region on your account page to see SJ the way your UCAT reports it.'}
       </p>
 
       <div className="flex flex-col gap-3 mb-8">
@@ -61,7 +79,9 @@ export default async function MockResults({ params }: { params: Promise<{ id: st
                 {s.unanswered > 0 ? ` · ${s.unanswered} unanswered` : ''} · {formatClock(s.timeUsedS)} used
               </p>
             </div>
-            <span className="font-mono text-xl font-bold text-navy">{s.scaled}</span>
+            <span className="font-mono text-xl font-bold text-navy">
+              {uk && s.subtest === 'situational_judgement' ? `Band ${sjBandFromScaled(s.scaled)}` : s.scaled}
+            </span>
             <Link
               href={`/app/practice/${SLUG[s.subtest]}/results?session=${s.sessionId}`}
               className="text-[14px] font-semibold text-teal-deep hover:underline whitespace-nowrap"

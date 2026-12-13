@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import { countUsedMocks, getInProgressMock, listMocks } from '@/lib/mock/server';
-import { FREE_MOCKS, MOCK_ORDER } from '@/lib/mock/plan';
+import { FREE_MOCKS, MOCK_ORDER, sjBandFromScaled } from '@/lib/mock/plan';
 import { OFFICIAL_FORMAT } from '@/lib/exam/pace';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
 import StartMockButton from '@/components/mock/StartMockButton';
@@ -18,6 +18,9 @@ export default async function MockHome() {
 
   const profile = await getOrCreateProfile(user.id, user.email!);
   const plan = profile.plan as 'free' | 'pro';
+  // UCAT (UK) reports SJ as Band 1–4; UCAT ANZ as 300–900.
+  const sjLabel = (scaled?: number) =>
+    scaled == null ? '—' : profile.ucatRegion === 'UK' ? `Band ${sjBandFromScaled(scaled)}` : String(scaled);
   const [inProgress, mocks, used] = await Promise.all([
     getInProgressMock(user.id),
     listMocks(user.id),
@@ -78,7 +81,7 @@ export default async function MockHome() {
                 <Link href={`/app/mock/${m.id}/results`} className="flex items-center justify-between bg-surface border border-line rounded-lg px-4 py-3 hover:border-teal-soft">
                   <span className="text-[14px] text-ink">{new Date(m.startedAt).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                   <span className="font-mono text-[14px] text-navy">
-                    {m.results ? `${m.results.cognitiveTotal} est. · SJ ${m.results.sections.find((x) => x.subtest === 'situational_judgement')?.scaled ?? '—'}` : '—'}
+                    {m.results ? `${m.results.cognitiveTotal} est. · SJ ${sjLabel(m.results.sections.find((x) => x.subtest === 'situational_judgement')?.scaled)}` : '—'}
                   </span>
                 </Link>
               </li>

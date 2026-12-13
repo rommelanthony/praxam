@@ -15,9 +15,10 @@ const content: Record<Region, { title: string; rows: { k: string; v: string }[] 
   UK: {
     title: 'Applying in the UK',
     rows: [
-      { k: 'UCAT', v: 'All four subtests with official timings, passage sets, full mocks and topic analytics. Abstract Reasoning is gone from 2025, so it is gone here too.' },
-      { k: 'Interviews', v: 'MMI drills and the story bank work for UK MMIs, but stations are written for NZ and AU schools.' },
-      { k: 'Casper', v: 'Casper-style scenarios are here if a school you are applying to uses Casper.' },
+      { k: 'UCAT', v: 'All four subtests with official timings, passage sets, full mocks and topic analytics. Mocks show SJ as an estimated Band 1–4, the way UCAT (UK) reports it.' },
+      { k: 'Pathway', v: 'All UK medical schools in the free Pathway Planner, with UCAS deadlines, UCAT and GAMSAT timing, and personal statement feedback.' },
+      { k: 'Interviews', v: 'MMI drills and the story bank work for UK MMIs and panel interviews. Stations are written for NZ and AU schools for now.' },
+      { k: 'Casper', v: 'Few UK schools use Casper. The practice is here if one of yours does.' },
     ],
   },
 };
