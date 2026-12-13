@@ -1,0 +1,70 @@
+import Link from 'next/link';
+import Nav from '@/components/Nav';
+import { Footer } from '@/components/Sections';
+import PricingTable from '@/components/PricingTable';
+
+export const metadata = {
+  title: 'Pricing — PracXAM',
+  description: 'Start free. One-off passes for the UCAT, MMI and Casper that last until your test. No subscription, no auto-renew. Prices in A$ and NZ$.',
+};
+
+const terms = [
+  { k: 'No auto-renew', v: 'Every pass is a single payment. It ends on its date and never charges you again.' },
+  { k: '14-day refund', v: 'Change your mind within 14 days of buying and you get your money back in full.' },
+  { k: '50% equity price', v: 'Half price on any pass for UCAT concession holders, rural students, Aboriginal and Torres Strait Islander, Māori and Pasifika students.' },
+  { k: 'Schools', v: 'Seats for a whole cohort. Email hello@pracxam.com for school pricing.' },
+];
+
+export default function PricingPage() {
+  return (
+    <>
+      <Nav />
+      <main>
+        <section className="py-14 md:py-20">
+          <div className="container-px">
+            <div className="max-w-2xl mb-10">
+              <p className="section-eyebrow">Pricing</p>
+              <h1 className="section-title">Start free. Pay once, if you need more.</h1>
+              <p className="section-sub">
+                The free plan is a real study plan. Passes add the full UCAT bank, every mock, and every interview
+                station and scenario, and last until your test.
+              </p>
+            </div>
+
+            <PricingTable />
+
+            <p className="mt-6 text-[13.5px] text-ink-muted max-w-3xl">
+              Passes open soon. Until then, sign up free and start practising. The free-plan limits above apply
+              once passes launch.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 md:py-20 bg-surface border-y border-line">
+          <div className="container-px grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
+            <div>
+              <p className="section-eyebrow">The fine print</p>
+              <h2 className="section-title">Simple terms.</h2>
+            </div>
+            <dl className="divide-y divide-line border-y border-line">
+              {terms.map((t) => (
+                <div key={t.k} className="grid sm:grid-cols-[170px_1fr] gap-1 sm:gap-6 py-4">
+                  <dt className="font-semibold text-navy">{t.k}</dt>
+                  <dd className="text-ink-soft leading-relaxed">{t.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="py-14 md:py-16">
+          <div className="container-px flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] text-navy leading-tight max-w-xl">Not sure yet? Start free and see where you stand.</h2>
+            <Link href="/sign-up" className="btn btn-navy btn-large">Start practising free</Link>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

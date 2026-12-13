@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import UcatDetailsForm from './UcatDetailsForm';
@@ -71,7 +72,7 @@ export default async function AccountPage() {
             <span className="text-[14px] text-ink-soft">Stripe billing coming soon.</span>
           </div>
         ) : (
-          <p className="text-ink-soft">You're on the free plan. Upgrade flow coming soon.</p>
+          <p className="text-ink-soft">You're on the free plan. Passes open soon: <Link href="/pricing" className="underline underline-offset-4 hover:text-navy">see pricing</Link>.</p>
         )}
       </section>
 

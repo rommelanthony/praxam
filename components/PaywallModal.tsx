@@ -81,11 +81,11 @@ export function PaywallModal() {
             Not now
           </button>
           <Link
-            href="/app/account"
+            href="/pricing"
             onClick={() => setOpen(false)}
             className="btn btn-teal"
           >
-            See plan
+            See passes
           </Link>
         </div>
       </div>

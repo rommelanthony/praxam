@@ -224,6 +224,7 @@ export function Footer() {
         </div>
         <div className="flex gap-6 text-[14px] text-ink-soft">
           <Link href="/pathway" className="hover:text-navy">Pathway Planner</Link>
+          <Link href="/pricing" className="hover:text-navy">Pricing</Link>
           <Link href="/#faq" className="hover:text-navy">FAQ</Link>
           <a href="mailto:hello@pracxam.com" className="hover:text-navy">Contact</a>
         </div>
