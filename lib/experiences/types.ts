@@ -11,7 +11,7 @@ export const QUALITIES: Array<{ key: QualityKey; label: string; what: string; mm
   { key: 'insight', label: 'Insight into medicine', what: 'Seeing what health care is really like: the work, the limits, the people.', mmi: ['critical', 'ethics'] },
   { key: 'community', label: 'Community service', what: 'Giving your time to people outside your own circle, over months not days.', mmi: ['equity'] },
   { key: 'resilience', label: 'Resilience', what: 'Sticking with something demanding: a job, caring for family, training, setbacks.', mmi: ['resilience'] },
-  { key: 'cultural', label: 'Cultural safety', what: 'Working with and learning from communities different from your own, including Aboriginal and Torres Strait Islander, Māori and Pacific peoples.', mmi: ['cultural', 'equity'] },
+  { key: 'cultural', label: 'Cultural safety', what: 'Working with and learning from communities different from your own, including Aboriginal and Torres Strait Islander, Māori and Pacific peoples, and (in the UK) diverse and underserved communities.', mmi: ['cultural', 'equity'] },
 ];
 
 export type CategoryKey =
@@ -59,8 +59,10 @@ export type Activity = {
   from?: string;
 };
 
-export type RegionKey = 'nsw' | 'vic' | 'qld' | 'wa' | 'sa' | 'tas' | 'act' | 'nt' | 'nz-north' | 'nz-south';
-export const REGIONS: Array<{ key: RegionKey; label: string; country: 'au' | 'nz' }> = [
+export type RegionKey = 'nsw' | 'vic' | 'qld' | 'wa' | 'sa' | 'tas' | 'act' | 'nt' | 'nz-north' | 'nz-south' | 'uk-eng' | 'uk-sco' | 'uk-wal' | 'uk-ni';
+export type Country = 'au' | 'nz' | 'uk';
+export const countryOf = (r: RegionKey | ''): Country | '' => (!r ? '' : r.startsWith('nz') ? 'nz' : r.startsWith('uk') ? 'uk' : 'au');
+export const REGIONS: Array<{ key: RegionKey; label: string; country: Country }> = [
   { key: 'nsw', label: 'New South Wales', country: 'au' },
   { key: 'vic', label: 'Victoria', country: 'au' },
   { key: 'qld', label: 'Queensland', country: 'au' },
@@ -71,6 +73,10 @@ export const REGIONS: Array<{ key: RegionKey; label: string; country: 'au' | 'nz
   { key: 'nt', label: 'Northern Territory', country: 'au' },
   { key: 'nz-north', label: 'NZ: North Island', country: 'nz' },
   { key: 'nz-south', label: 'NZ: South Island', country: 'nz' },
+  { key: 'uk-eng', label: 'UK: England', country: 'uk' },
+  { key: 'uk-sco', label: 'UK: Scotland', country: 'uk' },
+  { key: 'uk-wal', label: 'UK: Wales', country: 'uk' },
+  { key: 'uk-ni', label: 'UK: Northern Ireland', country: 'uk' },
 ];
 
 export type ExperiencePlan = { v: 1; region: RegionKey | ''; age: number | null; activities: Activity[]; updatedAt: number };

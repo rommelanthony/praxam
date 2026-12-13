@@ -1,16 +1,16 @@
-// Hand-picked experience ideas for AU and NZ medicine applicants, by region.
+// Hand-picked experience ideas for AU, NZ and UK medicine applicants, by region.
 // Curated, not scraped: every entry links to the organisation's own page.
 // Ages, checks and intakes change, so the copy says "check" rather than
 // promising a place. Last checked 13 Dec 2026.
-import type { CategoryKey, QualityKey, RegionKey } from './types';
+import { countryOf, type CategoryKey, type Country, type QualityKey, type RegionKey } from './types';
 
 export const OPPS_LAST_CHECKED = '13 Dec 2026';
 
 export type Opportunity = {
   id: string;
   name: string;
-  /** 'au' / 'nz' = anywhere in that country; otherwise the listed regions. */
-  where: 'au' | 'nz' | RegionKey[];
+  /** 'au' / 'nz' / 'uk' = anywhere in that country; otherwise the listed regions. */
+  where: Country | RegionKey[];
   category: CategoryKey;
   qualities: QualityKey[];
   what: string;
@@ -59,16 +59,38 @@ export const OPPORTUNITIES: Opportunity[] = [
   { id: 'redcross-nz', name: 'NZ Red Cross', where: 'nz', category: 'community', qualities: ['community', 'empathy', 'cultural'], what: 'Community programmes such as refugee resettlement support, Meals on Wheels and disaster response.', catch: 'Many roles are 18+; police vetting needed.', url: 'https://www.redcross.org.nz/' },
   { id: 'slsnz', name: 'Surf Life Saving NZ clubs', where: 'nz', category: 'first_aid', qualities: ['teamwork', 'resilience', 'insight'], what: 'Surf Lifeguard Award, then summer patrols with first aid and rescue.', catch: 'Swim test and a patrol commitment each season.', url: 'https://www.surflifesaving.org.nz/' },
   { id: 'dofe-nz', name: "Duke of Ed (Award) NZ", where: 'nz', category: 'community', qualities: ['resilience', 'community', 'leadership'], what: 'Structured service, skill, physical and adventurous journey goals.', catch: 'A frame, not an experience. Your service section is what interviewers ask about.', url: 'https://dukeofed.org.nz/' },
+
+  // ── United Kingdom ───────────────────────────────────────────────────
+  { id: 'observe-gp', name: 'Observe GP (RCGP)', where: 'uk', category: 'research', qualities: ['insight'], what: 'Free online GP work experience from the Royal College of GPs: videos of real consultations, with a reflective diary.', catch: 'Online, so it shows interest, not hands-on care. Pair it with a regular caring or volunteering role.', url: 'https://rcgp.org.uk/observegp' },
+  { id: 'bsms-vwe', name: 'BSMS Virtual Work Experience', where: 'uk', category: 'research', qualities: ['insight'], what: 'Brighton and Sussex Medical School’s free online course on what doctors and other health staff do. Recommended by the Medical Schools Council.', catch: 'Online and self-paced. Reflect on what surprised you; that is what interviewers ask about.', url: 'https://bsms.ac.uk/about/info-for-schools-teachers-parents/outreach-activity-and-resources-for-all.aspx' },
+  { id: 'msc-guide', name: 'Medical Schools Council: work experience guide', where: 'uk', category: 'community', qualities: ['insight', 'empathy'], what: 'The official guide from all UK medical schools on what counts: caring roles, volunteering, part-time jobs and observing health care, in person or online.', catch: 'A guide, not a placement. Read it before you spend money on anything.', url: 'https://www.medschools.ac.uk/for-students/applying-to-medical-school/work-experience/' },
+  { id: 'sja-uk', name: 'St John Ambulance Cadets', where: ['uk-eng'], category: 'first_aid', qualities: ['teamwork', 'insight', 'leadership'], what: 'Weekly first aid clubs for ages 10–17, then first aid duty at events. Older cadets can do leadership courses and the DofE.', catch: 'Cadets is under-18s; from 18 you can volunteer as a first aider or youth leader.', url: 'https://www.sja.org.uk/get-involved/young-people/' },
+  { id: 'sja-cymru', name: 'St John Ambulance Cymru youth', where: ['uk-wal'], category: 'first_aid', qualities: ['teamwork', 'insight', 'leadership'], what: 'First aid youth groups across Wales, with event duties as you progress.', catch: 'Check your nearest unit and age rules.', url: 'https://www.sjacymru.org.uk/' },
+  { id: 'saint-andrews', name: 'St Andrew’s First Aid', where: ['uk-sco'], category: 'first_aid', qualities: ['teamwork', 'insight'], what: 'Scotland’s first aid charity: training and volunteer first aid at public events.', catch: 'Check the age rule for event duties.', url: 'https://www.firstaid.org.uk/' },
+  { id: 'helpforce', name: 'Helpforce (NHS hospital volunteering)', where: 'uk', category: 'health_volunteer', qualities: ['empathy', 'insight'], what: 'Links to volunteer roles in NHS hospitals, including some youth schemes for 16–18-year-olds.', catch: 'Each trust recruits separately; DBS check and set intakes. Many roles are 18+.', url: 'https://helpforce.community/' },
+  { id: 'rvs', name: 'Royal Voluntary Service', where: 'uk', category: 'health_volunteer', qualities: ['empathy', 'community', 'insight'], what: 'Hospital shops and ward support, plus befriending and activities for older people.', catch: 'Check the age rule for each role; checks needed for some.', url: 'https://www.royalvoluntaryservice.org.uk/' },
+  { id: 'ageuk', name: 'Age UK volunteering', where: 'uk', category: 'aged_care', qualities: ['empathy', 'community', 'insight'], what: 'Befriending, day centres and activities with older people through local Age UK branches.', catch: 'Local branches set age rules and checks. Regular weekly roles give the best stories.', url: 'https://www.ageuk.org.uk/' },
+  { id: 'redcross-uk', name: 'British Red Cross', where: 'uk', category: 'community', qualities: ['community', 'empathy', 'cultural'], what: 'Volunteer roles such as refugee support, home-from-hospital help and first aid.', catch: 'Many roles are 18+; some youth roles exist. Check each listing.', url: 'https://www.redcross.org.uk/' },
+  { id: 'mariecurie', name: 'Marie Curie volunteering', where: 'uk', category: 'health_volunteer', qualities: ['empathy', 'insight', 'resilience'], what: 'Helper and hospice roles supporting people with terminal illness and their families.', catch: 'Most patient-facing roles are 18+. Shop and fundraising roles take younger volunteers.', url: 'https://www.mariecurie.org.uk/' },
+  { id: 'rda-uk', name: 'Riding for the Disabled (RDA UK)', where: 'uk', category: 'disability', qualities: ['empathy', 'community', 'teamwork'], what: 'Help riders with disability at local groups: leading horses, side-walking, encouraging.', catch: 'Weekly sessions; most groups take volunteers from 14.', url: 'https://www.rda.org.uk/' },
+  { id: 'samaritans', name: 'Samaritans listening volunteer', where: 'uk', category: 'community', qualities: ['empathy', 'resilience', 'insight'], what: 'Listening support for people in distress, after a training course.', catch: 'Adults only, with training and regular shifts. Best for gap-year or graduate applicants.', minAge: 18, url: 'https://www.samaritans.org/' },
+  { id: 'dofe-uk', name: 'Duke of Edinburgh’s Award', where: 'uk', category: 'community', qualities: ['resilience', 'community', 'leadership'], what: 'Structured volunteering, skill, physical and expedition sections at Bronze, Silver and Gold.', catch: 'A frame, not an experience. Your volunteering section is what interviewers ask about.', url: 'https://www.dofe.org/' },
+  { id: 'sutton-pathways', name: 'Sutton Trust Pathways to Medicine', where: 'uk', category: 'research', qualities: ['insight', 'teamwork'], what: 'A free two-year programme with application support, a mentor network and online work experience, for students from less advantaged backgrounds.', catch: 'Eligibility criteria apply and you must live near a partner university. Apply in Year 12 (S5 in Scotland).', url: 'https://pathwaysprogrammes.suttontrust.com/career-pathways/medicine' },
+  { id: 'reach-scotland', name: 'Reach (Scottish universities)', where: ['uk-sco'], category: 'research', qualities: ['insight', 'community'], what: 'Widening-access programmes for S4–S6 pupils interested in medicine, run by Scottish universities, with campus days and application support.', catch: 'For pupils at eligible schools. Glasgow’s page is linked; Aberdeen, Dundee and Edinburgh run their own.', url: 'https://gla.ac.uk/study/wp/reach' },
+  { id: 'doit', name: 'Do-it volunteer search', where: ['uk-eng'], category: 'community', qualities: ['community', 'empathy'], what: 'Search volunteer roles by postcode, including health, care homes and disability.', catch: 'A search, not a program. Look for regular weekly roles.', url: 'https://do-it.org/' },
+  { id: 'vol-scotland', name: 'Volunteer Scotland search', where: ['uk-sco'], category: 'community', qualities: ['community', 'empathy'], what: 'Scotland’s national volunteering search, filterable by area and cause.', catch: 'A search, not a program. Look for regular weekly roles.', url: 'https://www.volunteerscotland.net/' },
+  { id: 'vol-wales', name: 'Volunteering Wales search', where: ['uk-wal'], category: 'community', qualities: ['community', 'empathy'], what: 'Volunteer roles across Wales, filterable by area, age and cause.', catch: 'A search, not a program. Look for regular weekly roles.', url: 'https://volunteering-wales.net/' },
+  { id: 'vol-now', name: 'Volunteer Now (Northern Ireland)', where: ['uk-ni'], category: 'community', qualities: ['community', 'empathy'], what: 'Northern Ireland’s volunteering search and youth volunteering support.', catch: 'A search, not a program. Look for regular weekly roles.', url: 'https://www.volunteernow.co.uk/' },
 ];
 
-export function oppsFor(region: RegionKey | '', country?: 'au' | 'nz'): Opportunity[] {
+export function oppsFor(region: RegionKey | '', country?: Country): Opportunity[] {
   if (!region) return OPPORTUNITIES;
-  const c = country ?? (region.startsWith('nz') ? 'nz' : 'au');
+  const c = country ?? countryOf(region);
   return OPPORTUNITIES.filter((o) => (Array.isArray(o.where) ? o.where.includes(region) : o.where === c));
 }
 
 /** Rules of thumb shown beside the list. Wording kept general on purpose: details differ by state and organisation. */
-export const RULES: Array<{ title: string; body: string }> = [
+const RULES_ANZ: Array<{ title: string; body: string }> = [
   { title: 'Most schools don’t score your CV', body: 'In Australia and New Zealand most medical schools rank you on marks, the UCAT or GAMSAT, and the interview. Your experiences count mainly through the interview, when you talk about what you did and learnt. A few schools ask for written answers or a portfolio, so check each school in the Pathway Planner.' },
   { title: 'Depth beats a long list', body: 'One thing you kept up for a year or more, with real responsibility, gives you better interview stories than ten one-off days.' },
   { title: 'Age rules', body: 'Many hospital and crisis-line roles take adults only, or 16+ with conditions. If you’re under 18, look at St John, surf lifesaving, aged care visiting, tutoring, disability sport and part-time work.' },
@@ -76,3 +98,16 @@ export const RULES: Array<{ title: string; body: string }> = [
   { title: 'Shadowing is rare, and not required', body: 'Formal shadowing of doctors is hard to get in AU/NZ because of patient privacy, and schools don’t expect it. Don’t pay for “clinical placements” overseas. Talking to health workers, school work-experience weeks and caring roles count just as well.' },
   { title: 'Patient privacy', body: 'When you write or talk about experiences, never use names or details that could identify a patient, client or family.' },
 ];
+
+const RULES_UK: Array<{ title: string; body: string }> = [
+  { title: 'UK schools do look at experience', body: 'UK medical schools read your experience through your UCAS personal statement and ask about it at interview. Some score it. What counts is what you learnt about caring for people and about the realities of medicine, not how impressive the placement sounds.' },
+  { title: 'Clinical shadowing is not required', body: 'The Medical Schools Council says shadowing doctors is helpful but not essential. Caring or volunteering roles, part-time jobs, and observing health care in person or online (Observe GP, BSMS Virtual Work Experience) all count.' },
+  { title: 'Depth beats a long list', body: 'One thing you kept up for a year or more, with real responsibility, gives you better statement and interview material than ten one-off days.' },
+  { title: 'Age rules and checks', body: 'Many hospital and helpline roles take adults only, or 16+ with conditions. Expect a DBS check (PVG in Scotland, AccessNI in Northern Ireland), plus training and sometimes vaccinations for hospital roles. Start 1–3 months before you want to begin.' },
+  { title: 'Don’t pay for placements abroad', body: 'Paid overseas “medical placements” do not impress UK schools and can raise ethical questions. A regular local caring role is worth more.' },
+  { title: 'Patient confidentiality', body: 'When you write or talk about experiences, never use names or details that could identify a patient, client or family.' },
+];
+
+
+/** Rules of thumb for the student's country (ANZ when unknown). */
+export const rulesFor = (region: RegionKey | '') => (countryOf(region) === 'uk' ? RULES_UK : RULES_ANZ);

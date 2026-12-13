@@ -6,7 +6,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { CATEGORIES, QUALITIES, REGIONS, ACTIVITY_LIMIT, newId, type Activity, type CategoryKey, type QualityKey, type RegionKey } from '@/lib/experiences/types';
-import { OPPORTUNITIES, OPPS_LAST_CHECKED, RULES, oppsFor, type Opportunity } from '@/lib/experiences/opportunities';
+import { OPPORTUNITIES, OPPS_LAST_CHECKED, rulesFor, oppsFor, type Opportunity } from '@/lib/experiences/opportunities';
 import { duration, hours, overall, portfolioTips, qualitiesOf, scoreQualities, suggestFor, ym } from '@/lib/experiences/score';
 import type { ExperienceReview } from '@/lib/experiences/review';
 import { useExperiences } from '@/lib/experiences/useExperiences';
@@ -221,7 +221,7 @@ export default function ExperiencePlanner() {
       <section aria-labelledby="rules">
         <h2 id="rules" className="text-[1.35rem] font-semibold text-navy mb-3">Good to know</h2>
         <dl className="grid md:grid-cols-2 gap-3">
-          {RULES.map((r) => (
+          {rulesFor(plan.region).map((r) => (
             <div key={r.title} className="panel p-4">
               <dt className="font-semibold text-navy">{r.title}</dt>
               <dd className="text-[14.5px] text-ink-soft mt-1 leading-relaxed">{r.body}</dd>

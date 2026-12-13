@@ -6,7 +6,7 @@ import { Crumbs } from '@/components/guide/Bits';
 export const metadata: Metadata = {
   title: 'Experience planner: volunteering and health experience for medicine | PracXAM',
   description:
-    'Free experience planner for medicine applicants in Australia and New Zealand: log your activities, see how strong they are for empathy, teamwork, leadership and insight into medicine, find local volunteering ideas, and write them up as STAR stories for your interview.',
+    'Free experience planner for medicine applicants in Australia, New Zealand and the UK: log your activities, see how strong they are for empathy, teamwork, leadership and insight into medicine, find local volunteering ideas, and write them up as STAR stories for your interview.',
 };
 
 export default function ExperiencesPage() {

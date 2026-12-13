@@ -1,7 +1,7 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FOUNDING, FREE_TIER, PASSES, SYMBOL, type Currency } from '@/lib/site/pricing';
+import { CURRENCY_LABEL, FOUNDING, FREE_TIER, PASSES, SYMBOL, TAX, lastsFor, type Currency } from '@/lib/site/pricing';
 
 const check = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
@@ -10,15 +10,21 @@ const check = (
 const notifyHref = (cur: Currency, pass: string) =>
   `mailto:hello@pracxam.com?subject=${encodeURIComponent(`Tell me when the ${pass} opens (${cur})`)}`;
 
-export default function PricingTable() {
-  const [cur, setCur] = useState<Currency>('AUD');
+export default function PricingTable({ initial = 'AUD' }: { initial?: Currency }) {
+  const [cur, setCur] = useState<Currency>(initial);
+  // Start in the visitor's likely currency, from their time zone. They can still switch.
+  useEffect(() => {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Europe/London' || tz === 'Europe/Belfast') setCur('GBP');
+    else if (tz.startsWith('Pacific/Auckland') || tz === 'Pacific/Chatham') setCur('NZD');
+  }, []);
   const s = SYMBOL[cur];
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div role="tablist" aria-label="Currency" className="inline-flex p-1 rounded-md bg-surface-cool border border-line">
-          {(['AUD', 'NZD'] as Currency[]).map((c) => (
+          {(['AUD', 'NZD', 'GBP'] as Currency[]).map((c) => (
             <button
               key={c}
               role="tab"
@@ -26,11 +32,11 @@ export default function PricingTable() {
               onClick={() => setCur(c)}
               className={`px-4 py-1.5 rounded-sm text-[14px] font-semibold transition-colors ${cur === c ? 'bg-surface text-navy shadow-md' : 'text-ink-soft hover:text-navy'}`}
             >
-              {c === 'AUD' ? 'Australia (A$)' : 'New Zealand (NZ$)'}
+              {CURRENCY_LABEL[c]}
             </button>
           ))}
         </div>
-        <p className="text-[13.5px] text-ink-muted">One-off payment. GST included. No subscription, no auto-renew.</p>
+        <p className="text-[13.5px] text-ink-muted">One-off payment. {TAX[cur]} included. No subscription, no auto-renew.</p>
       </div>
 
       {/* Founding offer */}
@@ -72,7 +78,7 @@ export default function PricingTable() {
               <h3 className="font-display text-[1.4rem] font-semibold text-navy leading-tight">{p.name}</h3>
             </div>
             <div className="num text-[2rem] font-semibold text-navy mt-2 leading-none">{s}{p.price[cur]}</div>
-            <p className="text-[13px] text-ink-muted mt-1.5 mb-3">{p.lasts}</p>
+            <p className="text-[13px] text-ink-muted mt-1.5 mb-3">{lastsFor(p, cur)}</p>
             <p className="text-[14px] text-ink-soft mb-4">{p.blurb}</p>
             <ul className="flex-grow space-y-2.5 mb-6">
               {p.includes.map((t) => (

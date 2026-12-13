@@ -67,7 +67,7 @@ test('opportunities: unique ids, https sources, every region has ideas', () => {
   const ids = new Set(OPPORTUNITIES.map((o) => o.id));
   assert.equal(ids.size, OPPORTUNITIES.length);
   for (const o of OPPORTUNITIES) assert.match(o.url, /^https:\/\//);
-  for (const r of ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt', 'nz-north', 'nz-south'] as const) assert.ok(oppsFor(r).length >= 5, r);
+  for (const r of ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt', 'nz-north', 'nz-south', 'uk-eng', 'uk-sco', 'uk-wal', 'uk-ni'] as const) assert.ok(oppsFor(r).length >= 5, r);
 });
 
 test('AI review: prompt carries activities, cleaner bounds output', () => {
@@ -94,4 +94,14 @@ test('under-18s are not shown uni-only ideas; two activities are not "well round
   const all = scoreQualities([], NOW).map((q) => ({ ...q, band: 'strong' as const }));
   assert.equal(overall(all, 2).label, 'Good base');
   assert.equal(overall(all, 3).label, 'Well rounded');
+});
+
+test('UK regions get UK ideas only, and UK rules', async () => {
+  const { rulesFor } = await import('../lib/experiences/opportunities');
+  const eng = oppsFor('uk-eng');
+  assert.ok(eng.every((o) => o.where === 'uk' || (Array.isArray(o.where) && o.where.includes('uk-eng'))));
+  assert.ok(!eng.some((o) => o.id === 'stjohn-au' || o.id === 'stjohn-nz'));
+  assert.ok(oppsFor('nsw').every((o) => o.where !== 'uk'));
+  assert.match(rulesFor('uk-sco').map((r) => r.body).join(' '), /PVG/);
+  assert.match(rulesFor('vic').map((r) => r.body).join(' '), /Working With Children/);
 });

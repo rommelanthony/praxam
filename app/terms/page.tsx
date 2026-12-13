@@ -91,7 +91,7 @@ export default function TermsPage() {
           body: (
             <p>
               We may update these terms. If a change matters, we will update the date above and tell signed-in users. You
-              can stop using PracXAM at any time and ask us to delete your account. Contact: {mail}.
+              can stop using PracXAM at any time and delete your account on your account page. Contact: {mail}.
             </p>
           ),
         },

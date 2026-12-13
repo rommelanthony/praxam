@@ -71,7 +71,7 @@ export default function PrivacyPage() {
           body: (
             <ul>
               <li>Interview recordings are deleted automatically 30 days after you make them. Transcripts and feedback stay with your attempt so you can review it.</li>
-              <li>Everything else is kept while you have an account. When you ask us to delete your account, we delete your data within 30 days, except anything we must keep by law.</li>
+              <li>Everything else is kept while you have an account. You can delete your account at any time on your account page: your data and recordings are deleted straight away. Server logs and backups roll off within 30 days. We keep only what the law requires, such as payment records.</li>
             </ul>
           ),
         },
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                You can ask to see, correct, export or delete your information, and you can object to or ask us to limit how
+                You can delete your account yourself on your account page. You can also ask to see, correct, export or delete your information, and you can object to or ask us to limit how
                 we use it. Email {mail} from the address on your account and we will reply within one month.
               </p>
               <p>

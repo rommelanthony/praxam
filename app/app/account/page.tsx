@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import UcatDetailsForm from './UcatDetailsForm';
+import DeleteAccount from './DeleteAccount';
 
 export const metadata = { title: 'Account — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -76,11 +77,20 @@ export default async function AccountPage() {
         )}
       </section>
 
-      <section className="bg-surface border border-line rounded-lg p-6">
+      <section className="bg-surface border border-line rounded-lg p-6 mb-6">
         <h2 className="text-xl font-bold text-navy mb-2">Refer a Friend</h2>
         <p className="text-ink-soft">
           Coming soon — 1 month free for both of you when your friend signs up for 4 months.
         </p>
+      </section>
+
+      <section className="bg-surface border border-line rounded-lg p-6">
+        <h2 className="text-xl font-bold text-navy mb-2">Your data</h2>
+        <p className="text-[14.5px] text-ink-soft mb-4">
+          To get a copy of your data, email <a href="mailto:hello@pracxam.com" className="underline underline-offset-4">hello@pracxam.com</a>.
+          See our <Link href="/privacy" className="underline underline-offset-4">privacy policy</Link>.
+        </p>
+        <DeleteAccount />
       </section>
     </div>
   );

@@ -5,13 +5,13 @@ import PricingTable from '@/components/PricingTable';
 
 export const metadata = {
   title: 'Pricing — PracXAM',
-  description: 'Start free. One-off passes for the UCAT, MMI and Casper that last until your test. No subscription, no auto-renew. Prices in A$ and NZ$.',
+  description: 'Start free. One-off passes for the UCAT, MMI and Casper that last until your test. No subscription, no auto-renew. Prices in A$, NZ$ and £.',
 };
 
 const terms = [
   { k: 'No auto-renew', v: 'Every pass is a single payment. It ends on its date and never charges you again.' },
   { k: '14-day refund', v: 'Change your mind within 14 days of buying and you get your money back in full.' },
-  { k: '50% equity price', v: 'Half price on any pass for UCAT concession holders, rural students, Aboriginal and Torres Strait Islander, Māori and Pasifika students.' },
+  { k: '50% equity price', v: 'Half price on any pass for UCAT bursary and concession holders, rural students, Aboriginal and Torres Strait Islander, Māori and Pasifika students.' },
   { k: 'Schools', v: 'Seats for a whole cohort. Email hello@pracxam.com for school pricing.' },
 ];
 
