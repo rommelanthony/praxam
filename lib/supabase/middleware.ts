@@ -3,6 +3,7 @@
 // away from protected routes.
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { safeNext } from '@/lib/auth/next';
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -39,9 +40,8 @@ export async function updateSession(request: NextRequest) {
 
   // Redirect authenticated users away from /sign-in & /sign-up
   if (user && AUTH_PAGES.has(path)) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/app';
-    return NextResponse.redirect(url);
+    // Honour ?next= (e.g. "Save my plan" from the Pathway Planner) when already signed in.
+    return NextResponse.redirect(new URL(safeNext(request.nextUrl.searchParams.get('next')), request.url));
   }
 
   // Redirect unauthenticated users away from /app/*

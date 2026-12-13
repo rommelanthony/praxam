@@ -44,6 +44,31 @@ function download(name: string, text: string, type: string) {
 }
 
 
+const SYNC_LABEL: Record<Plan['sync'], string> = {
+  checking: 'saved on this device',
+  local: 'on this device only',
+  saving: 'saving to your account…',
+  saved: 'saved to your account ✓',
+  error: 'not saved, check your connection',
+};
+
+export const SAVE_NEXT = encodeURIComponent('/pathway?view=plan');
+
+function SavePlanPrompt() {
+  return (
+    <section className="panel p-5 md:p-6 mb-5 border-teal bg-teal-soft/40 flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <div className="max-w-xl">
+        <h3 className="font-semibold text-navy text-[17px]">Save your plan, free</h3>
+        <p className="text-[14.5px] text-ink-soft mt-0.5">Right now it lives only in this browser. Make a free account to keep it safe and open it on your phone, laptop or school computer. No card needed.</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Link href={`/sign-up?next=${SAVE_NEXT}`} className="btn btn-navy">Save my plan free</Link>
+        <Link href={`/sign-in?next=${SAVE_NEXT}`} className="btn btn-outline">I have an account</Link>
+      </div>
+    </section>
+  );
+}
+
 type PlanTab = 'next' | 'timeline' | 'checklist' | 'links';
 
 export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: () => void }) {
@@ -82,7 +107,7 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
           <section className="panel p-5 md:p-6 mb-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="section-eyebrow !mb-1">Your plan · saved on this device</p>
+                <p className="section-eyebrow !mb-1">Your plan · {SYNC_LABEL[store.sync]}</p>
                 <h2 className="font-display text-[1.6rem] font-semibold text-navy leading-tight">Finishing school in {year}</h2>
                 <p className="text-[14px] text-ink-soft mt-1">
                   {plan.programs.length} program{plan.programs.length > 1 ? 's' : ''} ·{' '}
@@ -105,6 +130,8 @@ export default function PlanView({ store, onBrowse }: { store: Plan; onBrowse: (
               ))}
             </ul>
           </section>
+
+          {store.sync === 'local' && <SavePlanPrompt />}
 
           <div role="tablist" className="flex overflow-x-auto no-scrollbar border-b border-line mb-5 print:hidden">
             {([

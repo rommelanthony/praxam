@@ -355,3 +355,13 @@ export const casperResponses = pgTable('casper_responses', {
 });
 export type CasperAttempt = typeof casperAttempts.$inferSelect;
 export type CasperResponse = typeof casperResponses.$inferSelect;
+
+// Free Pathway Planner: one saved plan per user (migration 0011).
+export const pathwayPlans = pgTable('pathway_plans', {
+  userId: uuid('user_id').primaryKey().notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  finalSchoolYear: integer('final_school_year').notNull(),
+  programIds: text('program_ids').array().notNull().default(sql`'{}'`),
+  done: text('done').array().notNull().default(sql`'{}'`),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+export type PathwayPlan = typeof pathwayPlans.$inferSelect;

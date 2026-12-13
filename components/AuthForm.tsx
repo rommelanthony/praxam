@@ -44,6 +44,12 @@ export default function AuthForm({ mode, next }: Props) {
         {!isSignIn && <p className="text-[12.5px] text-ink-muted mt-1.5">At least 8 characters.</p>}
       </div>
 
+      {state?.message && (
+        <div role="status" className="rounded-md p-3 text-[14px] bg-teal-soft text-teal-deep border border-teal">
+          {state.message}
+        </div>
+      )}
+
       {state?.error && (
         <div className="rounded-md p-3 text-[14px]" style={{ background: 'hsl(6, 70%, 95%)', color: 'hsl(4, 68%, 40%)', border: '1px solid hsl(4, 68%, 46%)' }}>
           {state.error}
@@ -62,12 +68,12 @@ export default function AuthForm({ mode, next }: Props) {
         {isSignIn ? (
           <>
             Don&apos;t have an account?{' '}
-            <Link href="/sign-up" className="text-teal-deep font-semibold hover:underline">Sign up</Link>
+            <Link href={next ? `/sign-up?next=${encodeURIComponent(next)}` : '/sign-up'} className="text-teal-deep font-semibold hover:underline">Sign up</Link>
           </>
         ) : (
           <>
             Already have an account?{' '}
-            <Link href="/sign-in" className="text-teal-deep font-semibold hover:underline">Sign in</Link>
+            <Link href={next ? `/sign-in?next=${encodeURIComponent(next)}` : '/sign-in'} className="text-teal-deep font-semibold hover:underline">Sign in</Link>
           </>
         )}
       </p>
