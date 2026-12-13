@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import BuyButton from '@/components/BuyButton';
 import { CURRENCY_LABEL, FOUNDING, FREE_TIER, PASSES, SYMBOL, TAX, lastsFor, type Currency } from '@/lib/site/pricing';
 
 const check = (
@@ -10,7 +11,17 @@ const check = (
 const notifyHref = (cur: Currency, pass: string) =>
   `mailto:hello@pracxam.com?subject=${encodeURIComponent(`Tell me when the ${pass} opens (${cur})`)}`;
 
-export default function PricingTable({ initial = 'AUD' }: { initial?: Currency }) {
+export default function PricingTable({
+  initial = 'AUD',
+  live = false,
+  founding = true,
+}: {
+  initial?: Currency;
+  /** Checkout is open (NEXT_PUBLIC_BILLING_LIVE + Stripe key). */
+  live?: boolean;
+  /** Founding offer still available (date and buyer cap). */
+  founding?: boolean;
+}) {
   const [cur, setCur] = useState<Currency>(initial);
   // Start in the visitor's likely currency, from their time zone. They can still switch.
   useEffect(() => {
@@ -40,6 +51,7 @@ export default function PricingTable({ initial = 'AUD' }: { initial?: Currency }
       </div>
 
       {/* Founding offer */}
+      {founding && (
       <div className="panel border-navy p-6 md:p-7 mb-6 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <div>
           <span className="font-mono text-[11.5px] font-semibold uppercase tracking-wider bg-mark text-navy px-2 py-1 rounded-sm">Founding offer</span>
@@ -53,10 +65,17 @@ export default function PricingTable({ initial = 'AUD' }: { initial?: Currency }
           </p>
         </div>
         <div className="flex flex-col items-start md:items-end gap-1.5">
-          <button type="button" disabled className="btn btn-navy">Opens soon</button>
-          <a href={notifyHref(cur, 'founding offer')} className="text-[13.5px] text-ink-soft underline underline-offset-4 hover:text-navy">Email me when it opens</a>
+          {live ? (
+            <BuyButton pass="all" currency={cur} label="Get the founding offer" className="btn btn-navy" />
+          ) : (
+            <>
+              <button type="button" disabled className="btn btn-navy">Opens soon</button>
+              <a href={notifyHref(cur, 'founding offer')} className="text-[13.5px] text-ink-soft underline underline-offset-4 hover:text-navy">Email me when it opens</a>
+            </>
+          )}
         </div>
       </div>
+      )}
 
       <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-5">
         {/* Free */}
@@ -85,8 +104,20 @@ export default function PricingTable({ initial = 'AUD' }: { initial?: Currency }
                 <li key={t} className="flex gap-2.5 text-[14px] text-ink"><span className="text-navy mt-0.5 flex-shrink-0">{check}</span>{t}</li>
               ))}
             </ul>
-            <button type="button" disabled className="btn btn-outline w-full">Opens soon</button>
-            <a href={notifyHref(cur, p.name)} className="mt-2 text-center text-[13px] text-ink-soft underline underline-offset-4 hover:text-navy">Email me when it opens</a>
+            {live ? (
+              // While the founding offer runs, All-access is sold at the founding price.
+              <BuyButton
+                pass={p.id}
+                currency={cur}
+                label={p.id === 'all' && founding ? `Buy for ${s}${FOUNDING.price[cur]}` : `Buy ${p.name}`}
+                className={`btn ${p.featured ? 'btn-navy' : 'btn-outline'} w-full`}
+              />
+            ) : (
+              <>
+                <button type="button" disabled className="btn btn-outline w-full">Opens soon</button>
+                <a href={notifyHref(cur, p.name)} className="mt-2 text-center text-[13px] text-ink-soft underline underline-offset-4 hover:text-navy">Email me when it opens</a>
+              </>
+            )}
           </div>
         ))}
       </div>

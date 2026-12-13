@@ -13,6 +13,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import { getNextQuestionsForUser } from '@/lib/questions/gating';
 import { isActiveSubtest } from '@/lib/questions/active';
+import { planFor } from '@/lib/billing/access';
 
 export async function GET(req: NextRequest) {
   const subtest = req.nextUrl.searchParams.get('subtest');
@@ -34,7 +35,7 @@ export async function GET(req: NextRequest) {
   }
 
   const profile = await getOrCreateProfile(user.id, user.email!);
-  const plan = profile.plan as 'free' | 'pro';
+  const plan = planFor(profile, 'ucat');
 
   // Serves whole passage sets. Pro skips questions already answered in
   // earlier sessions (recycles once the pool is exhausted).

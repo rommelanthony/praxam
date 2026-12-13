@@ -3,10 +3,16 @@ import 'server-only';
 import { and, desc, eq, gte, inArray } from 'drizzle-orm';
 import { db, schema } from '@/db';
 import { AI_DAILY_DEFAULT, DRILLS, FREE_ROUNDS_PER_DAY, type DrillKey } from './types';
+import { planFor, type Area } from '@/lib/billing/access';
 
-export async function getPlan(userId: string): Promise<'free' | 'pro'> {
-  const [p] = await db.select({ plan: schema.profiles.plan }).from(schema.profiles).where(eq(schema.profiles.id, userId)).limit(1);
-  return p?.plan === 'pro' ? 'pro' : 'free';
+/** 'pro' if the user has interview access (Interview or All-access pass, or manual Pro). */
+export async function getPlan(userId: string, area: Area = 'interview'): Promise<'free' | 'pro'> {
+  const [p] = await db
+    .select({ plan: schema.profiles.plan, ucatAccessUntil: schema.profiles.ucatAccessUntil, interviewAccessUntil: schema.profiles.interviewAccessUntil })
+    .from(schema.profiles)
+    .where(eq(schema.profiles.id, userId))
+    .limit(1);
+  return p ? planFor(p, area) : 'free';
 }
 
 const FREE_KEYS = DRILLS.filter((d) => d.free).map((d) => d.key);

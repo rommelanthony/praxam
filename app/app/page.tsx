@@ -5,6 +5,7 @@ import { getOrCreateProfile } from '@/lib/practice';
 import { db, schema } from '@/db';
 import { sql, eq, and, gte } from 'drizzle-orm';
 import { ACTIVE_SUBTESTS } from '@/lib/questions/active';
+import { hasAccess } from '@/lib/billing/access';
 
 export const metadata = { title: 'Home — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -108,7 +109,7 @@ export default async function DashboardPage({
         <div>
           <p className="eyebrow mb-2">
             {profile.ucatRegion ? `UCAT ${profile.ucatRegion === 'UK' ? 'UK' : 'ANZ'}` : 'Region not set'}
-            {profile.plan === 'pro' ? ' · Pro' : ''}
+            {profile.plan === 'pro' ? ' · Pro' : hasAccess(profile, 'any') ? ' · Pass' : ''}
           </p>
           <h1 className="text-[clamp(2rem,4vw,2.8rem)] leading-tight text-navy">
             {name ? `Welcome back, ${name}.` : 'Welcome back.'}

@@ -16,6 +16,7 @@ import {
 } from '@/lib/questions/gating';
 import { LockedTile } from '@/components/practice/LockedTile';
 import { excludeHiddenFlags } from '@/lib/questions/filters';
+import { planFor } from '@/lib/billing/access';
 
 export const metadata = { title: 'Practice — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -46,7 +47,7 @@ export default async function PracticePage() {
   if (!user) return null; // middleware should redirect; defensive
 
   const profile = await getOrCreateProfile(user.id, user.email!);
-  const plan = profile.plan as 'free' | 'pro';
+  const plan = planFor(profile, 'ucat');
   const counts = await getCounts();
   // Only fetch per-subtest attempt counts for free users — Pro doesn't have
   // a gate, so no need to spend the query.

@@ -14,6 +14,9 @@ export const profiles = pgTable('profiles', {
   lastPracticeDate: date('last_practice_date'),
   stripeCustomerId: text('stripe_customer_id'),
   stripeSubscriptionId: text('stripe_subscription_id'),
+  // Pass access (migration 0015). Null or past = no access from passes.
+  ucatAccessUntil: timestamp('ucat_access_until', { withTimezone: true }),
+  interviewAccessUntil: timestamp('interview_access_until', { withTimezone: true }),
   ucatRegion: text('ucat_region', { enum: ['ANZ', 'UK'] }),
   ucatTestDate: date('ucat_test_date'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -374,3 +377,21 @@ export const pathwayPlans = pgTable('pathway_plans', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 export type PathwayPlan = typeof pathwayPlans.$inferSelect;
+
+// One-off pass purchases via Stripe Checkout (migration 0015).
+export const purchases = pgTable('purchases', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  pass: text('pass', { enum: ['ucat', 'sprint', 'interview', 'all'] }).notNull(),
+  founding: boolean('founding').notNull().default(false),
+  currency: text('currency', { enum: ['AUD', 'NZD', 'GBP'] }).notNull(),
+  amount: integer('amount').notNull(),
+  stripeSessionId: text('stripe_session_id').notNull().unique(),
+  stripePaymentIntent: text('stripe_payment_intent'),
+  ucatUntil: timestamp('ucat_until', { withTimezone: true }),
+  interviewUntil: timestamp('interview_until', { withTimezone: true }),
+  status: text('status', { enum: ['paid', 'refunded'] }).notNull().default('paid'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  refundedAt: timestamp('refunded_at', { withTimezone: true }),
+});
+export type Purchase = typeof purchases.$inferSelect;

@@ -18,7 +18,7 @@ async function access(): Promise<Access> {
   try {
     const { user } = await currentUser();
     if (!user) return 'signed-out';
-    return (await getPlan(user.id)) === 'pro' ? 'pro' : 'free';
+    return (await getPlan(user.id, 'any')) === 'pro' ? 'pro' : 'free';
   } catch {
     return 'signed-out';
   }

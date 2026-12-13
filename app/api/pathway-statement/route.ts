@@ -13,7 +13,7 @@ export const maxDuration = 60;
 export async function POST(req: Request) {
   const { user } = await currentUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  if ((await getPlan(user.id)) !== 'pro') return NextResponse.json({ error: 'pro_only' }, { status: 402 });
+  if ((await getPlan(user.id, 'any')) !== 'pro') return NextResponse.json({ error: 'pro_only' }, { status: 402 });
 
   const input = cleanInput(await req.json().catch(() => null));
   const invalid = validateStatement(input);
