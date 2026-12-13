@@ -19,7 +19,7 @@ export const TITLE_MAX = 80;
 export const PERSONAL_PREP_S = 30;
 export const PERSONAL_ANSWER_S = 90;
 
-export type StoryInput = { title: string; situation: string; action: string; result: string; reflection: string; attributes: string[] };
+export type StoryInput = { title: string; situation: string; action: string; result: string; reflection: string; attributes: string[]; experienceId: string | null };
 
 /** Trim and bound a story from the client. Returns null if it has no title. */
 export function cleanStory(raw: unknown, valid: Set<string>): StoryInput | null {
@@ -27,8 +27,10 @@ export function cleanStory(raw: unknown, valid: Set<string>): StoryInput | null 
   const s = (x: unknown, max: number) => (typeof x === 'string' ? x.trim().slice(0, max) : '');
   const title = s(o.title, TITLE_MAX);
   if (!title) return null;
-  const out: StoryInput = { title, situation: '', action: '', result: '', reflection: '', attributes: [] };
+  const out: StoryInput = { title, situation: '', action: '', result: '', reflection: '', attributes: [], experienceId: null };
   for (const f of STORY_FIELDS) out[f.key] = s(o[f.key], f.max);
+  // Link to an activity in the student's experience plan (/pathway/experiences).
+  out.experienceId = typeof o.experienceId === 'string' && /^[a-z0-9]{1,40}$/i.test(o.experienceId) ? o.experienceId : null;
   out.attributes = Array.isArray(o.attributes) ? Array.from(new Set(o.attributes.filter((a): a is string => typeof a === 'string' && valid.has(a)))).slice(0, 3) : [];
   return out;
 }

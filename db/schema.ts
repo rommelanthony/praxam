@@ -232,7 +232,7 @@ export const mmiDrillAttempts = pgTable('mmi_drill_attempts', {
 export const mmiAiCalls = pgTable('mmi_ai_calls', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
-  kind: text('kind', { enum: ['unpack', 'opening', 'ladder', 'tighten', 'personal'] }).notNull(),
+  kind: text('kind', { enum: ['unpack', 'opening', 'ladder', 'tighten', 'personal', 'experiences'] }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -248,7 +248,16 @@ export const mmiStories = pgTable('mmi_stories', {
   attributes: text('attributes').array().notNull().default(sql`'{}'::text[]`),
   /** AI "Tighten" output: a 60-90 s spoken version. */
   tightened: text('tightened'),
+  /** Activity id in the student's experience plan (experience_plans.data), if linked. */
+  experienceId: text('experience_id'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Experience planner: one saved plan per signed-in student (see lib/experiences/types.ts). */
+export const experiencePlans = pgTable('experience_plans', {
+  userId: uuid('user_id').primaryKey().references(() => profiles.id, { onDelete: 'cascade' }),
+  data: jsonb('data').notNull().default(sql`'{}'::jsonb`),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
