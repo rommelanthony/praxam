@@ -55,7 +55,7 @@ export default function LeaderboardPage() {
           {myBadge && <span className="text-2xl">{myBadge.icon}</span>}
           <div className="flex-1">
             <p className="font-bold text-[15px]">{myProfile.username} <span className="opacity-60 font-normal">(you)</span></p>
-            <p className="text-[13px] opacity-70">{myPos > 0 ? `#${myPos} globally` : "Not ranked"} · {myProfile.xp.toLocaleString()} XP · 🔥{myProfile.streakDays}</p>
+            <p className="text-[13px] opacity-70">{myPos > 0 ? `#${myPos} globally` : "Not ranked"} · {myProfile.xp.toLocaleString()} XP · {myProfile.streakDays}-day streak</p>
           </div>
           <p className="font-mono text-[13px] opacity-70">{myProfile.questionsAnsweredTotal} Qs</p>
         </div>
@@ -68,7 +68,7 @@ export default function LeaderboardPage() {
       {loading ? (
         <div className="flex justify-center py-16"><div className="w-8 h-8 border-4 border-teal-deep border-t-transparent rounded-full animate-spin" /></div>
       ) : sorted.length === 0 ? (
-        <div className="text-center py-16"><p className="text-4xl mb-4">🏆</p><p className="text-ink-soft">Be the first — set your username and start practising!</p></div>
+        <div className="text-center py-16"><p className="text-ink-soft">Be the first — set your username and start practising!</p></div>
       ) : (
         <div className="bg-surface border border-line rounded-2xl overflow-hidden">
           <div className="grid grid-cols-[44px_1fr_90px_70px_70px] gap-3 px-5 py-3 bg-surface-cool border-b border-line">
@@ -91,7 +91,7 @@ export default function LeaderboardPage() {
                   </div>
                 </div>
                 <p className="text-right font-mono font-bold text-[14px] text-navy self-center">{(tab === "all_time" ? entry.xp : entry.weeklyXp).toLocaleString()}</p>
-                <p className="text-right text-[13px] self-center">{entry.streakDays > 0 ? `${entry.streakDays}🔥` : "—"}</p>
+                <p className="text-right text-[13px] self-center">{entry.streakDays > 0 ? `${entry.streakDays}d` : "—"}</p>
                 <p className="text-right font-mono text-[13px] text-ink-muted self-center">{entry.questionsAnsweredTotal}</p>
               </div>
             );

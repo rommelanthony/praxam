@@ -45,7 +45,7 @@ export default function AuthForm({ mode, next }: Props) {
       </div>
 
       {state?.error && (
-        <div className="rounded-md p-3 text-[14px]" style={{ background: 'var(--violet-soft)', color: 'var(--violet)', border: '1px solid var(--violet)' }}>
+        <div className="rounded-md p-3 text-[14px]" style={{ background: 'hsl(6, 70%, 95%)', color: 'hsl(4, 68%, 40%)', border: '1px solid hsl(4, 68%, 46%)' }}>
           {state.error}
         </div>
       )}
@@ -53,7 +53,7 @@ export default function AuthForm({ mode, next }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="btn btn-teal btn-large w-full justify-center disabled:opacity-60"
+        className="btn btn-navy btn-large w-full justify-center disabled:opacity-60"
       >
         {pending ? 'Working…' : isSignIn ? 'Sign in' : 'Create account'}
       </button>

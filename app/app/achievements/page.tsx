@@ -4,7 +4,7 @@ import { eq, desc } from "drizzle-orm";
 import Link from "next/link";
 export const metadata = { title: "Achievements — PracXAM" };
 export const dynamic = "force-dynamic";
-const CATEGORY_LABELS: Record<string, string> = { streak: "🔥 Streaks", questions: "📚 Questions", accuracy: "🎯 Accuracy", speed: "⚡ Speed", mock: "📋 Mock Exam", rank: "🏆 Rank Badges", special: "⭐ Special" };
+const CATEGORY_LABELS: Record<string, string> = { streak: "Streaks", questions: "Questions", accuracy: "Accuracy", speed: "Speed", mock: "Mock exam", rank: "Rank badges", special: "Special" };
 export default async function AchievementsPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();

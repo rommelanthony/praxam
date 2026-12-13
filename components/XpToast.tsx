@@ -8,12 +8,12 @@ export function fireXpToast(data: Omit<XpToastData, 'id'>) {
   listeners.forEach(l => l(event));
 }
 const CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  correct_bonus: { label: 'Correct!',     color: '#059669', bg: '#f0fdf4', border: '#86efac' },
-  answer:        { label: 'Answered',     color: '#1B9D9D', bg: '#f0fdfa', border: '#99f6e4' },
-  speed_bonus:   { label: 'Speed bonus',  color: '#7c3aed', bg: '#faf5ff', border: '#d8b4fe' },
-  streak_bonus:  { label: 'Streak!',      color: '#ea580c', bg: '#fff7ed', border: '#fdba74' },
-  qotd:          { label: 'Daily bonus',  color: '#d97706', bg: '#fffbeb', border: '#fcd34d' },
-  achievement:   { label: 'Achievement!', color: '#dc2626', bg: '#fef2f2', border: '#fca5a5' },
+  correct_bonus: { label: 'Correct',      color: '#0A5A40', bg: '#E2F0E8', border: '#0F7B57' },
+  answer:        { label: 'Answered',     color: '#16181D', bg: '#FFFFFF', border: '#C9C3B6' },
+  speed_bonus:   { label: 'Speed bonus',  color: '#3150B0', bg: '#E7EBF7', border: '#3150B0' },
+  streak_bonus:  { label: 'Streak',       color: '#16181D', bg: '#FFE36E', border: '#16181D' },
+  qotd:          { label: 'Daily bonus',  color: '#8A5A0B', bg: '#FBF1D9', border: '#C58A1A' },
+  achievement:   { label: 'Achievement',  color: '#16181D', bg: '#FFE36E', border: '#16181D' },
 };
 function Toast({ toast, onDone }: { toast: XpToastData; onDone: () => void }) {
   const [phase, setPhase] = useState<'enter'|'show'|'exit'>('enter');
