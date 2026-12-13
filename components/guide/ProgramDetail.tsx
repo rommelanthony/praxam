@@ -9,8 +9,10 @@ import { PORTALS, TESTS, alevelFor, ibFor } from '@/lib/guide/shared';
 import { MONTHS, nextDeadline } from '@/lib/guide/planner';
 import { findTemplate } from '@/lib/guide/templates';
 import { usePlan } from '@/lib/guide/usePlan';
+import { TEST_LABEL, scoreLine, testsLine, hasInterview } from '@/lib/guide/format';
 
-export const TEST_LABEL: Record<string, string> = { ucat: 'UCAT ANZ', gamsat: 'GAMSAT', casper: 'Casper', psychometric: 'Own online test', none: 'No test' };
+export { TEST_LABEL, scoreLine, testsLine, hasInterview };
+
 
 export function EntryBadge({ entry }: { entry: Program['entry'] }) {
   const tone = entry === 'undergrad' ? 'bg-teal-soft text-teal-deep' : entry === 'provisional' ? 'bg-mark text-navy' : 'bg-violet-soft text-violet';
@@ -21,27 +23,11 @@ export function EntryBadge({ entry }: { entry: Program['entry'] }) {
   );
 }
 
-/** Short score line for summaries and the compare table. */
-export function scoreLine(p: Program): string {
-  if (p.atar?.min !== undefined) return `ATAR ${p.atar.min}+`;
-  if (p.entry === 'graduate') return 'Degree + GPA';
-  if (p.timing === 'first-year') return 'First-year GPA';
-  return 'No set minimum';
-}
-
 function scoreSub(p: Program): string | undefined {
   const min = p.atar?.min;
   if (min === undefined) return p.grades ? p.grades.split('.')[0] : undefined;
   const eq = `≈ ${ibFor(min).replace('about ', '')}${min <= 98 ? ` · A-levels ${alevelFor(min).replace('about ', '')}` : ''}`;
   return p.atar?.typical ? `${p.atar.typical} · ${eq}` : eq;
-}
-
-export function testsLine(p: Program): string {
-  return p.tests.map((t) => TEST_LABEL[t]).join(' + ');
-}
-
-export function hasInterview(p: Program): boolean {
-  return !/^No interview/i.test(p.interview);
 }
 
 function Fact({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {

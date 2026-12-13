@@ -7,6 +7,7 @@ import { db } from '@/db';
 import { pathwayPlans } from '@/db/schema';
 import { createClient } from '@/lib/supabase/server';
 import { sanitizePlan } from '@/lib/guide/planSync';
+import { calendarToken } from '@/lib/guide/calendarToken';
 
 async function currentUser() {
   const supabase = await createClient();
@@ -20,6 +21,7 @@ export async function GET() {
   const [row] = await db.select().from(pathwayPlans).where(eq(pathwayPlans.userId, user.id));
   return NextResponse.json({
     userId: user.id,
+    calendarPath: `/api/pathway-calendar/${calendarToken(user.id)}.ics`,
     plan: row ? { year: row.finalSchoolYear, ids: row.programIds, done: row.done, updatedAt: row.updatedAt } : null,
   });
 }
