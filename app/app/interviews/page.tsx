@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { db, schema } from '@/db';
 import { getBank } from '@/lib/mmi/content';
 import { getScenarios } from '@/lib/casper/content';
+import { getOrCreateProfile } from '@/lib/practice';
 import { DRILLS } from '@/lib/mmi/train/types';
 import InterviewTabs from '../interview/InterviewTabs';
 
@@ -29,10 +30,13 @@ export default async function InterviewPrepHub() {
     count(db.select({ n }).from(schema.casperAttempts).where(and(eq(schema.casperAttempts.userId, user.id), sql`${schema.casperAttempts.completedAt} is not null`))),
   ]);
 
+  const profile = await getOrCreateProfile(user.id, user.email!);
+  const uk = profile.ucatRegion === 'UK';
+
   const stations = getBank('nz').stations.length + getBank('au').stations.length;
   const scenarios = getScenarios().length;
 
-  const areas = [
+  const all = [
     {
       tag: 'MMI',
       title: 'Stations and mock circuits',
@@ -61,6 +65,10 @@ export default async function InterviewPrepHub() {
       cta: 'Open Casper practice',
     },
   ];
+  // Few UK medical schools use Casper, so UK applicants see it last and flagged.
+  const areas = uk
+    ? all.map((a) => (a.tag === 'Casper' ? { ...a, body: `Few UK medical schools use Casper: check your schools first. ${a.body}` } : a))
+    : all;
 
   return (
     <div className="container-px py-12">
@@ -69,8 +77,9 @@ export default async function InterviewPrepHub() {
         <p className="eyebrow mb-2">Interview prep</p>
         <h1 className="text-[clamp(2rem,4vw,2.8rem)] leading-tight text-navy mb-3">Nail the interviews.</h1>
         <p className="text-ink-soft text-lg">
-          Most medical schools interview with an MMI, and more are adding Casper. Practise both here. Not sure which
-          your schools use? Check the <Link href="/pathway" className="underline underline-offset-4 hover:text-navy">Pathway Planner</Link>.
+          {uk
+            ? 'Most UK medical schools interview with an MMI, and some still use a panel interview. Stations here are written for NZ and AU schools, but the skills carry over: ethics, communication, teamwork and your own experiences. Not sure which format your schools use? Check the'
+            : 'Most medical schools interview with an MMI, and more are adding Casper. Practise both here. Not sure which your schools use? Check the'} <Link href="/pathway" className="underline underline-offset-4 hover:text-navy">Pathway Planner</Link>.
         </p>
       </div>
 

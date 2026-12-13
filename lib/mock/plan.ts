@@ -36,6 +36,27 @@ export function estimateScaled(marks: number, maxMarks: number): number {
   return Math.round((300 + 600 * frac) / 10) * 10;
 }
 
+/**
+ * UCAT (UK) reports Situational Judgement as Band 1 (highest) to Band 4, not
+ * 300–900 (ucat.ac.uk/about-ucat/ucat-scoring). UCAT publishes no cut-offs, so
+ * this ESTIMATE uses the share of SJ marks implied by the 300–900 estimate:
+ * 80%+ Band 1, 65%+ Band 2, 50%+ Band 3, else Band 4. Label it as an estimate.
+ */
+export function sjBandFromScaled(scaled: number): 1 | 2 | 3 | 4 {
+  const frac = (scaled - 300) / 600;
+  if (frac >= 0.8) return 1;
+  if (frac >= 0.65) return 2;
+  if (frac >= 0.5) return 3;
+  return 4;
+}
+
+export const SJ_BAND_LABEL: Record<1 | 2 | 3 | 4, string> = {
+  1: 'Excellent: judgement close to the expert panel in most cases',
+  2: 'Good, solid: appropriate judgement often shown',
+  3: 'Modest: appropriate for some questions, far off ideal for others',
+  4: 'Low: judgement often very different from the ideal',
+};
+
 export function sectionTimeLimitS(subtest: ActiveSubtest): number {
   return OFFICIAL_FORMAT[subtest].minutes * 60;
 }

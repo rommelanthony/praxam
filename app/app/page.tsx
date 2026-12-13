@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RegionPrompt from '@/components/app/RegionPrompt';
 import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import { db, schema } from '@/db';
@@ -121,6 +122,8 @@ export default async function DashboardPage({
           )}
         </div>
       </header>
+
+      {!profile.ucatRegion && <RegionPrompt />}
 
       {/* Next best step */}
       <section className="panel p-6 md:p-7 mb-6 border-navy flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
