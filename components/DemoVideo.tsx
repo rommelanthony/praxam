@@ -2,6 +2,7 @@
 // Homepage product demo: 46 s of real app screens with captions and an
 // original music track. Browsers only autoplay muted video, so it starts
 // muted and looping (captions carry the story) with a sound toggle.
+// Music: Beethoven's Ode to Joy (public domain), arranged and synthesised in-house.
 // Plays only while on screen; respects reduced-motion (no autoplay).
 import { useEffect, useRef, useState } from 'react';
 
@@ -76,7 +77,7 @@ export default function DemoVideo() {
             </button>
           </div>
         </div>
-        <p className="mt-3 text-[13px] text-ink-muted">Real screens from the app, with sample answers. Music: original PracXAM track.</p>
+        <p className="mt-3 text-[13px] text-ink-muted">Real screens from the app, with sample answers. Music: Beethoven’s Ode to Joy, our own arrangement.</p>
       </div>
     </section>
   );
