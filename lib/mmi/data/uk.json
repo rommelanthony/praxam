@@ -3227,9 +3227,10 @@
             "prompt": "What is one thing about dentistry that surprised you?",
             "twist": "Answer with a specific moment from your experience."
           }
-        ]
+        ],
+        "reviewedAt": "2026-12-14"
       },
-      "status": "staging",
+      "status": "live",
       "courses": [
         "dentistry"
       ]
@@ -3359,9 +3360,10 @@
             "prompt": "A patient asks you to extract a painful tooth that could be saved with a root canal they cannot afford.",
             "twist": "Cost now shapes the ethics."
           }
-        ]
+        ],
+        "reviewedAt": "2026-12-14"
       },
-      "status": "staging",
+      "status": "live",
       "courses": [
         "dentistry"
       ]
@@ -3487,9 +3489,10 @@
             "prompt": "A patient is angry because their appointment is running 40 minutes late.",
             "twist": "Acknowledge before explaining."
           }
-        ]
+        ],
+        "reviewedAt": "2026-12-14"
       },
-      "status": "staging",
+      "status": "live",
       "courses": [
         "dentistry"
       ]
@@ -3614,9 +3617,10 @@
             "prompt": "Children from one school have far more decay than the national average. What would you look into first?",
             "twist": "Gather facts before solutions."
           }
-        ]
+        ],
+        "reviewedAt": "2026-12-14"
       },
-      "status": "staging",
+      "status": "live",
       "courses": [
         "dentistry"
       ]
@@ -3741,9 +3745,10 @@
             "prompt": "Should dental check-ups be compulsory for children?",
             "twist": "Think about enforcement and access."
           }
-        ]
+        ],
+        "reviewedAt": "2026-12-14"
       },
-      "status": "staging",
+      "status": "live",
       "courses": [
         "dentistry"
       ]
@@ -3873,9 +3878,10 @@
             "prompt": "You think you may have made a mistake with a patient's notes.",
             "twist": "Raising a concern about yourself."
           }
-        ]
+        ],
+        "reviewedAt": "2026-12-14"
       },
-      "status": "staging",
+      "status": "live",
       "courses": [
         "dentistry"
       ]
