@@ -15,7 +15,7 @@ function HeroPanel() {
     <div className="panel shadow-lg overflow-hidden" aria-label="Example PracXAM dashboard">
       <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-paper">
         <span className="eyebrow">Example dashboard</span>
-        <span className="font-mono text-[12px] text-ink-muted"><span className="hidden sm:inline">UCAT ANZ · </span>41 days to go</span>
+        <span className="font-mono text-[12px] text-ink-muted"><span className="hidden sm:inline">UCAT · </span>41 days to go</span>
       </div>
 
       <div className="grid grid-cols-2 border-b border-line">
@@ -84,14 +84,14 @@ export default function Hero() {
           </h1>
           <p className="font-display italic text-[clamp(1.4rem,2.4vw,1.8rem)] text-navy -mt-2 mb-6">Become a doctor.</p>
           <p className="hero-sub">
-            The UCAT, MMI interviews, Casper and the reading and reasoning skills underneath them, in one
-            place. Every answer is explained, and every session tells you what to fix next.
+            UCAT, MMI and Casper prep in one place, built for medicine in Australia, New Zealand and the UK.
+            Every answer is explained, and every session shows you what to fix next.
           </p>
           <div className="flex gap-3 flex-wrap items-center">
             <Link href="/sign-up" className="btn btn-navy btn-large">Start practising free</Link>
             <Link href="#sample" className="btn btn-outline btn-large">Try a question</Link>
           </div>
-          <p className="mt-5 text-[13.5px] text-ink-muted">Free account, no card. For applicants in the UK, Australia and New Zealand.</p>
+          <p className="mt-5 text-[13.5px] text-ink-muted">Free account, no card. Upgrade with a one-off pass only if you want more.</p>
         </div>
         <HeroPanel />
       </div>

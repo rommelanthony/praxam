@@ -24,7 +24,7 @@ export function GuideCta() {
             UCAT, MMI and Casper practice, in one place.
           </h2>
           <p className="text-white/70 mt-3 max-w-xl">
-            Timed UCAT sets and full mocks, MMI stations with NZ and AU editions, and Casper-style scenarios with feedback.
+            Timed UCAT sets and full mocks, MMI stations for Australia, New Zealand and the UK, and Casper-style scenarios with feedback.
           </p>
         </div>
         <div className="md:justify-self-end">

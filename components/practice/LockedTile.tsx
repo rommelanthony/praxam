@@ -25,7 +25,7 @@ export function LockedTile({
       onClick={() =>
         openPaywall({
           title: `You've used today's ${freeLimit} free questions`,
-          body: <>More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test.</>,
+          body: <>More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test. One payment, no subscription.</>,
         })
       }
       className="w-full text-left bg-surface border border-line rounded-lg p-6 opacity-70 hover:opacity-90 hover:border-violet/40 transition-all"
