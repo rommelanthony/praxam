@@ -7,6 +7,7 @@ import { FREE_MOCKS, MOCK_ORDER, sjBandFromScaled } from '@/lib/mock/plan';
 import { OFFICIAL_FORMAT } from '@/lib/exam/pace';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
 import StartMockButton from '@/components/mock/StartMockButton';
+import { planFor } from '@/lib/billing/access';
 
 export const metadata = { title: 'Mock exam — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,7 @@ export default async function MockHome() {
   if (!user) return null;
 
   const profile = await getOrCreateProfile(user.id, user.email!);
-  const plan = profile.plan as 'free' | 'pro';
+  const plan = planFor(profile, 'ucat');
   // UCAT (UK) reports SJ as Band 1–4; UCAT ANZ as 300–900.
   const sjLabel = (scaled?: number) =>
     scaled == null ? '—' : profile.ucatRegion === 'UK' ? `Band ${sjBandFromScaled(scaled)}` : String(scaled);
@@ -67,7 +68,7 @@ export default async function MockHome() {
         </div>
       ) : (
         <div className="mb-10">
-          <p className="text-ink-soft mb-3">You&apos;ve used your free mock. Pro gives unlimited mocks with fresh questions each time.</p>
+          <p className="text-ink-soft mb-3">You&apos;ve used your free mock. A UCAT Pass gives unlimited mocks with fresh questions each time.</p>
           <StartMockButton label="Upgrade for more mocks →" />
         </div>
       )}

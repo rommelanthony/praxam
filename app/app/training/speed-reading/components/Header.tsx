@@ -61,7 +61,7 @@ export function Header({
               <Icon size={14} />
               <span>{t.label}</span>
               {t.showProBadge && (
-                <span className="ml-1 text-[10px] uppercase tracking-wider text-violet font-semibold">Pro</span>
+                <span className="ml-1 text-[10px] uppercase tracking-wider text-violet font-semibold">Pass</span>
               )}
             </button>
           );

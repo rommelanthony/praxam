@@ -6,7 +6,7 @@ type Item = { id: string; title: string; format: 'video' | 'typed'; kind: string
 
 const KIND_LABEL: Record<string, string> = { interpersonal: 'Interpersonal', personal: 'About you', quote: 'Quote', policy: 'Policy' };
 
-export default function ScenarioBrowser({ items }: { items: Item[] }) {
+export default function ScenarioBrowser({ items, locked = false }: { items: Item[]; locked?: boolean }) {
   const [format, setFormat] = useState<'all' | 'video' | 'typed'>('all');
   const shown = items.filter((i) => format === 'all' || i.format === format);
   return (
@@ -27,7 +27,7 @@ export default function ScenarioBrowser({ items }: { items: Item[] }) {
             </div>
             <div className="font-bold text-navy">{s.title}</div>
             <div className="text-[13px] text-ink-muted">{s.competencies.join(' · ')}</div>
-            <Link href={`/app/casper/session?scenario=${s.id}`} className="btn btn-ghost self-start">Practise</Link>
+            <Link href={locked ? '/pricing' : `/app/casper/session?scenario=${s.id}`} className="btn btn-ghost self-start">{locked ? 'Interview Pass' : 'Practise'}</Link>
           </li>
         ))}
       </ul>

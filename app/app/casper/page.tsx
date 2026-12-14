@@ -1,6 +1,7 @@
 // Casper-style practice home: format, full/half tests, typing drill, single scenarios, history.
 import Link from 'next/link';
-import { currentUser, getRecentCasperAttempts } from '@/lib/casper/server';
+import { casperFreeSetsLeft, currentUser, getRecentCasperAttempts } from '@/lib/casper/server';
+import { getPlan } from '@/lib/mmi/train/server';
 import { COMPETENCIES, COMPETENCY_KEYS, MOCKS, getScenarios } from '@/lib/casper/content';
 import ScenarioBrowser from './ScenarioBrowser';
 import InterviewTabs from '../interview/InterviewTabs';
@@ -8,11 +9,14 @@ import InterviewTabs from '../interview/InterviewTabs';
 export const metadata = { title: 'Casper-style practice — PracXAM' };
 export const dynamic = 'force-dynamic';
 
-export default async function CasperHome() {
+export default async function CasperHome({ searchParams }: { searchParams: Promise<{ locked?: string }> }) {
+  const { locked } = await searchParams;
   const { user } = await currentUser();
   if (!user) return null;
   const pool = getScenarios();
   const attempts = await getRecentCasperAttempts(user.id, 8);
+  const pro = (await getPlan(user.id)) === 'pro';
+  const setsLeft = pro ? null : await casperFreeSetsLeft(user.id);
   const list = pool.map((s) => ({ id: s.id, title: s.title, format: s.format, kind: s.kind, competencies: s.competencies.map((k) => COMPETENCIES[k].label) }));
 
   return (
@@ -25,6 +29,16 @@ export default async function CasperHome() {
           Practise the open-response situational judgement test in its real format: short video-response scenarios answered on camera, then typed-response scenarios with 3.5 minutes for two answers. Every scenario gets feedback on the competencies it tests.
         </p>
       </div>
+
+      {!pro && (
+        <div className="rounded-lg border border-navy bg-surface p-5 mb-6 text-[15px] text-ink-soft flex flex-wrap items-center justify-between gap-3">
+          <span>
+            {locked ? <strong className="text-navy">That&apos;s part of the Interview Pass. </strong> : <strong className="text-navy">Free plan: </strong>}
+            one full or half test with feedback ({setsLeft ? 'not used yet' : 'used'}). The Interview Pass unlocks unlimited tests and single scenarios.
+          </span>
+          <Link href="/pricing" className="btn btn-navy">See the Interview Pass</Link>
+        </div>
+      )}
 
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         {(['full', 'half'] as const).map((k, i) => (
@@ -74,7 +88,7 @@ export default async function CasperHome() {
       <section>
         <h2 className="text-[1.3rem] font-bold text-navy mb-1">Practise one scenario</h2>
         <p className="text-ink-soft mb-4">Original scenarios written for PracXAM, not real Casper content. {pool.length} available.</p>
-        <ScenarioBrowser items={list} />
+        <ScenarioBrowser items={list} locked={!pro} />
       </section>
 
       <p className="mt-10 text-[13px] text-ink-muted">Casper is a trademark of Acuity Insights. PracXAM is not affiliated with or endorsed by Acuity Insights.</p>

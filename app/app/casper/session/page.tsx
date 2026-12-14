@@ -1,7 +1,8 @@
 // Starts a Casper-style sitting. Scenarios are chosen on the server (once) so
 // the client runner gets a stable list; the attempt row is created on Start.
 import { redirect } from 'next/navigation';
-import { currentUser, getSeenScenarioIds } from '@/lib/casper/server';
+import { casperFreeSetsLeft, currentUser, getSeenScenarioIds } from '@/lib/casper/server';
+import { getPlan } from '@/lib/mmi/train/server';
 import { MOCKS, getScenarios, pickScenarios } from '@/lib/casper/content';
 import { transcriptionConfigured } from '@/lib/mmi/transcribe';
 import CasperRunner from './CasperRunner';
@@ -18,6 +19,10 @@ export default async function CasperSession({ searchParams }: { searchParams: Pr
   const { user } = await currentUser();
   if (!user) return null;
   const pool = getScenarios();
+  // Free plan: one full or half test; single scenarios are part of the Interview Pass.
+  if ((await getPlan(user.id)) !== 'pro') {
+    if (params.scenario || (await casperFreeSetsLeft(user.id)) === 0) redirect('/app/casper?locked=1');
+  }
 
   if (params.scenario) {
     const sc = pool.find((s) => s.id === params.scenario);

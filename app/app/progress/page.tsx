@@ -9,6 +9,7 @@ import { accuracy, bySubtest, paceRatio, topicLabel, weakestTopic, MIN_ATTEMPTS_
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
 import { ACTIVE_SUBTESTS } from '@/lib/questions/active';
 import { isTimedSubtest, paceSeconds } from '@/lib/exam/pace';
+import { planFor } from '@/lib/billing/access';
 
 export const metadata = { title: 'Progress — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -41,7 +42,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
   const profile = await getOrCreateProfile(user.id, user.email!);
-  const pro = profile.plan === 'pro';
+  const pro = planFor(profile, 'ucat') === 'pro';
 
   const [stats, trend] = await Promise.all([getTopicStats(user.id, days), getWeeklyTrend(user.id, 6)]);
   const subtests = bySubtest(stats);
@@ -147,8 +148,8 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
           ) : (
             <section className="bg-surface border border-line rounded-lg p-6">
               <h2 className="text-lg font-bold text-navy mb-1">Topic breakdown and weak-spot drills</h2>
-              <p className="text-ink-soft mb-4">See accuracy and pace for every question type, and drill your weakest topic in one click. Included with Pro.</p>
-              <Link href="/app/account" className="btn btn-teal">Upgrade to Pro</Link>
+              <p className="text-ink-soft mb-4">See accuracy and pace for every question type, and drill your weakest topic in one click. Included with the UCAT Pass.</p>
+              <Link href="/pricing" className="btn btn-teal">See the UCAT Pass</Link>
             </section>
           )}
         </>

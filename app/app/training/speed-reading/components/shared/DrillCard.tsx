@@ -32,7 +32,7 @@ export function DrillCard({
         </div>
         {locked ? (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-pill bg-violet-soft text-violet text-[11px] font-semibold uppercase tracking-wider">
-            <Lock size={10} /> Pro
+            <Lock size={10} /> Pass
           </span>
         ) : tag ? (
           <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">{tag}</span>

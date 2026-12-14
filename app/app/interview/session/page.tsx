@@ -7,6 +7,8 @@ import { getBank, getPreset, isEdition, practicePreset, type Edition, PRESETS } 
 import { pickStations } from '@/lib/mmi/select';
 import { transcriptionConfigured } from '@/lib/mmi/transcribe';
 import MmiRunner from './MmiRunner';
+import { getPlan } from '@/lib/mmi/train/server';
+import { freeStationIds, freeStations } from '@/lib/mmi/free';
 
 export const metadata = { title: 'MMI — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -17,6 +19,7 @@ export default async function SessionPage({ searchParams }: { searchParams: Prom
   const { user } = await currentUser();
   if (!user) return null;
   const bank = getBank(edition);
+  const pro = (await getPlan(user.id)) === 'pro';
 
   let kind: 'mock' | 'single';
   let preset;
@@ -24,13 +27,16 @@ export default async function SessionPage({ searchParams }: { searchParams: Prom
   if (params.station) {
     const st = bank.stations.find((s) => s.id === params.station);
     if (!st) redirect(`/app/interview?edition=${edition}`);
+    if (!pro && !freeStationIds(bank).has(st.id)) redirect(`/app/interview?edition=${edition}&locked=1`);
     kind = 'single';
     preset = practicePreset(edition);
     stations = [st];
   } else {
     preset = getPreset(edition, params.preset ?? '') ?? PRESETS[edition][0];
     kind = 'mock';
-    stations = pickStations(bank, preset, await getSeenStationIds(user.id));
+    // Free plan: the mock runs on the free stations only, with the preset's timings.
+    stations = pro ? pickStations(bank, preset, await getSeenStationIds(user.id)) : freeStations(bank);
+    if (!pro) preset = { ...preset, label: `${preset.label} (free stations)`, stations: stations.length };
   }
 
   return (

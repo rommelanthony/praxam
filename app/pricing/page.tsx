@@ -2,6 +2,21 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import { Footer } from '@/components/Sections';
 import PricingTable from '@/components/PricingTable';
+import { billingLive } from '@/lib/billing/stripe';
+import { foundingSold } from '@/lib/billing/fulfil';
+import { foundingOpen } from '@/lib/billing/passes';
+
+// Re-check the founding-offer count every few minutes.
+export const revalidate = 300;
+
+async function foundingAvailable(): Promise<boolean> {
+  try {
+    return foundingOpen(new Date(), await foundingSold());
+  } catch {
+    // DB not reachable (e.g. at build): fall back to the date alone.
+    return foundingOpen(new Date(), 0);
+  }
+}
 
 export const metadata = {
   title: 'Pricing — PracXAM',
@@ -11,11 +26,13 @@ export const metadata = {
 const terms = [
   { k: 'No auto-renew', v: 'Every pass is a single payment. It ends on its date and never charges you again.' },
   { k: '14-day refund', v: 'Change your mind within 14 days of buying and you get your money back in full.' },
-  { k: '50% equity price', v: 'Half price on any pass for UCAT bursary and concession holders, rural students, Aboriginal and Torres Strait Islander, Māori and Pasifika students.' },
+  { k: '50% equity price', v: 'Half price on any pass for UCAT bursary and concession holders, rural students, Aboriginal and Torres Strait Islander, Māori and Pasifika students. Email hello@pracxam.com for your code.' },
   { k: 'Schools', v: 'Seats for a whole cohort. Email hello@pracxam.com for school pricing.' },
 ];
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const live = billingLive();
+  const founding = await foundingAvailable();
   return (
     <>
       <Nav />
@@ -31,11 +48,12 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <PricingTable />
+            <PricingTable live={live} founding={founding} />
 
             <p className="mt-6 text-[13.5px] text-ink-muted max-w-3xl">
-              Passes open soon. Until then, sign up free and start practising. The free-plan limits above apply
-              once passes launch.
+              {live
+                ? 'Secure checkout by Stripe. You get a receipt by email, and your pass starts straight away.'
+                : 'Passes open soon. Until then, sign up free and start practising. The free-plan limits above apply once passes launch.'}
             </p>
           </div>
         </section>

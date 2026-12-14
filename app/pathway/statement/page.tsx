@@ -18,7 +18,7 @@ async function access(): Promise<Access> {
   try {
     const { user } = await currentUser();
     if (!user) return 'signed-out';
-    return (await getPlan(user.id)) === 'pro' ? 'pro' : 'free';
+    return (await getPlan(user.id, 'any')) === 'pro' ? 'pro' : 'free';
   } catch {
     return 'signed-out';
   }
@@ -32,7 +32,7 @@ export default async function StatementPage({ searchParams }: { searchParams: Pr
       <section className="pt-12 md:pt-16 pb-6">
         <div className="container-px">
           <Crumbs items={[{ href: '/pathway', label: 'Pathway Planner' }, { href: '/pathway/templates', label: 'Templates' }, { label: 'Statement feedback' }]} />
-          <p className="section-eyebrow">Pathway Planner · Personal statement · Pro</p>
+          <p className="section-eyebrow">Pathway Planner · Personal statement · With any pass</p>
           <h1 className="hero-title max-w-3xl !mb-4">Make your <span className="hl">personal statement</span> sound like you, only sharper.</h1>
           <p className="hero-sub !max-w-2xl !mb-2">
             Paste your draft. Get a score on what panels look for, the lines to fix first, clichés to cut and the questions an interviewer will ask about it.

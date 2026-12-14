@@ -11,6 +11,7 @@ import { getOrCreateProfile } from '@/lib/practice';
 import { getBaseline } from '@/lib/speed-reading/sessions';
 import { getVRPassages } from '@/lib/speed-reading/passages';
 import SpeedReadingApp from './SpeedReadingApp';
+import { planFor } from '@/lib/billing/access';
 
 export const metadata = { title: 'Speed Reading Tutor — PracXAM' };
 export const dynamic = 'force-dynamic';
@@ -36,7 +37,7 @@ export default async function SpeedReadingPage() {
   return (
     <SpeedReadingApp
       email={profile.email}
-      plan={profile.plan as 'free' | 'pro'}
+      plan={planFor(profile, 'ucat')}
       baseline={baseline}
       passages={passages}
       initialPassage={initialPassage}

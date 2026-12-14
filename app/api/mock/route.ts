@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getOrCreateProfile } from '@/lib/practice';
 import { canStartMock, createMock, getInProgressMock } from '@/lib/mock/server';
 import { FREE_MOCKS } from '@/lib/mock/plan';
+import { planFor } from '@/lib/billing/access';
 
 export async function POST() {
   const supabase = await createClient();
@@ -15,7 +16,7 @@ export async function POST() {
   if (existing) return NextResponse.json({ id: existing.id, resumed: true });
 
   const profile = await getOrCreateProfile(user.id, user.email!);
-  const plan = profile.plan as 'free' | 'pro';
+  const plan = planFor(profile, 'ucat');
   if (!(await canStartMock(user.id, plan))) {
     return NextResponse.json({ paywall: { reason: 'free_mock_used', freeMocks: FREE_MOCKS } }, { status: 402 });
   }

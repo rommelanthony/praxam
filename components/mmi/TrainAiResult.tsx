@@ -9,7 +9,7 @@ export type AiState = { status: 'idle' | 'loading' | 'done' | 'error'; message?:
 
 /** Friendly text for an AI route failure. */
 export function aiErrorText(status: number, error?: string): string {
-  if (status === 402) return 'AI checks are part of PracXAM Pro.';
+  if (status === 402) return 'AI checks are part of the Interview Pass.';
   if (status === 429) return 'You’ve used today’s AI checks. They reset over the next 24 hours.';
   if (status === 503) return 'AI feedback isn’t switched on yet.';
   if (error === 'empty') return 'Nothing to check: this answer was empty.';
@@ -44,7 +44,7 @@ export function AiCheck({ pro, kind, edition, itemId, attemptId, payload, stepLa
   if (empty) return null;
 
   async function run() {
-    if (!pro) return openPaywall({ title: 'AI checks are part of Pro' });
+    if (!pro) return openPaywall({ title: 'AI checks are part of the Interview Pass' });
     setSt({ status: 'loading' });
     const r = await postAi({ kind, edition, itemId, attemptId, ...payload });
     setSt(r.ok ? { status: 'done', feedback: r.feedback, message: `${r.aiLeft} AI check${r.aiLeft === 1 ? '' : 's'} left today.` } : { status: 'error', message: r.message });
@@ -63,7 +63,7 @@ export function AiCheck({ pro, kind, edition, itemId, attemptId, payload, stepLa
     <div className="mt-3 flex flex-wrap items-center gap-3">
       <button type="button" className="btn btn-ghost min-h-[44px]" onClick={run} disabled={st.status === 'loading'}>
         {st.status === 'loading' ? 'Checking…' : 'AI check'}
-        {!pro && <span className="ml-2 rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>}
+        {!pro && <span className="ml-2 rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pass</span>}
       </button>
       {st.status === 'error' && <span role="alert" className="text-[14px] text-amber">{st.message}</span>}
     </div>

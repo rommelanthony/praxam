@@ -30,7 +30,7 @@ export default function TemplatesPage() {
             ))}
           </ul>
           <Link href="/pathway/statement" className="panel p-5 mt-4 block border-navy hover:bg-surface transition-colors">
-            <span className="font-mono text-[11.5px] uppercase tracking-wider text-teal-deep">Pro</span>
+            <span className="font-mono text-[11.5px] uppercase tracking-wider text-teal-deep">Pass</span>
             <h2 className="font-semibold text-navy text-[17px] mb-1">Personal statement feedback</h2>
             <p className="text-[14.5px] text-ink-soft">Paste your UCAS or school statement. Get scores on what panels look for, the lines to fix first and likely interview questions. See a free sample.</p>
           </Link>

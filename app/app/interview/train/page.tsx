@@ -65,7 +65,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
 
       {plan === 'free' && (
         <div className="rounded-lg border border-line bg-surface-cool p-4 mb-6 text-[15px] text-ink-soft" aria-live="polite">
-          <strong className="text-navy">Free plan:</strong> {left} of {FREE_ROUNDS_PER_DAY} free rounds left today. Drills marked Pro are part of PracXAM Pro.
+          <strong className="text-navy">Free plan:</strong> {left} of {FREE_ROUNDS_PER_DAY} free rounds left today. Drills marked Pass are part of the Interview Pass.
         </div>
       )}
 
@@ -77,7 +77,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
         <div className="max-w-[60ch]">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-[13px] font-semibold uppercase tracking-wider text-teal-soft">Guided station</span>
-            <span className="rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>
+            <span className="rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pass</span>
           </div>
           <h2 className="text-[1.35rem] font-extrabold mb-1">Plan it, answer it, then beat your last score</h2>
           <p className="text-white/80">Plan a station step by step with its framework and no clock. Then sit it for real, and compare your feedback with your last attempt.</p>
@@ -85,7 +85,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
         {plan === 'pro' ? (
           <Link href={`/app/interview/train/station/random?edition=${edition}`} className="btn btn-teal">Start a guided station</Link>
         ) : (
-          <ProLink title="Guided stations are part of Pro" label="Unlock with Pro" />
+          <ProLink title="Guided stations are part of the Interview Pass" label="Unlock with the Interview Pass" />
         )}
       </div>
 
@@ -108,7 +108,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
             <div key={d.key} className="rounded-lg border border-line bg-surface p-6 flex flex-col">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[13px] font-semibold uppercase tracking-wider text-ink-muted">{d.skill}</span>
-                {!d.free && <span className="rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pro</span>}
+                {!d.free && <span className="rounded-pill bg-violet-soft px-2 py-0.5 text-[12px] font-semibold text-violet">Pass</span>}
               </div>
               <h2 className="text-[1.3rem] font-extrabold text-navy mb-1">{d.title}</h2>
               <p className="text-ink-soft mb-4 flex-1">{d.blurb}</p>
@@ -120,7 +120,7 @@ export default async function TrainHub({ searchParams }: { searchParams: Promise
                   {s?.last ? ` · last ${d.key === 'ladder' || d.key === 'personal' ? 'score ' : ''}${s.last.correct}/${s.last.total}` : ''}
                 </span>
                 {locked ? (
-                  <ProLink title={!d.free ? `${d.title} is part of Pro` : 'You’ve used today’s free rounds'} label={!d.free ? 'Unlock with Pro' : 'More rounds with Pro'} />
+                  <ProLink title={!d.free ? `${d.title} is part of the Interview Pass` : 'You’ve used today’s free rounds'} label={!d.free ? 'Unlock with the Interview Pass' : 'More rounds with the Interview Pass'} />
                 ) : (
                   <Link href={`/app/interview/train/${d.key}?edition=${edition}`} className="btn btn-teal">Start round</Link>
                 )}

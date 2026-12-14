@@ -21,7 +21,7 @@ const EMPTY: Draft = { kind: 'ucas', text: '', answers: ['', '', ''], prompt: ''
 const ERRORS: Record<string, string> = {
   too_short: 'Write a bit more first.',
   too_long: 'That is over the character limit.',
-  pro_only: 'Statement feedback is a Pro feature.',
+  pro_only: 'Statement feedback comes with any pass.',
   not_configured: 'AI feedback isn’t switched on yet.',
   Unauthorized: 'Sign in to get feedback.',
 };
@@ -134,7 +134,7 @@ export default function StatementFeedback({ access, initialKind }: { access: Acc
               {state.status === 'loading' ? 'Reading your statement…' : 'Get feedback'}
             </button>
           ) : access === 'free' ? (
-            <Link href="/pricing" className="btn btn-navy">Unlock feedback with Pro</Link>
+            <Link href="/pricing" className="btn btn-navy">Unlock feedback with a pass</Link>
           ) : (
             <Link href="/sign-in?next=/pathway/statement" className="btn btn-navy">Sign in to get feedback</Link>
           )}
@@ -171,11 +171,11 @@ export default function StatementFeedback({ access, initialKind }: { access: Acc
               <p className="text-[15px] text-ink">
                 <strong className="font-semibold text-navy">Get this for your own statement.</strong>{' '}
                 {access === 'free'
-                  ? 'Statement feedback is part of Pro. Passes open soon.'
-                  : 'Sign in, then unlock statement feedback with Pro.'}
+                  ? 'Statement feedback comes with any pass.'
+                  : 'Sign in, then unlock statement feedback with any pass.'}
               </p>
               <Link href={access === 'free' ? '/pricing' : '/sign-in?next=/pathway/statement'} className={`inline-block mt-2 text-[14.5px] font-semibold text-teal-deep ${link}`}>
-                {access === 'free' ? 'See Pro and passes →' : 'Sign in →'}
+                {access === 'free' ? 'See passes →' : 'Sign in →'}
               </Link>
             </div>
           </div>

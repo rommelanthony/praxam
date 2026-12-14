@@ -84,8 +84,8 @@ export default function SubtestPage() {
   // the modal and wants it back).
   const triggerPaywallModal = useCallback((pw: PaywallState) => {
     openPaywall({
-      title: `You've used your ${pw.freeLimit} free ${SUBTEST_NAMES[pw.subtest] ?? pw.subtest} questions`,
-      body: <>Upgrade to Pro to access the full question bank — every subtest, no caps.</>,
+      title: `You've used today's ${pw.freeLimit} free questions`,
+      body: <>More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test.</>,
     });
   }, []);
 
@@ -236,17 +236,17 @@ export default function SubtestPage() {
   // re-open the modal.
   if (paywall) return (
     <div className="container-px py-16 max-w-2xl mx-auto text-center">
-      <p className="text-[13px] font-semibold uppercase tracking-wider text-violet mb-2">Subtest locked</p>
+      <p className="text-[13px] font-semibold uppercase tracking-wider text-violet mb-2">Daily limit reached</p>
       <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-bold tracking-tight text-navy mb-3">
-        You&apos;ve used your {paywall.freeLimit} free {SUBTEST_NAMES[paywall.subtest] ?? paywall.subtest} questions
+        You&apos;ve used today&apos;s {paywall.freeLimit} free questions
       </h1>
-      <p className="text-ink-soft mb-6">Upgrade to Pro to access the full question bank — every subtest, no caps.</p>
+      <p className="text-ink-soft mb-6">More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test.</p>
       <button
         type="button"
         onClick={() => triggerPaywallModal(paywall)}
         className="btn btn-teal"
       >
-        Upgrade to Pro
+        See the UCAT Pass
       </button>
     </div>
   );

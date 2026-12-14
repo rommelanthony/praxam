@@ -113,7 +113,7 @@ export default function DrillRunner({ drill, edition, items, roundsLeft, pro }: 
         </ol>
         <div className="flex flex-wrap gap-3">
           {left === 0 ? (
-            <button type="button" className="btn btn-teal" onClick={() => openPaywall({ title: 'You’ve used today’s free rounds' })}>More rounds with Pro</button>
+            <button type="button" className="btn btn-teal" onClick={() => openPaywall({ title: 'You’ve used today’s free rounds' })}>More rounds with the Interview Pass</button>
           ) : (
             <a href={`/app/interview/train/${drill.key}?edition=${edition}`} className="btn btn-teal">Another round</a>
           )}
