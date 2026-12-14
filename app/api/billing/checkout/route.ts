@@ -41,7 +41,9 @@ export async function POST(req: NextRequest) {
   const origin = req.nextUrl.origin;
 
   const metadata = { user_id: user.id, pass, currency, founding: q.founding ? '1' : '0' };
-  const session = await getStripe().checkout.sessions.create({
+  let session;
+  try {
+    session = await getStripe().checkout.sessions.create({
     mode: 'payment',
     client_reference_id: user.id,
     ...(profile.stripeCustomerId
@@ -64,7 +66,11 @@ export async function POST(req: NextRequest) {
     payment_intent_data: { metadata, description: `PracXAM ${q.name}` },
     success_url: `${origin}/app/billing/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing?cancelled=1`,
-  });
+    });
+  } catch (e) {
+    console.error('[billing] checkout create failed', e);
+    return NextResponse.json({ error: 'stripe_error' }, { status: 502 });
+  }
 
   return NextResponse.json({ url: session.url });
 }
