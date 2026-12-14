@@ -85,7 +85,7 @@ export default function SubtestPage() {
   const triggerPaywallModal = useCallback((pw: PaywallState) => {
     openPaywall({
       title: `You've used today's ${pw.freeLimit} free questions`,
-      body: <>More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test. One payment, no subscription.</>,
+      body: <>More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test.</>,
     });
   }, []);
 
@@ -240,7 +240,7 @@ export default function SubtestPage() {
       <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-bold tracking-tight text-navy mb-3">
         You&apos;ve used today&apos;s {paywall.freeLimit} free questions
       </h1>
-      <p className="text-ink-soft mb-6">More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test. One payment, no subscription.</p>
+      <p className="text-ink-soft mb-6">More free questions open up over the next 24 hours. A UCAT Pass unlocks the full bank, unlimited, until your test.</p>
       <button
         type="button"
         onClick={() => triggerPaywallModal(paywall)}

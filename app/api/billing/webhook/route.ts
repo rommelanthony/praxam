@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { getStripe } from '@/lib/billing/stripe';
 import { fulfilSession, revokePaymentIntent } from '@/lib/billing/fulfil';
+import { fulfilGiftSession, refundGift } from '@/lib/billing/gifts';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,9 @@ export async function POST(req: NextRequest) {
   switch (event.type) {
     case 'checkout.session.completed':
     case 'checkout.session.async_payment_succeeded': {
-      const r = await fulfilSession(event.data.object as Stripe.Checkout.Session);
+      const session = event.data.object as Stripe.Checkout.Session;
+      // Gift passes (bought without an account) become a code, not access.
+      const r = session.metadata?.kind === 'gift' ? await fulfilGiftSession(session) : await fulfilSession(session);
       // 'unpaid' is normal for delayed payment methods; the async event follows.
       if (!r.ok && r.reason !== 'unpaid') {
         console.error(`[billing] fulfil failed for ${event.data.object.id}: ${r.reason}`);
@@ -38,7 +41,10 @@ export async function POST(req: NextRequest) {
       const charge = event.data.object as Stripe.Charge;
       const pi = typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.payment_intent?.id;
       // Partial refunds (e.g. a goodwill credit) keep the pass.
-      if (pi && charge.refunded) await revokePaymentIntent(pi);
+      if (pi && charge.refunded) {
+        await revokePaymentIntent(pi);
+        await refundGift(pi);
+      }
       break;
     }
   }

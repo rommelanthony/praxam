@@ -1,7 +1,7 @@
 // Landing page sections below the hero.
 // Numbers here are rounded down from the live bank (Dec 2026). Update them when
 // the bank changes: UCAT = live rows in the four active subtests, MMI = NZ + AU
-// + UK stations in lib/mmi/data, Casper = scenarios in lib/casper, schools = AU/NZ + UK in lib/guide.
+// + UK stations with status 'live' in lib/mmi/data (209 in Dec 2026; staging not counted), Casper = scenarios in lib/casper, schools = AU/NZ + UK in lib/guide.
 import Link from 'next/link';
 import Logo from './Logo';
 import SampleQuestion from './SampleQuestion';
@@ -11,7 +11,7 @@ import { TRACKS } from '@/lib/site/tracks';
 export function Stats() {
   const stats = [
     { num: '3,900+', label: 'UCAT questions, every one explained' },
-    { num: '260+', label: 'MMI stations: AU, NZ and UK' },
+    { num: '200+', label: 'reviewed MMI stations: AU, NZ and UK' },
     { num: '66', label: 'Casper-style scenarios' },
     { num: '75+', label: 'medical schools in the free planner' },
   ];
@@ -164,7 +164,7 @@ export function Regions() {
 
 export function Parents() {
   const points = [
-    { t: 'Start free, pay once', b: 'The free account is a real study plan. If your child wants more, a pass is one payment that lasts until their test or last interview. It never renews.' },
+    { t: 'Start free, pay once', b: 'The free account is a real study plan. If your child wants more, a pass is one payment that lasts until their test or last interview. It never renews, and you can buy it as a gift code without an account.' },
     { t: '14-day refund', b: 'Change your mind within 14 days of buying and you get your money back in full.' },
     { t: 'See their plan', b: 'The free Pathway Planner makes a one-page summary of every school, date and deadline that your child can share with you.' },
     { t: 'Facts you can check', b: 'Every entry requirement links to the university\'s own page, with the date we last checked it. Score estimates are labelled as estimates.' },
@@ -182,7 +182,7 @@ export function Parents() {
           </p>
           <div className="flex gap-3 flex-wrap mt-6">
             <Link href="/pricing" className="btn btn-navy">See prices</Link>
-            <Link href="/pathway" className="btn btn-outline">Open the Pathway Planner</Link>
+            <Link href="/parents" className="btn btn-outline">Read the parent guide</Link>
           </div>
         </div>
         <dl className="divide-y divide-line border-y border-line">
@@ -198,12 +198,41 @@ export function Parents() {
   );
 }
 
+// Process facts only. Keep each line true: update it if the review process changes.
+export function HowWeMakeIt() {
+  const items = [
+    { t: 'Every question checked', b: 'In December 2026 we solved every live UCAT question again, fixed or retired the ones that failed, and wrote explanations that say why each wrong option is wrong.' },
+    { t: 'Interview guides reviewed', b: 'MMI answer guides are fact-checked against a written rubric (law, ethics and local health context) before a station goes live.' },
+    { t: 'Sources you can open', b: 'Every entry requirement, date and fee in the Pathway Planner links to the official page, with the date we last checked it.' },
+    { t: 'Independent', b: 'PracXAM Ltd is not affiliated with the UCAT Consortium, Acuity Insights or any university. Score estimates are always labelled as estimates.' },
+  ];
+  return (
+    <section id="how-we-make-it" className="py-16 md:py-20 scroll-mt-16">
+      <div className="container-px">
+        <p className="section-eyebrow">How PracXAM is made</p>
+        <h2 className="section-title max-w-2xl">Built to be checked, not just trusted.</h2>
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+          {items.map((i) => (
+            <div key={i.t} className="border-t-2 border-navy pt-4">
+              <h3 className="text-[1.1rem] font-semibold text-navy mb-2">{i.t}</h3>
+              <p className="text-[15px] text-ink-soft leading-relaxed">{i.b}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-ink-soft mt-8">
+          Spot a mistake or have a question? Email <a href="mailto:hello@pracxam.com" className="underline underline-offset-4">hello@pracxam.com</a>.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export const HOME_FAQS = [
   { q: 'What does PracXAM cover?', a: 'Medicine entry, start to finish: the UCAT (Verbal Reasoning, Decision Making, Quantitative Reasoning, Situational Judgement), multiple mini interviews (MMI), Casper-style scenarios, and skills trainers such as speed reading. GAMSAT for graduate entry is on the roadmap. Abstract Reasoning was dropped from the UCAT from 2025, so we dropped it too.' },
   { q: 'When should I start UCAT prep?', a: 'Most people do best with 8 to 12 weeks of steady practice. Short daily sessions beat weekend cramming. Start with a timed set to get a baseline, then let the weak-spot drills tell you where to spend time.' },
   { q: 'Is this the official Casper test?', a: 'No. Casper is run by Acuity Insights. Our scenarios are original and follow the published format: video and typed responses on the same timings. They are practice, not a prediction of your Casper result.' },
   { q: 'How is this different from Medify or MedEntry?', a: 'We cover UCAT, MMI and Casper in one place, with Australian, New Zealand and UK interview editions and a free planner for every medical school. You pay once per season instead of a subscription. Explanations show the method and why each wrong option is wrong, and practice is built for short sessions on your phone.' },
-  { q: 'I am a parent. What am I paying for?', a: 'Nothing, to start. The free account includes daily UCAT questions, a full mock, MMI stations and the full Pathway Planner. If your child wants more, a pass is a single payment that lasts until their test or last interview. It never renews, and you can get a full refund within 14 days.' },
+  { q: 'I am a parent. What am I paying for?', a: 'Nothing, to start. The free account includes daily UCAT questions, a full mock, MMI stations and the full Pathway Planner. If your child wants more, a pass is a single payment that lasts until their test or last interview. It never renews, you can buy it as a gift code without an account, and you can get a full refund within 14 days.' },
   { q: 'Is there a subscription?', a: 'No. Every pass is a one-off payment with an end date. Nothing renews and there is no card on file.' },
   { q: 'Are the score estimates accurate?', a: 'They are estimates. There is no official table for turning raw marks into scaled UCAT scores, so treat them as a trend line, not a promise.' },
   { q: 'Can I use it on my phone?', a: 'Yes. Everything works on a phone, including timed sets, mocks and MMI practice.' },
@@ -279,6 +308,7 @@ export function Footer() {
         </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-soft">
           <Link href="/pathway" className="hover:text-navy">Pathway Planner</Link>
+          <Link href="/parents" className="hover:text-navy">For parents</Link>
           <Link href="/pricing" className="hover:text-navy">Pricing</Link>
           <Link href="/#faq" className="hover:text-navy">FAQ</Link>
           <a href="mailto:hello@pracxam.com" className="hover:text-navy">Contact</a>

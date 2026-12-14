@@ -395,3 +395,22 @@ export const purchases = pgTable('purchases', {
   refundedAt: timestamp('refunded_at', { withTimezone: true }),
 });
 export type Purchase = typeof purchases.$inferSelect;
+
+// Gift passes bought without an account, redeemed by code (migration 0016).
+export const gifts = pgTable('gifts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  code: text('code').notNull().unique(),
+  pass: text('pass', { enum: ['ucat', 'sprint', 'interview', 'all'] }).notNull(),
+  founding: boolean('founding').notNull().default(false),
+  currency: text('currency', { enum: ['AUD', 'NZD', 'GBP'] }).notNull(),
+  amount: integer('amount').notNull(),
+  stripeSessionId: text('stripe_session_id').notNull().unique(),
+  stripePaymentIntent: text('stripe_payment_intent'),
+  buyerEmail: text('buyer_email'),
+  recipientName: text('recipient_name'),
+  status: text('status', { enum: ['paid', 'redeemed', 'refunded'] }).notNull().default('paid'),
+  redeemedBy: uuid('redeemed_by').references(() => profiles.id, { onDelete: 'set null' }),
+  redeemedAt: timestamp('redeemed_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+export type Gift = typeof gifts.$inferSelect;

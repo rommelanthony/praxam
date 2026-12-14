@@ -30,7 +30,7 @@ const terms = [
   { k: 'No auto-renew', v: 'Every pass is a single payment. It ends on its date and never charges you again.' },
   { k: '14-day refund', v: 'Change your mind within 14 days of buying and you get your money back in full.' },
   { k: '50% equity price', v: 'Half price on any pass for UCAT bursary and concession holders, rural students, Aboriginal and Torres Strait Islander, Māori and Pasifika students. Email hello@pracxam.com for your code.' },
-  { k: 'Paying for your child?', v: 'Passes belong to the student\'s account, so buy while signed in as them. The receipt goes to that account\'s email. Questions first? Email hello@pracxam.com.' },
+  { k: 'Paying for your child?', v: 'Choose "My child or someone else" above. You pay with your own email, no account needed, and get a code to send them. They redeem it on their own account. The 14-day refund applies as usual.' },
   { k: 'Schools', v: 'Seats for a whole cohort. Email hello@pracxam.com for school pricing.' },
 ];
 

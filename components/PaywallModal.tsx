@@ -13,6 +13,20 @@
 // CTA copy and the close paths are constant across all callers.
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { PASSES, SYMBOL, type Currency } from '@/lib/site/pricing';
+
+// Visitor's likely currency from their time zone (same rule as the pricing page).
+function guessCurrency(): Currency {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  if (tz === 'Europe/London' || tz === 'Europe/Belfast') return 'GBP';
+  if (tz.startsWith('Pacific/Auckland') || tz === 'Pacific/Chatham') return 'NZD';
+  return 'AUD';
+}
+
+function fromPrice(cur: Currency): string {
+  const min = Math.min(...PASSES.map((p) => p.price[cur]));
+  return `${SYMBOL[cur]}${min}`;
+}
 
 export type PaywallConfig = {
   title?: string;
@@ -37,6 +51,8 @@ const DEFAULT_BODY: ReactNode = (
 export function PaywallModal() {
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<PaywallConfig>({});
+  const [cur, setCur] = useState<Currency>('AUD');
+  useEffect(() => setCur(guessCurrency()), []);
 
   useEffect(() => {
     const h: Listener = (cfg) => {
@@ -75,7 +91,8 @@ export function PaywallModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-2xl font-bold tracking-tight text-navy mb-2">{title}</h2>
-        <p className="text-ink-soft mb-6">{body}</p>
+        <p className="text-ink-soft mb-3">{body}</p>
+        <p className="text-[13.5px] text-ink-muted mb-6">Passes from {fromPrice(cur)}. One payment, no subscription, 14-day refund.</p>
         <div className="flex gap-3 justify-center">
           <button type="button" onClick={() => setOpen(false)} className="btn btn-ghost">
             Not now
