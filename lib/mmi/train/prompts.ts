@@ -2,7 +2,7 @@
 // Pure (no server imports) so the client can share the result types.
 // Marking guidance matches lib/mmi/feedback.ts: views are never right or
 // wrong, seeing both sides is expected, changing your mind is fine.
-import type { Bank, Station } from '../content';
+import { schoolPhrase, type Bank, type Station } from '../content';
 import { tableAsText } from '../table';
 import type { Framework } from '../frameworks';
 
@@ -29,8 +29,8 @@ export const LADDER_LABELS: Record<keyof LadderScores, { label: string; what: st
   flexibility: { label: 'Flexibility', what: 'Takes the new angle seriously and adapts, without caving or digging in.' },
 };
 
-const ROLE = (bank: Bank) =>
-  `You are an experienced reviewer for a medical school Multiple Mini Interview in ${bank.place}, coaching an applicant (usually 18-19 years old) in a short practice drill. Be specific, fair, warm and direct. Judge thinking, not grammar or spelling. Never judge whether their opinion is right or wrong; on debatable issues seeing more than one side is expected, and changing their mind with a reason is a strength.`;
+const ROLE = (bank: Bank, st?: Station) =>
+  `You are an experienced reviewer for a ${st ? schoolPhrase(st) : 'medical or dental school'} Multiple Mini Interview in ${bank.place}, coaching an applicant (usually 18-19 years old) in a short practice drill. Be specific, fair, warm and direct. Judge thinking, not grammar or spelling. Never judge whether their opinion is right or wrong; on debatable issues seeing more than one side is expected, and changing their mind with a reason is a strength.`;
 
 function stationBlock(st: Station): string {
   return `STATION
@@ -47,7 +47,7 @@ function q(text: string, max: number): string {
 
 export function unpackPrompt(bank: Bank, st: Station, fw: Framework, notes: Record<string, string>): string {
   const steps = fw.steps.map((s) => `- ${s.key} (${s.label}: ${s.ask}): ${q(notes[s.key] ?? '', 200)}`).join('\n');
-  return `${ROLE(bank)}
+  return `${ROLE(bank, st)}
 DRILL
 The applicant had 30 seconds of prep time to jot a few words for each step of a ${fw.label} framework. Notes are meant to be brief: a few words per step is ideal, so do not penalise brevity. Judge whether each note points at something useful for this specific station.
 ${stationBlock(st)}
@@ -59,7 +59,7 @@ Use "missing" when the note is empty or off-topic, "thin" when it is generic and
 }
 
 export function openingPrompt(bank: Bank, st: Station, text: string): string {
-  return `${ROLE(bank)}
+  return `${ROLE(bank, st)}
 DRILL
 The applicant had 10 seconds to read the station and 20 seconds to type the first two sentences they would say. A strong opening names the real issue or tension straight away, signposts where the answer will go, and has no throat-clearing or filler.
 ${stationBlock(st)}
@@ -73,7 +73,7 @@ export function ladderPrompt(bank: Bank, st: Station, rungs: Array<{ q: string; 
   const body = rungs
     .map((r, i) => `${i === 0 ? 'MAIN QUESTION' : `FOLLOW-UP ${i}`} (${r.usedS}s used of ${r.allowedS}s): ${r.q}\nANSWER: ${q(r.a, 1500)}`)
     .join('\n\n');
-  return `${ROLE(bank)}
+  return `${ROLE(bank, st)}
 DRILL
 A follow-up ladder. The applicant typed a short answer to the station, then answered ${rungs.length - 1} follow-up questions one at a time, under time pressure, without seeing them in advance. Interviewers use follow-ups to test depth, whether the applicant stays consistent, and whether they can adapt to a new angle.
 ${stationBlock(st)}

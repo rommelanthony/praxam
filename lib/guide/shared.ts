@@ -3,7 +3,7 @@
 // When you update a figure, update its lastChecked date too.
 import type { Portal, PortalId, Region, TestInfo } from './types';
 
-export const LAST_REVIEWED = '2026-12-13';
+export const LAST_REVIEWED = '2026-12-14';
 
 export const COUNTRIES = [
   { code: 'AU', name: 'Australia' },
@@ -245,4 +245,5 @@ export const NCEA_NOTE =
   'NZQA converts NCEA Level 3 to an ATAR each January from your best 90 Level 3 credits (max 24 per subject), weighted by difficulty. There is no fixed table; Excellence grades in external standards count most.';
 
 export const CSP_MEDICINE_2027 = 'A$14,046 a year for a Commonwealth supported place (2027 student contribution, Band 3: Medicine)';
+export const CSP_DENTAL_2027 = 'A$14,046 a year for a Commonwealth supported place (2027 student contribution, Band 3: Dental Studies, same as medicine)';
 export const CSP_SOURCE = { label: '2027 student contribution (Newcastle schedule)', url: 'https://www.newcastle.edu.au/__data/assets/pdf_file/0011/1142102/2027-Commonwealth-Supported-Student-Contribution.pdf' };

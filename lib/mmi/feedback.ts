@@ -3,7 +3,7 @@
 // ANTHROPIC_API_KEY or OPENAI_API_KEY.
 import 'server-only';
 import type { MmiFeedback } from '@/db/schema';
-import { bandOf, countWords, type Bank, type Station } from './content';
+import { bandOf, countWords, schoolPhrase, type Bank, type Station } from './content';
 import { tableAsText } from './table';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
@@ -25,7 +25,7 @@ export function buildPrompt(bank: Bank, st: Station, r: { transcript: string; du
     r.answerMode === 'speak'
       ? 'spoken, auto-transcribed (ignore transcription errors and missing punctuation; judge Communication on clarity and structure, since tone and pace cannot be heard)'
       : 'typed under time pressure (judge Communication on clarity and structure only)';
-  return `You are an experienced reviewer for a medical school Multiple Mini Interview in ${bank.place}, giving practice feedback to an applicant (usually 18-19 years old). Be specific, fair, warm and direct. Judge content, not grammar.
+  return `You are an experienced reviewer for a ${schoolPhrase(st)} Multiple Mini Interview in ${bank.place}, giving practice feedback to an applicant (usually 18-19 years old). Be specific, fair, warm and direct. Judge content, not grammar.
 HOW THIS INTERVIEW IS MARKED
 - The applicant had 30 seconds to prepare, so they are not expected to cover everything; reward thinking on their feet.
 - They are NOT scored on whether their opinion is right or wrong, only on how they discuss the issue, form a view and explain it. Never penalise a view you disagree with.

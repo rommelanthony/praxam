@@ -1,13 +1,14 @@
 'use client';
-// Country → state → university picker for the free Medicine Entry Guide.
-// Selection is kept in the URL (?country=&state=&uni=&entry=) so links can be shared.
+// Country → state → university picker for the free Pathway Planner.
+// Selection is kept in the URL (?country=&state=&uni=&entry=&course=) so links can be shared.
 // NZ has only three schools, so it skips the region step and lists them all.
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SCHOOLS, ENTRY_HELP, ENTRY_LABEL } from '@/lib/guide/schools';
 import { COUNTRIES, REGIONS } from '@/lib/guide/shared';
-import type { EntryType } from '@/lib/guide/types';
+import type { Course, EntryType } from '@/lib/guide/types';
+import { COURSES, courseOf } from '@/lib/site/courses';
 import ProgramDetail from './ProgramDetail';
 import CompareTable from './CompareTable';
 import { usePlan } from '@/lib/guide/usePlan';
@@ -44,29 +45,38 @@ export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void 
     return e ? (e.split(',').filter((x) => ENTRIES.includes(x as EntryType)) as EntryType[]) : ENTRIES;
   });
 
+  const [course, setCourse] = useState<Course | 'all'>(() => {
+    const c = params.get('course');
+    return COURSES.some((x) => x.id === c) ? (c as Course) : 'all';
+  });
+
   useEffect(() => {
     const q = new URLSearchParams();
     q.set('country', country);
+    if (course !== 'all') q.set('course', course);
     if (state) q.set('state', state);
     if (uni) q.set('uni', uni);
     if (entries.length !== ENTRIES.length) q.set('entry', entries.join(','));
     const view = new URLSearchParams(window.location.search).get('view');
     if (view) q.set('view', view);
     router.replace(`${pathname}?${q.toString()}`, { scroll: false });
-  }, [country, state, uni, entries, pathname, router]);
+  }, [country, state, uni, entries, course, pathname, router]);
 
   const regions = REGIONS.filter((r) => r.country === country);
   const byRegion = country !== 'NZ';
   const needsRegion = byRegion && !state && !uni;
-  const schools = SCHOOLS.filter((s) => s.country === country && (!state || s.region === state));
+  const courseOk = (p: { course?: Course }) => course === 'all' || courseOf(p) === course;
+  const schools = SCHOOLS.filter((s) => s.country === country && (!state || s.region === state) && s.programs.some(courseOk));
+  const courses = COURSES.filter((c) => SCHOOLS.some((s) => s.country === country && s.programs.some((p) => courseOf(p) === c.id)));
+  const schoolWord = course === 'all' ? 'schools' : COURSES.find((c) => c.id === course)!.schools;
   const chosen = uni ? SCHOOLS.find((s) => s.id === uni) : undefined;
 
   const list = useMemo(
     () =>
       (chosen ? [chosen] : schools).flatMap((school) =>
-        school.programs.filter((p) => entries.includes(p.entry)).map((program) => ({ school, program })),
+        school.programs.filter((p) => entries.includes(p.entry) && courseOk(p)).map((program) => ({ school, program })),
       ),
-    [chosen, schools, entries],
+    [chosen, schools, entries, course],
   );
 
   const [compare, setCompare] = useState<string[]>([]);
@@ -99,6 +109,22 @@ export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void 
             </option>
           ))}
         </Select>
+        {courses.length > 1 && (
+          <div className={`${byRegion ? 'md:col-span-3' : 'md:col-span-2'} flex flex-wrap items-center gap-2`} role="group" aria-label="Course">
+            <span className="font-mono text-[11.5px] uppercase tracking-wider text-ink-muted mr-1">Course</span>
+            {([{ id: 'all', label: 'All' }, ...courses] as { id: Course | 'all'; label: string }[]).map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => { setCourse(c.id); setUni(''); }}
+                aria-pressed={course === c.id}
+                className={`rounded-pill border px-3 py-1 text-[13.5px] transition-colors ${course === c.id ? 'border-navy bg-navy text-white' : 'border-line-strong text-ink-soft hover:border-navy'}`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className={`${byRegion ? 'md:col-span-3' : 'md:col-span-2'} flex flex-wrap items-center gap-2 pt-1`}>
           <span className="font-mono text-[11.5px] uppercase tracking-wider text-ink-muted mr-1">Show</span>
           {ENTRIES.map((e) => (
@@ -125,10 +151,10 @@ export default function GuideExplorer({ onOpenPlan }: { onOpenPlan?: () => void 
 
       {needsRegion ? (
         <div>
-          <p className="text-[15px] text-ink-soft mb-3">{country === 'UK' ? 'Pick a region to see its medical schools:' : 'Pick a state or territory to see its medical schools:'}</p>
+          <p className="text-[15px] text-ink-soft mb-3">{country === 'UK' ? `Pick a region to see its ${schoolWord}:` : `Pick a state or territory to see its ${schoolWord}:`}</p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {regions.map((r) => {
-              const n = SCHOOLS.filter((s) => s.region === r.code);
+              const n = SCHOOLS.filter((s) => s.region === r.code && s.programs.some(courseOk));
               if (!n.length) return null;
               return (
                 <li key={r.code}>

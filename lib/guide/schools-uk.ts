@@ -1,4 +1,4 @@
-// Pathway Planner data: UK medical schools (2027 entry, apply by 15 Oct 2026).
+// Pathway Planner data: UK medical and dental schools (2027 entry, apply by 15 Oct 2026).
 // Researched from the Medical Schools Council course pages (which take their
 // data from each school) and the universities' own pages, checked 13 Dec 2026.
 // Foundation and gateway years are listed as pathways, not separate programs.
@@ -127,7 +127,123 @@ function school(id: string, name: string, short: string, region: string, city: s
   return { id, name, short, country: 'UK', region, city, programs };
 }
 
-export const UK_SCHOOLS: School[] = [
+// ───────────────────────────── Dentistry (2027 entry) ─────────────────────────────
+// Checked 14 Dec 2026 on each university's own course or admissions page (and UCAS
+// for Dundee and Manchester). Where a page doesn't state the interview format, we say so.
+const CHECKED_DENT = '2026-12-14';
+const UCAS_DENT_DATES = UCAS_MED.keyDates.map((d) => ({ ...d, label: d.label.replace(/medicine/g, 'dentistry') }));
+const NOT_STATED = 'Interview required. The course page does not state the format; details come with the invitation.';
+
+/** Standard 5-year BDS from school. Reuses the A100 shape, relabelled for dentistry. */
+function bds(short: string, u: SchoolLeaver): Program {
+  const p = a100(short, { ...u, length: u.length ?? '5 years' });
+  return {
+    ...p,
+    course: 'dentistry',
+    applyNote: 'Apply through UCAS by 15 October. You can choose up to 4 dentistry courses (a 5th choice can be a non-dental course).',
+    keyDates: UCAS_DENT_DATES,
+    steps: p.steps.map((st) => (st.dateId === 'ucas-deadline' ? { ...st, label: 'Submit your UCAS application with up to 4 dentistry choices' } : st)),
+    sources: [{ label: `${short}: course page`, url: u.url }, ...(u.msc && u.msc !== u.url ? [{ label: `${short}: admissions detail`, url: u.msc }] : []), UCAS_MED.sources[0]],
+    lastChecked: CHECKED_DENT,
+  };
+}
+
+/** Graduate-entry BDS. */
+function bdsGrad(short: string, u: Graduate): Program {
+  const p = gem(short, u);
+  return {
+    ...p,
+    course: 'dentistry',
+    keyDates: UCAS_DENT_DATES,
+    sources: [{ label: `${short}: course page`, url: u.url }, ...(u.msc && u.msc !== u.url ? [{ label: `${short}: admissions detail`, url: u.msc }] : []), UCAS_MED.sources[0]],
+    lastChecked: CHECKED_DENT,
+  };
+}
+
+/** School id → dentistry programs to add to that school. */
+const DENTAL_UK: Record<string, Program[]> = {
+  kcl: [bds('King\'s', { id: 'kcl-a205', name: 'BDS Dentistry (A205)', nation: 'england', url: 'https://www.kcl.ac.uk/study/undergraduate/courses/dentistry-bds/entry-requirements', msc: 'https://www.kcl.ac.uk/study/undergraduate/courses/dentistry-bds/entry-requirements',
+    offer: 'A*AA', subjects: 'A in Biology or Chemistry, plus A in one of Biology, Chemistry, Physics, Maths or Psychology', gcse: 'English Language and Maths at 6/B', ib: '38 (HL 6 in Chemistry or Biology plus 6 in another listed subject)',
+    testNote: 'UCAT in the year you apply. No fixed threshold; the average of the four subtests counts most, and SJ is considered at shortlisting.', interview: 'Remote panel interview with two interviewers (previously in-person MMIs).',
+    pathways: [
+      { kind: 'other', name: 'Graduate/Professional Entry (A202)', detail: '2:1 (or 2:2 plus a merit master\'s) and A-level Biology or Chemistry at B plus a second subject at B.' },
+      { kind: 'equity', name: 'Enhanced Support Dentistry Programme (A206)', detail: 'For students from non-selective state schools in a London borough. Apply to A206 and A205 together; each is assessed separately.' },
+    ],
+    notes: ['No contextual offer: contextual information is considered at assessment.'] })],
+  qmul: [bds('Queen Mary', { id: 'qmul-a200', name: 'BDS Dentistry (A200)', nation: 'england', url: 'https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/dentistry/index.html', msc: 'https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/dentistry/index.html',
+    offer: 'A*AA', notes: ['A-levels in one sitting, within two years.'], subjects: 'Biology or Chemistry, plus a second science (Chemistry, Biology, Physics or Maths)', gcse: 'six at 777666, including Biology, Chemistry, English and Maths', ib: '37 (HL 666 incl. Chemistry or Biology and a second science)',
+    testNote: 'UCAT in the 4th decile or above, and Situational Judgement Band 1–3.', interview: NOT_STATED,
+    contextual: 'AAA, same subject rules.' })],
+  uea: [bds('UEA', { id: 'uea-a200', name: 'BDS Dental Surgery (A200), new from 2027', nation: 'england', url: 'https://www.uea.ac.uk/course/undergraduate/bds-dental-surgery/2027-28', msc: 'https://www.uea.ac.uk/course/undergraduate/bds-dental-surgery/2027-28',
+    offer: 'AAA', subjects: 'Biology or Chemistry', gcse: 'six at 6/B, including Maths, English Language and two sciences (or Double Science)',
+    testNote: 'UCAT in the year you apply. No cut-off: the overall score ranks for interview and is combined with the interview score for offers. SJ feeds into the interview score.', interview: 'Multiple mini interviews on campus: 5-minute stations with 1.5 minutes to prepare, November to March.',
+    notes: ['First intake September 2027. No deferred entry; you must be 18 by the start.'] })],
+  bristol: [bds('Bristol', { id: 'bristol-a206', name: 'BDS Dentistry (A206)', nation: 'england', url: 'https://www.bristol.ac.uk/study/undergraduate/dentistry/bds-dentistry/', msc: 'https://www.bristol.ac.uk/study/undergraduate/dentistry/bds-dentistry/',
+    offer: 'AAA', subjects: 'Chemistry plus one of Biology, Physics, Maths or Further Maths', gcse: 'Maths 7/A and English 4/C', ib: '36 (18 at HL incl. 6,6 in Chemistry and Biology, Physics or Maths)',
+    testNote: 'UCAT total excluding Situational Judgement selects for interview. 2026 thresholds were 2340 (home) and 1970 (overseas); they change each year.', interview: 'Interviews between November and April (format not stated on the course page).',
+    contextual: 'ABB (A in Chemistry), or IB 32.',
+    pathways: [gateway('Gateway to Dentistry (A208) for applicants from under-represented backgrounds.')] })],
+  plymouth: [bds('Plymouth', { id: 'plymouth-a206', name: 'BDS Dental Surgery (A206)', nation: 'england', url: 'https://www.ucas.com/explore/courses/4bb1a7b8-c23e-493a-4af9-c3c343ffd08b/dental-surgery?studyYear=2027', msc: 'https://www.ucas.com/explore/courses/4bb1a7b8-c23e-493a-4af9-c3c343ffd08b/dental-surgery?studyYear=2027',
+    offer: 'AAB to A*AA', subjects: 'Biology plus one of Chemistry, Maths, Physics or Psychology', ib: '36–38 (HL 6,6 in Biology and another listed science)',
+    tests: ['ucat-uk', 'gamsat-uk'], testNote: 'UCAT for school leavers (GAMSAT if your Level 3 qualifications are more than five years old). Shortlisting uses academic qualifications.', interview: MMI })],
+  birmingham: [bds('Birmingham', { id: 'bham-a200', name: 'BDS Dental Surgery (A200)', nation: 'england', url: 'https://www.birmingham.ac.uk/about/college-of-medicine-and-health/dentistry/undergraduate/applying-to-dentistry/entry-requirements', msc: 'https://www.birmingham.ac.uk/about/college-of-medicine-and-health/dentistry/undergraduate/applying-to-dentistry/entry-requirements',
+    offer: 'AAA', subjects: 'Chemistry and Biology (or Human Biology); no resits', gcse: 'seven, with English and Maths at 7/A and Biology and Chemistry (or double science) at 8/A*', ib: '32 (HL 666 incl. Chemistry and Biology)',
+    testNote: 'UCAT before 15 October. Academic criteria first, then total UCAT score shortlists for interview (no published threshold).', interview: NOT_STATED,
+    contextual: 'Contextual consideration for free school meals in the last six years or time in local authority care.' })],
+  leeds: [bds('Leeds', { id: 'leeds-a200', name: 'Dental Surgery BChD (A200)', nation: 'england', url: 'https://courses.leeds.ac.uk/202728/j926/dental-surgery-bchd', msc: 'https://medicinehealth.leeds.ac.uk/dentistry/doc/den-applying',
+    offer: 'AAA', subjects: 'Biology and Chemistry, practicals passed', gcse: 'six at 6/B incl. Chemistry, Biology (or Dual Science), English and Maths, completed before applying', ib: '35 (HL 6 in Chemistry, Biology and one more; SL 5+)',
+    testNote: 'UCAT in the year you apply. No cut-off.', interview: 'Online multiple mini interviews, usually in February.',
+    contextual: 'Access to Leeds: typically ABB with Biology and Chemistry (A in one of them).' })],
+  liverpool: [bds('Liverpool', { id: 'liverpool-a200', name: 'BDS Dental Surgery (A200)', nation: 'england', url: 'https://www.liverpool.ac.uk/courses/dental-surgery-bds/2027', msc: 'https://www.liverpool.ac.uk/courses/dental-surgery-bds/2027',
+    offer: 'AAA', notes: ['A-levels at the first sitting; no resits.'], subjects: 'Chemistry and Biology', ib: '36 (HL 6 in Chemistry and Biology)',
+    testNote: 'UCAT in the year you apply. No set cut-off; Situational Judgement Band 4 is not competitive. Considered with a non-academic questionnaire.', interview: NOT_STATED,
+    contextual: 'Up to two grades lower, applied automatically.' })],
+  manchester: [bds('Manchester', { id: 'manchester-a206', name: 'BDS Dentistry, first year entry (A206)', nation: 'england', url: 'https://www.ucas.com/explore/courses/c94ed3c2-8789-20f9-f87f-297b323cb662/dentistry-bds-first-year-entry', msc: 'https://www.bmh.manchester.ac.uk/study/dentistry/apply/',
+    offer: 'AAA', subjects: 'Chemistry and Biology (or Human Biology); practicals passed', gcse: 'seven at 7/A incl. English Language and Maths, with two sciences at 6/B', ib: '36 (HL 666 incl. Chemistry and Biology)',
+    testNote: 'UCAT in the year you apply; results last one cycle. Situational Judgement Band 3 or 4 is not considered.', interview: 'Interviews January to March, in person in Manchester for home applicants. No offers without interview.',
+    contextual: 'AAB, same subjects.' })],
+  newcastle: [bds('Newcastle', { id: 'ncl-a206', name: 'BDS Dental Surgery (A206)', nation: 'england', url: 'https://www.ncl.ac.uk/undergraduate/degrees/a206', msc: 'https://www.ncl.ac.uk/mediav8/dental/files/SDS%20Admissions%20Policy%202027.pdf',
+    offer: 'AAA', notes: ['AAA is the usual offer named in the 2027 admissions policy; check the course page for subjects.'], subjects: 'See the course page for required subjects',
+    testNote: 'UCAT required, valid for that year only. No minimum: applicants are ranked and the interview cut-off varies.', interview: 'Online semi-structured panel interview, about 20 minutes with two selectors, usually February to March.',
+    contextual: 'PARTNERS programme: two grades lower (e.g. ABB).' })],
+  sheffield: [bds('Sheffield', { id: 'sheffield-a200', name: 'BDS Dental Surgery (A200)', nation: 'england', url: 'https://sheffield.ac.uk/dentalschool/undergraduate/dental-surgery-admissions-and-selection-process-2027', msc: 'https://sheffield.ac.uk/dentalschool/undergraduate/dental-surgery-admissions-and-selection-process-2027',
+    offer: 'AAA', subjects: 'Chemistry and Biology, plus a pass in any science practical', gcse: 'most interviewees have at least six at 7/A incl. Maths, English Language and science',
+    testNote: 'UCAT cognitive score average or above and Situational Judgement Band 1 or 2 to pass the first stage; cognitive score then ranks for about 300 interviews.', interview: 'On campus, 22 to 26 February 2027: a 15-minute semi-structured interview (two academics and a dental student) plus a group task.',
+    contextual: 'Access+ and Access to Dentistry: alternative offers, normally no more than one grade per A-level below.' })],
+  lancashire: [bdsGrad('Lancashire', { id: 'lancashire-a202', name: 'BDS Dental Surgery, graduate entry (A202)', nation: 'england', url: 'https://www.lancashire.ac.uk/undergraduate/courses/dental-surgery-bds', msc: 'https://www.lancashire.ac.uk/undergraduate/courses/dental-surgery-bds',
+    degree: '2:1 in a biomedical discipline', other: 'Three A-levels at C or above, two from Biology, Physics, Chemistry or Maths; GCSE English and Maths at B',
+    testNote: 'UCAT ranks applications for interview.', interview: NOT_STATED })],
+  aberdeen: [bdsGrad('Aberdeen', { id: 'aberdeen-a201', name: 'BDS Dentistry, graduate entry (A201)', nation: 'scotland', url: 'https://www.abdn.ac.uk/study/undergraduate/degree-programmes/534/A201/', msc: 'https://www.abdn.ac.uk/dental/study/bds/entrance-requirements/ucat/',
+    degree: 'First or 2:1 Honours in a medical or health-related science (medicine degrees also considered)', other: 'CC at A-level or CCCC at Higher',
+    testNote: 'UCAT in the year you apply. No cut-off: interview selection weights academics 60% and UCAT (VR, DM, QR) 40%; SJ only breaks ties.', interview: NOT_STATED })],
+  dundee: [bds('Dundee', { id: 'dundee-a200', name: 'BDS Dentistry (A200)', nation: 'scotland', url: 'https://dundee.ac.uk/undergraduate/dentistry/entry-requirements', msc: 'https://www.ucas.com/explore/courses/0ded64d7-a59c-9f26-0082-0586167fed2c/dentistry?studyYear=2027',
+    offer: 'A*AA', notes: ['A-levels at the first sitting.'], subjects: 'Biology and Chemistry', gcse: 'English and Maths at 6/B (A* in most subjects to be competitive)', ib: '37 (HL 666 incl. Biology and Chemistry; SL average 6)', highers: 'AAAAB plus BBB at Advanced Higher incl. Biology or Chemistry',
+    testNote: 'UCAT before you apply. Feeds the pre-interview rank; no cut-off.', interview: NOT_STATED,
+    contextual: 'Widening access: Highers AAABB (A in Chemistry or Biology) plus BB at Advanced Higher.' })],
+  glasgow: [bds('Glasgow', { id: 'glasgow-a200', name: 'BDS Dentistry (A200)', nation: 'scotland', url: 'https://www.gla.ac.uk/undergraduate/2026/dentistry/', msc: 'https://www.gla.ac.uk/schools/medicine/dental/undergraduate/ucat/',
+    offer: 'AAA', subjects: 'Chemistry and Biology at A', gcse: 'six at 7/A incl. Maths or Physics, and English', ib: '36 (HL 666 incl. Chemistry, Biology and Maths or Physics)', highers: 'AAAAB (S5) plus BB at Advanced Higher incl. Biology and Chemistry',
+    testNote: 'UCAT required for all routes.', interview: 'Interview invitations late January or early February (format not stated on the course page).',
+    contextual: 'Access Glasgow / Reach: Highers AAABB plus B at Advanced Higher.' })],
+  cardiff: [bds('Cardiff', { id: 'cardiff-a200', name: 'BDS Dental Surgery (A200)', nation: 'wales', url: 'https://www.cardiff.ac.uk/study/undergraduate/courses/2027/dental-surgery-bds', msc: 'https://www.cardiff.ac.uk/study/undergraduate/courses/2027/dental-surgery-bds',
+    offer: 'AAA', subjects: 'Biology and Chemistry (science practicals passed)', gcse: 'English Language 6/B plus six others incl. science at AA/77', ib: '36 (HL 666 incl. Biology and Chemistry)',
+    testNote: 'UCAT before you apply; scores may be used in selection.', interview: MMI,
+    contextual: 'Eligible applicants get an offer at the lower end of the grade range.' })],
+  qub: [bds('Queen\'s Belfast', { id: 'qub-a200', name: 'BDS Dentistry (A200)', nation: 'ni', url: 'https://www.qub.ac.uk/directorates/MRCI/admissions/FileStore/QUB-Admissions-Policy-Statement-for-Dentistry-2026.pdf', msc: 'https://www.qub.ac.uk/directorates/MRCI/admissions/FileStore/QUB-Admissions-Policy-Statement-for-Dentistry-2026.pdf',
+    offer: 'AAA', subjects: 'Chemistry and Biology (or Human Biology)', gcse: 'Maths and English if not at AS/A-level; best nine GCSEs are scored', ib: '36 (HL 666 incl. Chemistry and Biology)',
+    testNote: 'Home applicants only: UCAT (VR, DM, QR) earns 0–9 points by percentile, added to 36 academic points to rank for interview. SJ may be used for borderline cases.', interview: 'Interview in Belfast for home applicants (online for international). Offers rest on the interview alone.',
+    notes: ['Details are from the 2026-entry admissions policy; check for the 2027 version.', '15 places for international applicants, assessed without UCAT.'] })],
+};
+
+/** Dental-only schools (no medicine program). */
+const DENTAL_ONLY_UK: School[] = [
+  school('portsmouth', 'University of Portsmouth', 'Portsmouth', 'SEE', 'Portsmouth', [
+    bds('Portsmouth', { id: 'portsmouth-b758', name: 'BDS Dental Surgery (B758)', nation: 'england', url: 'https://www.port.ac.uk/study/courses/undergraduate/bds-dental-surgery', msc: 'https://www.port.ac.uk/study/courses/undergraduate/bds-dental-surgery',
+      offer: 'AAA', subjects: 'Biology plus one other science (Chemistry, Physics, Maths or Psychology)', gcse: 'English and Maths at 7/A, two sciences at 6/B', ib: '30 (HL 666 incl. Biology and one other science)',
+      testNote: 'UCAT in the year you apply (Casper not accepted). No published cut-off; read with your statement and grades.', interview: 'About 20 minutes, online (Teams) or on campus, with an academic: scenario questions on GDC and NHS values.' }),
+  ]),
+];
+
+const UK_MED_SCHOOLS: School[] = [
   // ───────────────────────────── London ─────────────────────────────
   school('brunel', 'Brunel University of London', 'Brunel', 'LDN', 'London (Uxbridge)', [
     a100('Brunel', { id: 'brunel-a100', name: 'MBBS Medicine (A100)', nation: 'england', url: MSC('brunel-medicine-a100'), msc: MSC('brunel-medicine-a100'),
@@ -466,4 +582,9 @@ export const UK_SCHOOLS: School[] = [
     gem('Ulster', { id: 'ulster-a101', name: 'MBBS Graduate Entry (A101)', nation: 'ni', url: 'https://www.ulster.ac.uk/courses/202728/medicine-45586', msc: MSC('ulster-medicine-a101'),
       degree: '2:1 in any subject, or a master\'s at 60%', other: 'GCSE English and Maths grade C/4', tests: ['gamsat-uk'], testNote: 'GAMSAT average of at least 50; interview threshold set each year (interviewees averaged 59 from 2020 to 2025).', interview: 'Online multiple mini interview.' }),
   ]),
+];
+
+export const UK_SCHOOLS: School[] = [
+  ...UK_MED_SCHOOLS.map((sc) => (DENTAL_UK[sc.id] ? { ...sc, programs: [...sc.programs, ...DENTAL_UK[sc.id]] } : sc)),
+  ...DENTAL_ONLY_UK,
 ];

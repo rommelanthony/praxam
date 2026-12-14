@@ -7,6 +7,7 @@
 import type { Program, School, Step } from './types';
 import { CSP_MEDICINE_2027, GEMSAS_DATES } from './shared';
 import { UK_SCHOOLS } from './schools-uk';
+import { DENTAL_PROGRAMS_AUNZ } from './schools-dental';
 
 const CHECKED = '2026-12-13';
 
@@ -970,7 +971,12 @@ const AUNZ_SCHOOLS: School[] = [
   },
 ];
 
-export const SCHOOLS: School[] = [...AUNZ_SCHOOLS, ...UK_SCHOOLS];
+/** Adds dentistry / oral health programs (schools-dental.ts) to the matching schools. */
+function withDental(schools: School[], extra: Record<string, Program[]>): School[] {
+  return schools.map((s) => (extra[s.id] ? { ...s, programs: [...s.programs, ...extra[s.id]] } : s));
+}
+
+export const SCHOOLS: School[] = [...withDental(AUNZ_SCHOOLS, DENTAL_PROGRAMS_AUNZ), ...UK_SCHOOLS];
 
 // ---- Lookups ------------------------------------------------------------------
 
@@ -993,7 +999,7 @@ export const ENTRY_LABEL: Record<Program['entry'], string> = {
 };
 
 export const ENTRY_HELP: Record<Program['entry'], string> = {
-  undergrad: 'Straight from school into a medical degree.',
-  provisional: 'From school into a bachelor\'s degree with a conditional place in the MD.',
+  undergrad: 'Straight from school into a medical or dental degree.',
+  provisional: 'From school into a bachelor\'s degree with a conditional place in the MD (or the dental master\'s or DMD).',
   graduate: 'Needs a bachelor\'s degree first.',
 };

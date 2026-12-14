@@ -1,8 +1,11 @@
-// Types for the free Medicine Entry Guide and Application Planner.
+// Types for the free Pathway Planner (medicine and dentistry entry).
 // Data lives in lib/guide/schools.ts and lib/guide/shared.ts. Every program
 // carries its own sources and lastChecked date so it can be updated alone.
 
 export type CountryCode = 'AU' | 'NZ' | 'UK';
+
+/** Which degree a program leads to. Missing = medicine (older entries). */
+export type Course = 'medicine' | 'dentistry' | 'oral-health';
 
 /** undergrad: straight from school into a medical degree.
  *  provisional: from school into a bachelor's with a conditional / guaranteed MD place.
@@ -59,6 +62,8 @@ export type Step = {
 export type Program = {
   id: string;
   name: string;
+  /** Defaults to medicine when left out. */
+  course?: Course;
   entry: EntryType;
   timing: Timing;
   length: string;
