@@ -8,7 +8,7 @@ import { breadcrumbLd, faqLd, pageMeta } from '@/lib/site/seo';
 
 const TITLE = 'UCAT guide and free practice: format, subtests, scoring (ANZ and UK)';
 const DESC =
-  'Everything about the UCAT for medicine in Australia, New Zealand and the UK: the four subtests, timings, scoring, how to prepare, and free timed practice questions with full explanations.';
+  'The UCAT for medicine in Australia, New Zealand and the UK: the four subtests, timings, scoring and how to prepare, plus realistic practice questions and full mocks with explanations that teach.';
 
 export const metadata = pageMeta({ title: TITLE, description: DESC, path: '/ucat' });
 
@@ -71,9 +71,10 @@ export default function UcatPage() {
             <h2 className="section-title">Try a question.</h2>
             <p className="section-sub">This is a Verbal Reasoning item from our bank, with the kind of explanation you get on every question: the method, and why each wrong option is wrong.</p>
             <ul className="mt-6 space-y-2 text-ink-soft list-disc pl-5">
-              <li>Timed sets by subtest, or a full mock on the real timings</li>
-              <li>An on-screen calculator in QR and DM, like the real thing</li>
-              <li>Weak-spot review that brings back the questions you missed</li>
+              <li>Skills trainers for reading speed, comprehension and mental maths</li>
+              <li>Frameworks and tips for every question type</li>
+              <li>Realistic UCAT questions sourced from past papers, in timed sets, and full mocks under simulated test conditions</li>
+              <li>Answers that teach, and review that brings back your mistakes until you fix them</li>
             </ul>
             <Link href="/sign-up" className="btn btn-navy mt-6">Practise free</Link>
           </div>

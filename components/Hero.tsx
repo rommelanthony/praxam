@@ -84,8 +84,9 @@ export default function Hero() {
           </h1>
           <p className="font-display italic text-[clamp(1.4rem,2.4vw,1.8rem)] text-navy -mt-2 mb-6">Become a doctor.</p>
           <p className="hero-sub">
-            UCAT, MMI and Casper prep in one place, built for medicine in Australia, New Zealand and the UK.
-            Every answer is explained, and every session shows you what to fix next.
+            Build the skills the UCAT tests and practise on realistic questions sourced from past papers, with full mocks. Get ready
+            for any interview question, with stations sourced from past interviews. Plan every application with a free planner that keeps you on track. Built for medicine
+            in Australia, New Zealand and the UK.
           </p>
           <div className="flex gap-3 flex-wrap items-center">
             <Link href="/sign-up" className="btn btn-navy btn-large">Start practising free</Link>

@@ -13,7 +13,7 @@ import { COUNTRY_PAGES } from '@/lib/site/countries';
 export const metadata = pageMeta({
   title: 'Pathway Planner: getting into medicine in Australia, New Zealand and the UK | PracXAM',
   description:
-    "Free Pathway Planner for medicine in Australia, New Zealand and the UK: every medical school's ATAR or A-level offer (with IB and NCEA equivalents), prerequisites, UCAT, GAMSAT and Casper, interviews and costs, plus your own dated plan, checklist and portal links.",
+    "Free Pathway Planner for medicine in Australia, NZ and the UK: compare every medical school's requirements, tests and deadlines, then build a saved plan with calendar reminders.",
   path: '/pathway',
 });
 
@@ -25,8 +25,8 @@ export default function GuidePage() {
   const ucat = TESTS.ucat;
   const gamsat = TESTS.gamsat;
   const steps = [
-    { n: '1', t: 'Find your schools', b: 'Choose a country (and a state or region in Australia and the UK). Each school shows the four things that matter first.' },
-    { n: '2', t: 'Add them to your plan', b: 'Tap Add to my plan. You get your own deadlines, a checklist and where to apply.' },
+    { n: '1', t: 'Compare schools', b: 'Choose a country (and a state or region in Australia and the UK). Each school shows the four things that matter first.' },
+    { n: '2', t: 'Add them to your plan', b: 'Tap Add to my plan. You get your own deadlines, a checklist and where to apply. Save it free for calendar reminders.' },
     { n: '3', t: 'Prepare', b: 'Most schools rank you on a test and an interview. Practise both on PracXAM.', href: '/sign-up' },
   ];
   return (
@@ -35,7 +35,7 @@ export default function GuidePage() {
         <div className="container-px">
           <p className="section-eyebrow">Pathway Planner · Free · No sign-in</p>
           <h1 className="hero-title max-w-3xl !mb-4">Getting into <span className="hl">medicine</span> in Australia, New Zealand and the UK.</h1>
-          <p className="hero-sub !max-w-2xl !mb-8">Find the schools that fit you, then get your own plan: what each one needs, every date in order and where to apply. Every figure links to the university&apos;s own page.</p>
+          <p className="hero-sub !max-w-2xl !mb-8">Like having your own coach and navigator. Compare schools, see every requirement and deadline, then build a plan to get there. Save it free and add it to your calendar for reminders before each deadline. Every figure links to the university&apos;s own page.</p>
           <ol className="grid grid-cols-3 gap-3 md:gap-4">
             {steps.map((s) => (
               <li key={s.n} className="border-t-2 border-navy pt-3">
