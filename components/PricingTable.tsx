@@ -60,8 +60,8 @@ export default function PricingTable({
             <span className="text-ink-muted text-[1.1rem] line-through num">{s}{PASSES.find((p) => p.id === 'all')!.price[cur]}</span>
           </h2>
           <p className="text-ink-soft text-[15px]">
-            For the first {FOUNDING.buyers} buyers or until <strong className="text-navy">{FOUNDING.endsLabel}</strong>, whichever comes first.
-           
+            UCAT and interview prep through to your last interview. For the first {FOUNDING.buyers} buyers or until{' '}
+            <strong className="text-navy">{FOUNDING.endsLabel}</strong>, whichever comes first. 14-day refund.
           </p>
         </div>
         <div className="flex flex-col items-start md:items-end gap-1.5">
@@ -98,6 +98,11 @@ export default function PricingTable({
             </div>
             <div className="num text-[2rem] font-semibold text-navy mt-2 leading-none">{s}{p.price[cur]}</div>
             <p className="text-[13px] text-ink-muted mt-1.5 mb-3">{lastsFor(p, cur)}</p>
+            {p.id === 'all' && (
+              <p className="text-[13px] font-semibold text-teal-deep -mt-1 mb-3">
+                Saves {s}{PASSES.find((x) => x.id === 'ucat')!.price[cur] + PASSES.find((x) => x.id === 'interview')!.price[cur] - p.price[cur]} vs buying both
+              </p>
+            )}
             <p className="text-[14px] text-ink-soft mb-4">{p.blurb}</p>
             <ul className="flex-grow space-y-2.5 mb-6">
               {p.includes.map((t) => (

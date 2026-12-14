@@ -18,7 +18,7 @@ export default async function SignUpPage({ searchParams }: { searchParams: Promi
           <p className="text-ink-soft mb-8">
             {forPlan
               ? 'Free account, no card. Your Pathway Planner plan is saved and opens on any device. You also get free UCAT, MMI and Casper practice.'
-              : 'UCAT, MMI and Casper practice. Free account, no card.'}
+              : 'UCAT, MMI and Casper practice, plus a free plan for every medical school you are considering. Free account, no card.'}
           </p>
           <AuthForm mode="sign-up" next={next} />
           <p className="text-[12.5px] text-ink-muted mt-8 text-center">

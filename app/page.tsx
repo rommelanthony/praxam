@@ -2,7 +2,7 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import DemoVideo from '@/components/DemoVideo';
 import JsonLd from '@/components/JsonLd';
-import { Stats, Tracks, Method, SampleSection, Regions, EntryGuide, Faq, CtaBand, Footer, HOME_FAQS } from '@/components/Sections';
+import { Stats, Tracks, Method, SampleSection, Regions, EntryGuide, Parents, Faq, CtaBand, Footer, HOME_FAQS } from '@/components/Sections';
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL, faqLd, pageMeta } from '@/lib/site/seo';
 
 export const metadata = pageMeta({
@@ -39,6 +39,7 @@ export default function HomePage() {
         <SampleSection />
         <Regions />
         <EntryGuide />
+        <Parents />
         <Faq />
         <CtaBand />
       </main>

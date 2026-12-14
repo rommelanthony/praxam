@@ -1,7 +1,7 @@
 // Landing page sections below the hero.
 // Numbers here are rounded down from the live bank (Dec 2026). Update them when
 // the bank changes: UCAT = live rows in the four active subtests, MMI = NZ + AU
-// stations shown on the site, Casper = scenarios in lib/casper.
+// + UK stations in lib/mmi/data, Casper = scenarios in lib/casper, schools = AU/NZ + UK in lib/guide.
 import Link from 'next/link';
 import Logo from './Logo';
 import SampleQuestion from './SampleQuestion';
@@ -10,10 +10,10 @@ import { TRACKS } from '@/lib/site/tracks';
 
 export function Stats() {
   const stats = [
-    { num: '3,900+', label: 'UCAT questions, in passage sets' },
-    { num: '4', label: 'subtests, official timings' },
-    { num: '240+', label: 'MMI stations, NZ and AU' },
+    { num: '3,900+', label: 'UCAT questions, every one explained' },
+    { num: '260+', label: 'MMI stations: AU, NZ and UK' },
     { num: '66', label: 'Casper-style scenarios' },
+    { num: '75+', label: 'medical schools in the free planner' },
   ];
   return (
     <div className="border-y border-line bg-surface">
@@ -162,11 +162,49 @@ export function Regions() {
   );
 }
 
+export function Parents() {
+  const points = [
+    { t: 'Start free, pay once', b: 'The free account is a real study plan. If your child wants more, a pass is one payment that lasts until their test or last interview. It never renews.' },
+    { t: '14-day refund', b: 'Change your mind within 14 days of buying and you get your money back in full.' },
+    { t: 'See their plan', b: 'The free Pathway Planner makes a one-page summary of every school, date and deadline that your child can share with you.' },
+    { t: 'Facts you can check', b: 'Every entry requirement links to the university\'s own page, with the date we last checked it. Score estimates are labelled as estimates.' },
+    { t: 'No ads, no data selling', b: 'We collect only what the site needs, never sell it, and your child can delete their account and recordings at any time.' },
+  ];
+  return (
+    <section id="parents" className="py-20 md:py-24 scroll-mt-16">
+      <div className="container-px grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start">
+        <div>
+          <p className="section-eyebrow">For parents</p>
+          <h2 className="section-title">Helping your child get into medicine?</h2>
+          <p className="section-sub">
+            Entry is competitive and the rules differ at every school. PracXAM gives your child structured practice for each step,
+            and gives you a clear view of the plan, without a subscription.
+          </p>
+          <div className="flex gap-3 flex-wrap mt-6">
+            <Link href="/pricing" className="btn btn-navy">See prices</Link>
+            <Link href="/pathway" className="btn btn-outline">Open the Pathway Planner</Link>
+          </div>
+        </div>
+        <dl className="divide-y divide-line border-y border-line">
+          {points.map((p) => (
+            <div key={p.t} className="grid sm:grid-cols-[190px_1fr] gap-1 sm:gap-6 py-4">
+              <dt className="font-semibold text-navy">{p.t}</dt>
+              <dd className="text-ink-soft leading-relaxed">{p.b}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 export const HOME_FAQS = [
   { q: 'What does PracXAM cover?', a: 'Medicine entry, start to finish: the UCAT (Verbal Reasoning, Decision Making, Quantitative Reasoning, Situational Judgement), multiple mini interviews (MMI), Casper-style scenarios, and skills trainers such as speed reading. GAMSAT for graduate entry is on the roadmap. Abstract Reasoning was dropped from the UCAT from 2025, so we dropped it too.' },
   { q: 'When should I start UCAT prep?', a: 'Most people do best with 8 to 12 weeks of steady practice. Short daily sessions beat weekend cramming. Start with a timed set to get a baseline, then let the weak-spot drills tell you where to spend time.' },
   { q: 'Is this the official Casper test?', a: 'No. Casper is run by Acuity Insights. Our scenarios are original and follow the published format: video and typed responses on the same timings. They are practice, not a prediction of your Casper result.' },
-  { q: 'How is this different from Medify or MedEntry?', a: 'We cover UCAT, MMI and Casper in one place, with NZ and Australian interview editions. Explanations show the method and why each wrong option is wrong, and practice is built for short sessions on your phone.' },
+  { q: 'How is this different from Medify or MedEntry?', a: 'We cover UCAT, MMI and Casper in one place, with Australian, New Zealand and UK interview editions and a free planner for every medical school. You pay once per season instead of a subscription. Explanations show the method and why each wrong option is wrong, and practice is built for short sessions on your phone.' },
+  { q: 'I am a parent. What am I paying for?', a: 'Nothing, to start. The free account includes daily UCAT questions, a full mock, MMI stations and the full Pathway Planner. If your child wants more, a pass is a single payment that lasts until their test or last interview. It never renews, and you can get a full refund within 14 days.' },
+  { q: 'Is there a subscription?', a: 'No. Every pass is a one-off payment with an end date. Nothing renews and there is no card on file.' },
   { q: 'Are the score estimates accurate?', a: 'They are estimates. There is no official table for turning raw marks into scaled UCAT scores, so treat them as a trend line, not a promise.' },
   { q: 'Can I use it on my phone?', a: 'Yes. Everything works on a phone, including timed sets, mocks and MMI practice.' },
 ];
@@ -200,7 +238,7 @@ export function CtaBand() {
     <section className="bg-navy text-white">
       <div className="container-px py-16 md:py-20 grid md:grid-cols-[1.4fr_1fr] gap-8 items-end">
         <h2 className="text-white leading-[1.05]" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>
-          Do ten questions tonight. See where you stand tomorrow.
+          Do ten questions tonight. Know where you stand tomorrow.
         </h2>
         <div className="md:justify-self-end">
           <Link href="/sign-up" className="btn btn-large bg-white text-navy hover:bg-mark">Start practising free</Link>
