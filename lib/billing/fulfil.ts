@@ -6,6 +6,7 @@ import type Stripe from 'stripe';
 import { and, count, eq, ne } from 'drizzle-orm';
 import { db, schema } from '@/db';
 import { grantFor, isCurrency, isPassId, later } from './passes';
+import { foundingGiftsOutstanding } from './gifts';
 
 export type FulfilResult =
   | { ok: true; created: boolean; purchase: schema.Purchase }
@@ -87,11 +88,11 @@ export async function revokePaymentIntent(paymentIntent: string): Promise<number
   });
 }
 
-/** Founding-offer passes sold so far (refunds don't count). */
+/** Founding-offer passes sold so far, including unredeemed gifts (refunds don't count). */
 export async function foundingSold(): Promise<number> {
   const [r] = await db
     .select({ n: count() })
     .from(schema.purchases)
     .where(and(eq(schema.purchases.founding, true), ne(schema.purchases.status, 'refunded')));
-  return Number(r?.n ?? 0);
+  return Number(r?.n ?? 0) + (await foundingGiftsOutstanding());
 }

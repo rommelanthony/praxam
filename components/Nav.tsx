@@ -6,7 +6,7 @@ const links = [
   { href: '/#interviews', label: 'Interviews' },
   { href: '/#skills', label: 'Skills' },
   { href: '/pathway', label: 'Pathway Planner' },
-  { href: '/#parents', label: 'For parents' },
+  { href: '/parents', label: 'For parents' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },
 ];

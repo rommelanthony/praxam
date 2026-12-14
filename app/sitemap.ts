@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     e('/pathway/statement', LAST_REVIEWED, 0.6),
     e('/pathway/templates', LAST_REVIEWED, 0.5),
     ...TEMPLATES.map((t) => e(`/pathway/templates/${t.id}`, LAST_REVIEWED, 0.4)),
+    e('/parents', LAST_REVIEWED, 0.8),
     e('/pricing', LAST_CHECKED, 0.6),
     e('/privacy', '2026-12-13', 0.1, 'yearly'),
     e('/terms', '2026-12-13', 0.1, 'yearly'),

@@ -1,6 +1,7 @@
 'use client';
 // Starts Stripe Checkout for one pass. Signed-out visitors go to sign-up first,
-// then come back to /pricing to buy.
+// then come back to /pricing to buy. Gift purchases need no account: the buyer
+// gets a code to pass on.
 import { useState } from 'react';
 import type { Currency } from '@/lib/site/pricing';
 
@@ -11,7 +12,7 @@ const MESSAGES: Record<string, string> = {
   stripe_error: 'Checkout is unavailable right now. Please try again in a minute.',
 };
 
-export default function BuyButton({ pass, currency, label, className }: { pass: string; currency: Currency; label: string; className: string }) {
+export default function BuyButton({ pass, currency, label, className, gift = false, recipientName = '' }: { pass: string; currency: Currency; label: string; className: string; gift?: boolean; recipientName?: string }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -19,10 +20,10 @@ export default function BuyButton({ pass, currency, label, className }: { pass: 
     setBusy(true);
     setErr(null);
     try {
-      const res = await fetch('/api/billing/checkout', {
+      const res = await fetch(gift ? '/api/billing/gift-checkout' : '/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pass, currency }),
+        body: JSON.stringify(gift ? { pass, currency, recipientName } : { pass, currency }),
       });
       if (res.status === 401) {
         window.location.href = `/sign-up?next=${encodeURIComponent('/pricing')}`;

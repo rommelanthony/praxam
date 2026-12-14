@@ -79,3 +79,20 @@ test('free MMI stations: 5 per edition, distinct, stable', () => {
     assert.deepEqual(freeStations(bank).map((s) => s.id), a.map((s) => s.id));
   }
 });
+
+import { newGiftCode, normaliseGiftCode } from '../lib/billing/giftcode';
+
+test('gift codes are well formed and normalise back to themselves', () => {
+  for (let i = 0; i < 200; i++) {
+    const c = newGiftCode();
+    assert.match(c, /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/);
+    assert.equal(normaliseGiftCode(c), c);
+  }
+});
+
+test('normaliseGiftCode accepts sloppy input and rejects bad codes', () => {
+  assert.equal(normaliseGiftCode(' abcd efgh-jkmn '), 'ABCD-EFGH-JKMN');
+  assert.equal(normaliseGiftCode('ABCD-EFGH-JKM'), null);
+  assert.equal(normaliseGiftCode('ABCD-EFGH-JKM0'), null); // 0 is not in the alphabet
+  assert.equal(normaliseGiftCode(42), null);
+});

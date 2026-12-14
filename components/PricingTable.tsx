@@ -23,6 +23,8 @@ export default function PricingTable({
   founding?: boolean;
 }) {
   const [cur, setCur] = useState<Currency>(initial);
+  const [gift, setGift] = useState(false);
+  const [recipient, setRecipient] = useState('');
   // Start in the visitor's likely currency, from their time zone. They can still switch.
   useEffect(() => {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -50,6 +52,40 @@ export default function PricingTable({
         <p className="text-[13.5px] text-ink-muted">One-off payment. {TAX[cur]} included. No subscription, no auto-renew.</p>
       </div>
 
+      {live && (
+        <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <span className="text-[14px] font-semibold text-navy">Who is it for?</span>
+          <div role="tablist" aria-label="Who is it for" className="inline-flex p-1 rounded-md bg-surface-cool border border-line">
+            {[{ v: false, l: 'Me' }, { v: true, l: 'My child or someone else' }].map((o) => (
+              <button
+                key={o.l}
+                role="tab"
+                aria-selected={gift === o.v}
+                onClick={() => setGift(o.v)}
+                className={`px-4 py-1.5 rounded-sm text-[14px] font-semibold transition-colors ${gift === o.v ? 'bg-surface text-navy shadow-md' : 'text-ink-soft hover:text-navy'}`}
+              >
+                {o.l}
+              </button>
+            ))}
+          </div>
+          {gift && (
+            <>
+              <input
+                value={recipient}
+                onChange={(e) => setRecipient(e.target.value)}
+                maxLength={60}
+                placeholder="Their first name (optional)"
+                aria-label="Their first name (optional)"
+                className="px-3 py-2 rounded-md border border-line bg-surface text-navy text-[14px] focus:outline-none focus:border-teal"
+              />
+              <p className="w-full text-[13.5px] text-ink-soft">
+                No account needed. Pay with your own email, and you get a code to send them. The pass starts the day they redeem it.
+              </p>
+            </>
+          )}
+        </div>
+      )}
+
       {/* Founding offer */}
       {founding && (
       <div className="panel border-navy p-6 md:p-7 mb-6 grid md:grid-cols-[1fr_auto] gap-5 items-center">
@@ -66,7 +102,7 @@ export default function PricingTable({
         </div>
         <div className="flex flex-col items-start md:items-end gap-1.5">
           {live ? (
-            <BuyButton pass="all" currency={cur} label="Get the founding offer" className="btn btn-navy" />
+            <BuyButton pass="all" currency={cur} gift={gift} recipientName={recipient} label={gift ? 'Buy as a gift' : 'Get the founding offer'} className="btn btn-navy" />
           ) : (
             <>
               <button type="button" disabled className="btn btn-navy">Opens soon</button>
@@ -114,7 +150,9 @@ export default function PricingTable({
               <BuyButton
                 pass={p.id}
                 currency={cur}
-                label={p.id === 'all' && founding ? `Buy for ${s}${FOUNDING.price[cur]}` : p.id === 'sprint' ? 'Buy Sprint' : `Buy ${p.name}`}
+                gift={gift}
+                recipientName={recipient}
+                label={(p.id === 'all' && founding ? `Buy for ${s}${FOUNDING.price[cur]}` : p.id === 'sprint' ? 'Buy Sprint' : `Buy ${p.name}`) + (gift ? ' as a gift' : '')}
                 className={`btn ${p.featured ? 'btn-navy' : 'btn-outline'} w-full`}
               />
             ) : (
