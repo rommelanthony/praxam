@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import AuthForm from '@/components/AuthForm';
 
-export const metadata = { title: 'Sign up — PracXAM' };
+export const metadata = { title: { absolute: 'Sign up — PracXAM' }, robots: { index: false, follow: true } };
 
 export default async function SignUpPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;

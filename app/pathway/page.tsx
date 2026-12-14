@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/site/seo';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import Pathway from '@/components/guide/Pathway';
@@ -8,12 +8,14 @@ import { ENTRY_HELP, ENTRY_LABEL, SCHOOLS, allPrograms } from '@/lib/guide/schoo
 import { ALEVEL_TABLE, CSP_MEDICINE_2027, CSP_SOURCE, EQUIV_SOURCES, GEMSAS_DATES, IB_TABLE, NCEA_NOTE, PORTALS, TESTS } from '@/lib/guide/shared';
 import { MONTHS } from '@/lib/guide/planner';
 import type { EntryType } from '@/lib/guide/types';
+import { COUNTRY_PAGES } from '@/lib/site/countries';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Pathway Planner: getting into medicine in Australia, New Zealand and the UK | PracXAM',
   description:
-    'Free Pathway Planner for medicine in Australia, New Zealand and the UK: every medical school\'s ATAR or A-level offer (with IB and NCEA equivalents), prerequisites, UCAT, GAMSAT and Casper, interviews and costs, plus your own dated plan, checklist and portal links.',
-};
+    "Free Pathway Planner for medicine in Australia, New Zealand and the UK: every medical school's ATAR or A-level offer (with IB and NCEA equivalents), prerequisites, UCAT, GAMSAT and Casper, interviews and costs, plus your own dated plan, checklist and portal links.",
+  path: '/pathway',
+});
 
 const ENTRY_ORDER: EntryType[] = ['undergrad', 'provisional', 'graduate'];
 const link = 'underline decoration-line-strong underline-offset-2 hover:decoration-navy';
@@ -190,6 +192,30 @@ export default function GuidePage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/pathway?view=plan" className="btn btn-navy">Open my plan</Link>
             <Link href="/pathway/templates" className="btn btn-outline">Statement and email templates</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-16">
+        <div className="container-px">
+          <p className="section-eyebrow">A to Z</p>
+          <h2 className="section-title !text-[clamp(1.7rem,3vw,2.3rem)] !mb-6">Every medical school we cover</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {COUNTRY_PAGES.map((c) => (
+              <div key={c.slug}>
+                <h3 className="font-semibold text-navy mb-2">
+                  <Link href={`/medical-schools/${c.slug}`} className={link}>Medical schools in {c.code === 'UK' ? 'the UK' : c.name}</Link>
+                </h3>
+                <ul className="space-y-1 text-[14.5px]">
+                  {SCHOOLS.filter((sc) => sc.country === c.code)
+                    .slice()
+                    .sort((a, b) => a.name.localeCompare(b.name))
+                    .map((sc) => (
+                      <li key={sc.id}><Link href={`/pathway/${sc.id}`} className="text-ink-soft hover:text-navy">{sc.name}</Link></li>
+                    ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

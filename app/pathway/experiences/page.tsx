@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/site/seo';
 import Link from 'next/link';
 import ExperiencePlanner from '@/components/experiences/ExperiencePlanner';
 import { Crumbs } from '@/components/guide/Bits';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Experience planner: volunteering and health experience for medicine | PracXAM',
   description:
     'Free experience planner for medicine applicants in Australia, New Zealand and the UK: log your activities, see how strong they are for empathy, teamwork, leadership and insight into medicine, find local volunteering ideas, and write them up as STAR stories for your interview.',
-};
+  path: '/pathway/experiences',
+});
 
 export default function ExperiencesPage() {
   return (

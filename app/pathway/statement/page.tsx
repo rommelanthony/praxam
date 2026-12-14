@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/site/seo';
 import Link from 'next/link';
 import StatementFeedback, { type Access } from '@/components/guide/StatementFeedback';
 import { Crumbs } from '@/components/guide/Bits';
@@ -8,11 +8,12 @@ import { STATEMENT_KINDS, type StatementKind } from '@/lib/guide/statement';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Medicine personal statement feedback: UCAS and school statements | PracXAM',
   description:
     'Feedback on your medicine personal statement from an AI coach trained on what panels look for: motivation, insight, reflection and the questions an interviewer will ask. UCAS, Australian and New Zealand statements.',
-};
+  path: '/pathway/statement',
+});
 
 async function access(): Promise<Access> {
   try {
