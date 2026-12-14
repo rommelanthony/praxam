@@ -22,7 +22,7 @@ async function foundingAvailable(): Promise<boolean> {
 export const metadata = pageMeta({
   title: 'Pricing: free UCAT, MMI and Casper practice, one-off passes | PracXAM',
   description:
-    'Start free. One-off passes for the UCAT, MMI and Casper that last until your test. No subscription, no auto-renew. Prices in A$, NZ$ and £.',
+    'Start free. One-off passes for realistic UCAT practice and full mocks, and MMI and Casper-style interview prep with feedback. Lasts until your test. No subscription. A$, NZ$ and £.',
   path: '/pricing',
 });
 
@@ -47,8 +47,9 @@ export default async function PricingPage() {
               <p className="section-eyebrow">Pricing</p>
               <h1 className="section-title">Start free. Pay once, if you need more.</h1>
               <p className="section-sub">
-                The free plan is a real study plan. Passes add the full UCAT bank, every mock, and every interview
-                station and scenario. One payment, and it lasts until your test. Nothing renews.
+                The free plan is a real study plan, and the Pathway Planner is free in full. Passes add the full bank of
+                realistic UCAT questions sourced from past papers, every mock, and every interview station and scenario with feedback. One payment,
+                and it lasts until your test. Nothing renews.
               </p>
             </div>
 

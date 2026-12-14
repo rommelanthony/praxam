@@ -7,7 +7,7 @@ const content: Record<Region, { title: string; rows: { k: string; v: string }[] 
   ANZ: {
     title: 'Applying in Australia or New Zealand',
     rows: [
-      { k: 'UCAT ANZ', v: 'All four subtests with official timings: VR 44 Qs in 22 min, DM 35 in 37, QR 36 in 26, SJ 69 in 26. Calculator in DM and QR.' },
+      { k: 'UCAT ANZ', v: 'All four subtests with official timings: VR 44 Qs in 22 min, DM 35 in 37, QR 36 in 26, SJ 69 in 26. Full mocks under simulated test conditions.' },
       { k: 'MMI', v: 'Separate NZ and AU station banks, including Auckland-style 7-station circuits and short-answer formats.' },
       { k: 'Casper', v: 'Casper-style video and typed scenarios. Auckland weights Casper at 50% for 2028 entry, with no UCAT.' },
     ],

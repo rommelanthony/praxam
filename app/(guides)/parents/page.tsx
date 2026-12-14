@@ -36,13 +36,13 @@ const HELP = [
   { t: 'Protect the routine', b: 'A quiet spot and a fixed time each day matter more than extra hours. Full mocks need about two uninterrupted hours.' },
   { t: 'Be the interviewer', b: 'Read out an MMI or Casper prompt, time them and listen. You don’t need to know the “right” answer: ask “why?” and “what else could you do?”.' },
   { t: 'Help them get real experience', b: 'Volunteering, work in care or health settings and part-time jobs all give them stories to reflect on in interviews. Our experience planner helps them track it.' },
-  { t: 'Keep the dates', b: 'Test bookings, concession deadlines and applications come early. The free Pathway Planner makes a dated timeline and a summary page you can keep.' },
+  { t: 'Keep the dates', b: 'Test bookings, concession deadlines and applications come early. The free Pathway Planner compares schools, builds a dated plan with calendar reminders before each deadline, and makes a summary page you can keep.' },
   { t: 'Watch for burnout', b: 'Entry is competitive and many strong students apply more than once. Keep perspective, and keep sleep, sport and friends in the week.' },
 ];
 
 const PARENT_FAQS = [
   { q: 'How much does it cost to apply to medicine?', a: `The UCAT ANZ costs ${TESTS.ucat.fees[0]}. UCAT (UK) is ${TESTS['ucat-uk'].fees[0]}, with a bursary for eligible students. Casper has a base fee plus a fee per program. Add application centre fees in Australia and any interview travel. Prep is optional: PracXAM has a free plan, and passes are one-off payments.` },
-  { q: 'Does my child need paid prep to get in?', a: 'No. Plenty of students get in with free official practice material and good habits. Prep helps most with timing, technique and interview practice under realistic conditions. Start with the free plan and see whether it helps before paying.' },
+  { q: 'Does my child need paid prep to get in?', a: 'No. Plenty of students get in with free official practice material and good habits. Good prep builds the skills each test measures (reading speed, mental maths, judgement), gives realistic practice under test conditions, and teaches interview answers your child can adapt to any question. Start with the free plan and see whether it helps before paying.' },
   { q: 'Can I buy a pass for my child?', a: 'Yes. On the pricing page choose “My child or someone else”. You pay with your own email, no account needed, and get a code. Your child redeems it on their own account and the pass starts that day.' },
   { q: 'Will PracXAM tell us their chances?', a: 'No. Score estimates are estimates, and no prep provider can promise an offer. What you can see is whether practice scores are trending up and which areas need work.' },
   { q: 'Is my child’s data safe?', a: 'We collect only what the site needs, never sell it and show no ads. Your child can delete their account, practice history and interview recordings at any time. Under 16s should ask a parent before signing up.' },
