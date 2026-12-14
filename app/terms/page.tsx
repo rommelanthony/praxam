@@ -2,9 +2,15 @@
 // NZ (Consumer Guarantees Act 1993) and Australia (Australian Consumer Law).
 // Pass details mirror lib/site/pricing.ts and the /pricing page.
 import Link from 'next/link';
+import { pageMeta } from '@/lib/site/seo';
 import LegalPage from '@/components/legal/LegalPage';
 
-export const metadata = { title: 'Terms of use — PracXAM', description: 'The terms for using PracXAM, including passes, refunds and fair use.' };
+export const metadata = pageMeta({
+  title: 'Terms of use | PracXAM',
+  description:
+    'The terms for using PracXAM, including passes, refunds and fair use.',
+  path: '/terms',
+});
 
 const mail = <a href="mailto:hello@pracxam.com">hello@pracxam.com</a>;
 

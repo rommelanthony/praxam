@@ -45,7 +45,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Redirect unauthenticated users away from /app/*
-  if (!user && path.startsWith(PROTECTED_PREFIX)) {
+  if (!user && (path === PROTECTED_PREFIX || path.startsWith(`${PROTECTED_PREFIX}/`))) {
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
     url.searchParams.set('next', path);

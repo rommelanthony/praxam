@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from '@/components/Logo';
 import AuthForm from '@/components/AuthForm';
 
-export const metadata = { title: 'Sign in — PracXAM' };
+export const metadata = { title: { absolute: 'Sign in — PracXAM' }, robots: { index: false, follow: true } };
 
 export default async function SignInPage({
   searchParams,

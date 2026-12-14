@@ -162,7 +162,7 @@ export function Regions() {
   );
 }
 
-const faqs = [
+export const HOME_FAQS = [
   { q: 'What does PracXAM cover?', a: 'Medicine entry, start to finish: the UCAT (Verbal Reasoning, Decision Making, Quantitative Reasoning, Situational Judgement), multiple mini interviews (MMI), Casper-style scenarios, and skills trainers such as speed reading. GAMSAT for graduate entry is on the roadmap. Abstract Reasoning was dropped from the UCAT from 2025, so we dropped it too.' },
   { q: 'When should I start UCAT prep?', a: 'Most people do best with 8 to 12 weeks of steady practice. Short daily sessions beat weekend cramming. Start with a timed set to get a baseline, then let the weak-spot drills tell you where to spend time.' },
   { q: 'Is this the official Casper test?', a: 'No. Casper is run by Acuity Insights. Our scenarios are original and follow the published format: video and typed responses on the same timings. They are practice, not a prediction of your Casper result.' },
@@ -183,7 +183,7 @@ export function Faq() {
           </p>
         </div>
         <div className="border-t border-line">
-          {faqs.map((f) => (
+          {HOME_FAQS.map((f) => (
             <details key={f.q} className="faq-item">
               <summary>{f.q}</summary>
               <p>{f.a}</p>
@@ -211,6 +211,20 @@ export function CtaBand() {
   );
 }
 
+// Crawlable links to every public guide, on every public page.
+const FOOTER_GUIDES = [
+  { href: '/ucat', label: 'UCAT guide' },
+  { href: '/ucat/verbal-reasoning', label: 'Verbal Reasoning' },
+  { href: '/ucat/decision-making', label: 'Decision Making' },
+  { href: '/ucat/quantitative-reasoning', label: 'Quantitative Reasoning' },
+  { href: '/ucat/situational-judgement', label: 'Situational Judgement' },
+  { href: '/mmi', label: 'MMI practice' },
+  { href: '/casper', label: 'Casper test' },
+  { href: '/medical-schools/australia', label: 'Medical schools in Australia' },
+  { href: '/medical-schools/new-zealand', label: 'Medical schools in NZ' },
+  { href: '/medical-schools/uk', label: 'UK medical schools' },
+];
+
 export function Footer() {
   return (
     <footer className="py-10 border-t border-line">
@@ -222,6 +236,9 @@ export function Footer() {
             independent and not affiliated with either.
           </p>
         </div>
+        <nav aria-label="Guides" className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-1.5 text-[14px] text-ink-soft">
+          {FOOTER_GUIDES.map((g) => <Link key={g.href} href={g.href} className="hover:text-navy">{g.label}</Link>)}
+        </nav>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-soft">
           <Link href="/pathway" className="hover:text-navy">Pathway Planner</Link>
           <Link href="/pricing" className="hover:text-navy">Pricing</Link>

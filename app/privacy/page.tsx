@@ -3,8 +3,14 @@
 // processor list in step with the code (lib/mmi/feedback.ts, lib/mmi/transcribe.ts,
 // app/api/cron/mmi-retention) and with Stripe once billing ships.
 import LegalPage from '@/components/legal/LegalPage';
+import { pageMeta } from '@/lib/site/seo';
 
-export const metadata = { title: 'Privacy policy — PracXAM', description: 'What PracXAM collects, why, who processes it, and your rights in the UK, New Zealand and Australia.' };
+export const metadata = pageMeta({
+  title: 'Privacy policy | PracXAM',
+  description:
+    'What PracXAM collects, why, who processes it, and your rights in the UK, New Zealand and Australia.',
+  path: '/privacy',
+});
 
 const mail = <a href="mailto:hello@pracxam.com">hello@pracxam.com</a>;
 

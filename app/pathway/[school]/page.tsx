@@ -5,6 +5,11 @@ import ProgramDetail from '@/components/guide/ProgramDetail';
 import { Crumbs, Disclaimer, GuideCta } from '@/components/guide/Bits';
 import { SCHOOLS, findSchool } from '@/lib/guide/schools';
 import { REGIONS } from '@/lib/guide/shared';
+import { scoreLine, testsLine } from '@/lib/guide/format';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbLd, pageMeta } from '@/lib/site/seo';
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SCHOOLS.map((s) => ({ school: s.id }));
@@ -14,10 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ school: s
   const { school: id } = await params;
   const s = findSchool(id);
   if (!s) return {};
-  return {
-    title: `${s.short} medicine entry requirements | PracXAM Pathway Planner`,
-    description: `How to get into medicine at ${s.name}: prerequisites, ATAR, admissions test, interview, key dates, how to apply and costs. Free, sourced and dated.`,
-  };
+  const grades = s.country === 'UK' ? 'A-level offer' : s.country === 'NZ' ? 'grades' : 'ATAR';
+  return pageMeta({
+    title: `${s.name.length <= 38 ? s.name : s.short} medicine entry requirements: ${grades}, test, interview | PracXAM`,
+    description: `How to get into medicine at ${s.name}: ${s.programs.length > 1 ? `${s.programs.length} programs, ` : ''}${s.programs.map((p) => `${scoreLine(p)}, ${testsLine(p)}`).filter((t, i, a) => a.indexOf(t) === i).join('; ')}. Prerequisites, admissions test, interview, key dates, how to apply and costs. Free, sourced and dated.`,
+    path: `/pathway/${s.id}`,
+  });
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ school: string }> }) {
@@ -25,8 +32,10 @@ export default async function SchoolPage({ params }: { params: Promise<{ school:
   const school = findSchool(id);
   if (!school) notFound();
   const region = REGIONS.find((r) => r.code === school.region);
+  const countryPage = school.country === 'AU' ? 'australia' : school.country === 'NZ' ? 'new-zealand' : 'uk';
   return (
     <>
+      <JsonLd data={breadcrumbLd([['Pathway Planner', '/pathway'], [`Medical schools in ${school.country === 'UK' ? 'the UK' : school.country === 'NZ' ? 'New Zealand' : 'Australia'}`, `/medical-schools/${countryPage}`], [school.name, `/pathway/${school.id}`]])} />
       <section className="py-10 md:py-14">
         <div className="container-px max-w-4xl">
           <Crumbs items={[
@@ -43,6 +52,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ school:
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/pathway?view=plan" className="btn btn-navy">Open my plan</Link>
             <Link href="/pathway" className="btn btn-outline">Compare other schools</Link>
+            <Link href={`/medical-schools/${countryPage}`} className="btn btn-outline">All medical schools in {school.country === 'UK' ? 'the UK' : school.country === 'NZ' ? 'NZ' : 'Australia'}</Link>
           </div>
         </div>
       </section>

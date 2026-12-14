@@ -1,12 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/site/seo';
 import Link from 'next/link';
 import { Crumbs, GuideCta } from '@/components/guide/Bits';
 import { TEMPLATES } from '@/lib/guide/templates';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Medicine application templates: personal statement, CV, referee email | PracXAM',
-  description: 'Free scaffolds for medicine applications in Australia, New Zealand and the UK: personal statements, rural and equity statements, a medicine CV, referee requests and school letters.',
-};
+  description:
+    'Free scaffolds for medicine applications in Australia, New Zealand and the UK: personal statements, rural and equity statements, a medicine CV, referee requests and school letters.',
+  path: '/pathway/templates',
+});
 
 export default function TemplatesPage() {
   return (

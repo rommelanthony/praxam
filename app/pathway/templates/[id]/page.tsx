@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/site/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Crumbs } from '@/components/guide/Bits';
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const t = findTemplate(id);
-  return t ? { title: `${t.title} | PracXAM templates`, description: t.summary } : {};
+  return t ? pageMeta({ title: `${t.title}: free medicine application template | PracXAM`, description: t.summary, path: `/pathway/templates/${t.id}` }) : {};
 }
 
 export default async function TemplatePage({ params }: { params: Promise<{ id: string }> }) {

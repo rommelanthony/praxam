@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import PraxamMark from '@/components/PraxamMark';
+import { DEFAULT_DESCRIPTION, SITE_URL } from '@/lib/site/seo';
 
 // Self-hosted (app/fonts) so builds don't fetch Google Fonts, which failed
 // intermittently on Vercel. See app/fonts/LICENSE.md.
@@ -29,19 +30,15 @@ const mono = localFont({
   display: 'swap',
 });
 
-const description =
-  'Medicine entry prep for the UK, Australia and New Zealand: UCAT practice and full mocks, MMI interview training, Casper-style scenarios and skills trainers, with progress you can actually see.';
-
 export const metadata: Metadata = {
-  title: 'PracXAM — Medicine entry prep: UCAT, MMI, Casper',
-  description,
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  openGraph: {
-    title: 'PracXAM — Medicine entry prep',
-    description,
-    type: 'website',
-    siteName: 'PracXAM',
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'PracXAM — Medicine entry prep: UCAT, MMI, Casper', template: '%s | PracXAM' },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: 'PracXAM',
+  openGraph: { siteName: 'PracXAM', type: 'website', locale: 'en_GB' },
+  twitter: { card: 'summary_large_image' },
+  // Set NEXT_PUBLIC_GSC_VERIFICATION in Vercel to verify Google Search Console by meta tag.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

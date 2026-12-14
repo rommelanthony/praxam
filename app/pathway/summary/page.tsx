@@ -10,7 +10,7 @@ import { Disclaimer } from '@/components/guide/Bits';
 import PrintButton from '@/components/guide/PrintButton';
 
 export const metadata: Metadata = {
-  title: 'Medicine application plan: summary | PracXAM Pathway Planner',
+  title: { absolute: 'Medicine application plan: summary | PracXAM Pathway Planner' },
   robots: { index: false },
 };
 

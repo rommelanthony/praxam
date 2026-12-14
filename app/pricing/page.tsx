@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pageMeta } from '@/lib/site/seo';
 import Nav from '@/components/Nav';
 import { Footer } from '@/components/Sections';
 import PricingTable from '@/components/PricingTable';
@@ -18,10 +19,12 @@ async function foundingAvailable(): Promise<boolean> {
   }
 }
 
-export const metadata = {
-  title: 'Pricing — PracXAM',
-  description: 'Start free. One-off passes for the UCAT, MMI and Casper that last until your test. No subscription, no auto-renew. Prices in A$, NZ$ and £.',
-};
+export const metadata = pageMeta({
+  title: 'Pricing: free UCAT, MMI and Casper practice, one-off passes | PracXAM',
+  description:
+    'Start free. One-off passes for the UCAT, MMI and Casper that last until your test. No subscription, no auto-renew. Prices in A$, NZ$ and £.',
+  path: '/pricing',
+});
 
 const terms = [
   { k: 'No auto-renew', v: 'Every pass is a single payment. It ends on its date and never charges you again.' },
