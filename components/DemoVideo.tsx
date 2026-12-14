@@ -1,5 +1,5 @@
 'use client';
-// Homepage product demo: 46 s of real app screens with captions and
+// Homepage product demo: 56 s of real app screens with captions and
 // music. Browsers only autoplay muted video, so it starts
 // muted and looping (captions carry the story) with a sound toggle.
 // Music: original lo-fi track, written and synthesised in-house (no licence needed).
@@ -66,7 +66,7 @@ export default function DemoVideo() {
             onPlay={() => setPaused(false)}
             onPause={() => setPaused(true)}
             onClick={togglePlay}
-            aria-label="PracXAM demo: a UCAT practice question with its explanation, a timed question with the calculator, mock exam results, MMI interview feedback and the Pathway Planner."
+            aria-label="PracXAM demo: a UCAT practice question with its explanation, a timed question with the calculator, mock exam results, MMI and Casper feedback, the Pathway Planner, and what is included."
           />
           <div className="absolute right-3 bottom-3 flex gap-2">
             <button type="button" onClick={togglePlay} className="btn bg-white/90 border border-line text-navy text-[13px] px-3 py-1.5 backdrop-blur" aria-label={paused ? 'Play demo video' : 'Pause demo video'}>
