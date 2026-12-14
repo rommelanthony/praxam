@@ -7,9 +7,9 @@ import { TESTS, CSP_MEDICINE_2027, LAST_REVIEWED } from '@/lib/guide/shared';
 import { breadcrumbLd, faqLd, pageMeta } from '@/lib/site/seo';
 
 export const metadata = pageMeta({
-  title: 'Getting into medicine: a guide for parents (Australia, NZ and UK)',
+  title: 'Getting into medicine or dentistry: a guide for parents (Australia, NZ and UK)',
   description:
-    'How medical school entry works in Australia, New Zealand and the UK, what the tests cost, a year-by-year timeline, and practical ways to help your child prepare for the UCAT, interviews and Casper without adding pressure.',
+    'How medical and dental school entry works in Australia, New Zealand and the UK, what the tests cost, a year-by-year timeline, and practical ways to help your child prepare for the UCAT, interviews and Casper without adding pressure.',
   path: '/parents',
 });
 
@@ -56,7 +56,7 @@ export default function ParentsPage() {
         <div className="container-px max-w-5xl">
           <Crumbs items={[{ href: '/', label: 'Home' }, { label: 'For parents' }]} />
           <p className="section-eyebrow">For parents · Australia, New Zealand, UK</p>
-          <h1 className="hero-title max-w-3xl !mb-4">Getting into medicine: <span className="hl">a guide for parents</span>.</h1>
+          <h1 className="hero-title max-w-3xl !mb-4">Getting into medicine or dentistry: <span className="hl">a guide for parents</span>.</h1>
           <p className="hero-sub !max-w-2xl !mb-6">
             The rules differ in every country and at every school, and the key dates come earlier than most families expect.
             Here is how it works, what it costs and how you can help, in plain English.

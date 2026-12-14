@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       updated="13 December 2026"
       intro={
         <p>
-          PracXAM Ltd (&ldquo;PracXAM&rdquo;, &ldquo;we&rdquo;) runs pracxam.com, a medicine entry prep site for students in
+          PracXAM Ltd (&ldquo;PracXAM&rdquo;, &ldquo;we&rdquo;) runs pracxam.com, a medicine and dentistry entry prep site for students in
           the UK, Australia and New Zealand. We are the controller of the personal information described here. We collect
           only what we need to run the site, we never sell it, and we do not show ads. Questions or requests: {mail}.
         </p>

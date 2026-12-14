@@ -1,5 +1,5 @@
 'use client';
-// One medicine program: four key facts up front, everything else behind tabs so
+// One medicine or dentistry program: four key facts up front, everything else behind tabs so
 // students aren't hit with the whole page at once.
 import { useState } from 'react';
 import Link from 'next/link';
@@ -9,6 +9,7 @@ import { PORTALS, TESTS, alevelFor, ibFor } from '@/lib/guide/shared';
 import { MONTHS, nextDeadline } from '@/lib/guide/planner';
 import { findTemplate } from '@/lib/guide/templates';
 import { usePlan } from '@/lib/guide/usePlan';
+import { courseInfo, courseOf } from '@/lib/site/courses';
 import { TEST_LABEL, scoreLine, testsLine, hasInterview } from '@/lib/guide/format';
 
 export { TEST_LABEL, scoreLine, testsLine, hasInterview };
@@ -69,6 +70,11 @@ export default function ProgramDetail({
       <div className="p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-2 mb-1">
           <EntryBadge entry={program.entry} />
+          {courseOf(program) !== 'medicine' && (
+            <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-navy text-white">
+              {courseInfo(courseOf(program)).label}
+            </span>
+          )}
           {program.who && (
             <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-amber-500/50 bg-amber-50 text-amber-900">
               {program.who === 'uk' ? 'UK applicants only' : 'International students only'}

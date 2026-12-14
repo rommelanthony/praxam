@@ -6,7 +6,7 @@ import { Stats, Tracks, Method, SampleSection, Regions, EntryGuide, Parents, How
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL, faqLd, pageMeta } from '@/lib/site/seo';
 
 export const metadata = pageMeta({
-  title: 'PracXAM — Medicine entry prep: UCAT, MMI, Casper',
+  title: 'PracXAM — Medicine and dentistry entry prep: UCAT, MMI, Casper',
   description: DEFAULT_DESCRIPTION,
   path: '/',
 });

@@ -75,17 +75,17 @@ export default function Hero() {
     <header className="hero">
       <div className="container-px grid gap-12 lg:gap-16 items-center lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <p className="eyebrow mb-4">Medicine entry prep &nbsp;/&nbsp; UK, Australia, New Zealand</p>
+          <p className="eyebrow mb-4">Medicine and dentistry entry prep &nbsp;/&nbsp; UK, Australia, New Zealand</p>
           <p className="font-display text-[clamp(1.3rem,2.2vw,1.6rem)] font-semibold text-teal-deep mb-2">Train hard.</p>
           <h1 className="hero-title">
             Crush the exams.<br />
             Nail the interviews.<br />
             <span className="hl">Get the offer.</span>
           </h1>
-          <p className="font-display italic text-[clamp(1.4rem,2.4vw,1.8rem)] text-navy -mt-2 mb-6">Become a doctor.</p>
+          <p className="font-display italic text-[clamp(1.4rem,2.4vw,1.8rem)] text-navy -mt-2 mb-6">Become a doctor or dentist.</p>
           <p className="hero-sub">
             Build the skills the UCAT tests and practise on realistic questions sourced from past papers, with full mocks. Get ready
-            for any interview question, with stations sourced from past interviews. Plan every application with a free planner that keeps you on track. Built for medicine
+            for any interview question, with stations sourced from past interviews. Plan every application with a free planner that keeps you on track. Built for medicine and dentistry
             in Australia, New Zealand and the UK.
           </p>
           <div className="flex gap-3 flex-wrap items-center">

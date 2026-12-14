@@ -36,7 +36,22 @@ export type Station = {
   table?: StationTable;
   /** Answer guide (framework applied, model answer, pitfalls, follow-ups). Added station by station. */
   guide?: Guide;
+  /** Which interviews this station suits. Missing = medicine (most stations also suit dentistry). */
+  courses?: StationCourse[];
 };
+
+export type StationCourse = 'medicine' | 'dentistry';
+
+export function stationCourses(st: Pick<Station, 'courses'>): StationCourse[] {
+  return st.courses?.length ? st.courses : ['medicine'];
+}
+
+/** "medical school", "dental school" or "medical or dental school", for AI prompts. */
+export function schoolPhrase(st: Pick<Station, 'courses'>): string {
+  const c = stationCourses(st);
+  if (c.length > 1) return 'medical or dental school';
+  return c[0] === 'dentistry' ? 'dental school' : 'medical school';
+}
 
 export type Bank = {
   edition: Edition;

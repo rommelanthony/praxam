@@ -8,12 +8,12 @@ import { ENTRY_HELP, ENTRY_LABEL, SCHOOLS, allPrograms } from '@/lib/guide/schoo
 import { ALEVEL_TABLE, CSP_MEDICINE_2027, CSP_SOURCE, EQUIV_SOURCES, GEMSAS_DATES, IB_TABLE, NCEA_NOTE, PORTALS, TESTS } from '@/lib/guide/shared';
 import { MONTHS } from '@/lib/guide/planner';
 import type { EntryType } from '@/lib/guide/types';
-import { COUNTRY_PAGES } from '@/lib/site/countries';
+import { COUNTRY_PAGES, DENTAL_COUNTRY_PAGES } from '@/lib/site/countries';
 
 export const metadata = pageMeta({
-  title: 'Pathway Planner: getting into medicine in Australia, New Zealand and the UK | PracXAM',
+  title: 'Pathway Planner: getting into medicine and dentistry in Australia, New Zealand and the UK | PracXAM',
   description:
-    "Free Pathway Planner for medicine in Australia, NZ and the UK: compare every medical school's requirements, tests and deadlines, then build a saved plan with calendar reminders.",
+    "Free Pathway Planner for medicine and dentistry in Australia, NZ and the UK: compare every medical and dental school's requirements, tests and deadlines, then build a saved plan with calendar reminders.",
   path: '/pathway',
 });
 
@@ -34,7 +34,7 @@ export default function GuidePage() {
       <section className="pt-12 md:pt-16 pb-8">
         <div className="container-px">
           <p className="section-eyebrow">Pathway Planner · Free · No sign-in</p>
-          <h1 className="hero-title max-w-3xl !mb-4">Getting into <span className="hl">medicine</span> in Australia, New Zealand and the UK.</h1>
+          <h1 className="hero-title max-w-3xl !mb-4">Getting into <span className="hl">medicine</span> or <span className="hl">dentistry</span> in Australia, New Zealand and the UK.</h1>
           <p className="hero-sub !max-w-2xl !mb-8">Like having your own coach and navigator. Compare schools, see every requirement and deadline, then build a plan to get there. Save it free and add it to your calendar for reminders before each deadline. Every figure links to the university&apos;s own page.</p>
           <ol className="grid grid-cols-3 gap-3 md:gap-4">
             {steps.map((s) => (
@@ -199,13 +199,16 @@ export default function GuidePage() {
       <section className="py-14 md:py-16">
         <div className="container-px">
           <p className="section-eyebrow">A to Z</p>
-          <h2 className="section-title !text-[clamp(1.7rem,3vw,2.3rem)] !mb-6">Every medical school we cover</h2>
+          <h2 className="section-title !text-[clamp(1.7rem,3vw,2.3rem)] !mb-6">Every medical and dental school we cover</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {COUNTRY_PAGES.map((c) => (
               <div key={c.slug}>
                 <h3 className="font-semibold text-navy mb-2">
                   <Link href={`/medical-schools/${c.slug}`} className={link}>Medical schools in {c.code === 'UK' ? 'the UK' : c.name}</Link>
                 </h3>
+                {DENTAL_COUNTRY_PAGES.some((d) => d.slug === c.slug) && (
+                  <p className="text-[14px] mb-2"><Link href={`/dental-schools/${c.slug}`} className={link}>Dental schools in {c.code === 'UK' ? 'the UK' : c.name}</Link></p>
+                )}
                 <ul className="space-y-1 text-[14.5px]">
                   {SCHOOLS.filter((sc) => sc.country === c.code)
                     .slice()

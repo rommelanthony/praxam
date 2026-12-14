@@ -100,3 +100,15 @@ test('UK plan: UCAS in the October before Year 13 ends, UCAT (UK) that summer', 
   assert.ok(plan.portals.some((x) => x.id === 'ucas'));
   assert.ok(plan.tests.some((t) => t.test.id === 'ucat-uk'));
 });
+
+test('dentistry programs: tagged, in every country, and kept off the medicine pages', async () => {
+  const { courseOf } = await import('../lib/site/courses');
+  const dental = allPrograms().filter(({ program }) => courseOf(program) !== 'medicine');
+  for (const c of ['AU', 'NZ', 'UK'] as const) assert.ok(dental.some(({ school }) => school.country === c), `no dentistry in ${c}`);
+  for (const { program } of dental) assert.ok(program.course, `${program.id} untagged`);
+  // Otago dentistry has an interview but no UCAT.
+  const otago = dental.find(({ program }) => program.id === 'otago-bds')!.program;
+  assert.deepEqual(otago.tests, ['none']);
+  // A dental-only school (Portsmouth) still has a school page.
+  assert.ok(SCHOOLS.find((s) => s.id === 'portsmouth')?.programs.every((p) => courseOf(p) === 'dentistry'));
+});

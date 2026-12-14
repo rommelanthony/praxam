@@ -2,7 +2,7 @@
 // every browser (live browser transcripts only exist in Chrome/Edge).
 // Uses OpenAI's speech-to-text API. Requires OPENAI_API_KEY.
 import 'server-only';
-import type { Edition, Station } from './content';
+import { schoolPhrase, type Edition, type Station } from './content';
 
 const API_URL = 'https://api.openai.com/v1/audio/transcriptions';
 const DEFAULT_MODEL = 'gpt-transcribe';
@@ -13,6 +13,13 @@ const KEYWORDS: Record<Edition, string[]> = {
   nz: ['Hauora', 'hauora Māori', 'Māori', 'Pasifika', 'whānau', 'iwi', 'hapū', 'Te Tiriti o Waitangi', 'tino rangatiratanga', 'rongoā', 'tikanga', 'manaakitanga', 'kaumātua', 'marae', 'Te Whatu Ora', 'Health New Zealand', 'Pharmac', 'ACC', 'GP'],
   au: ['Aboriginal', 'Torres Strait Islander', 'Closing the Gap', 'Medicare', 'bulk billing', 'PBS', 'NDIS', 'Aboriginal Community Controlled Health Organisation', 'ACCHO', 'GP', 'AHPRA', 'Country'],
   uk: ['NHS', 'GMC', 'Good medical practice', 'Gillick', 'Fraser guidelines', 'Mental Capacity Act', 'DVLA', 'PALS', 'duty of candour', 'physician associate', 'MMR', 'foundation doctor', 'GP', 'A&E'],
+};
+
+// Dentistry terms, added for every edition.
+const DENTAL_KEYWORDS: Record<Edition, string[]> = {
+  nz: ['Dental Council', 'oral health therapist', 'fluoridation', 'Te Whatu Ora'],
+  au: ['Dental Board of Australia', 'oral health therapist', 'Child Dental Benefits Schedule', 'fluoridation'],
+  uk: ['GDC', 'General Dental Council', 'BDA', 'UDA', 'dental therapist', 'dental hygienist', 'fluoridation'],
 };
 
 export function transcriptionConfigured(): boolean {
@@ -36,7 +43,7 @@ export function transcriptionModel(): string {
   return process.env.MMI_TRANSCRIBE_MODEL || DEFAULT_MODEL;
 }
 
-export async function transcribe(media: Blob, mime: string, edition: Edition, station: Pick<Station, 'title' | 'question'>, test = 'Multiple Mini Interview'): Promise<string> {
+export async function transcribe(media: Blob, mime: string, edition: Edition, station: Pick<Station, 'title' | 'question' | 'courses'>, test = 'Multiple Mini Interview'): Promise<string> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new Error('not_configured');
   if (media.size > MAX_BYTES) throw new Error('too_large');
@@ -46,10 +53,10 @@ export async function transcribe(media: Blob, mime: string, edition: Edition, st
   const form = new FormData();
   form.append('model', model);
   form.append('file', new File([media], `answer.${ext}`, { type: mime.split(';')[0] }));
-  form.append('prompt', `A medical school applicant answering a ${test} question, titled "${station.title}". ${station.question}`.slice(0, 600));
+  form.append('prompt', `A ${schoolPhrase(station)} applicant answering a ${test} question, titled "${station.title}". ${station.question}`.slice(0, 600));
   // keywords[] / languages[] are gpt-transcribe fields; older models use `language`.
   if (model === 'gpt-transcribe') {
-    for (const k of KEYWORDS[edition]) form.append('keywords[]', k);
+    for (const k of [...KEYWORDS[edition], ...DENTAL_KEYWORDS[edition]]) form.append('keywords[]', k);
     form.append('languages[]', 'en');
   } else {
     form.append('language', 'en');

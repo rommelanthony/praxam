@@ -30,7 +30,7 @@ export default function TermsPage() {
           h: 'What PracXAM is',
           body: (
             <p>
-              PracXAM is independent practice and planning for medical school entry: UCAT, interviews and related skills.
+              PracXAM is independent practice and planning for medical and dental school entry: UCAT, interviews and related skills.
               We are not affiliated with the UCAT Consortium, Acuity Insights (Casper), UCAS or any university. Practice
               scores, bands and feedback are estimates to help you improve. They do not predict or guarantee any official
               result, offer or place. Always check entry requirements and dates with each university and test provider.

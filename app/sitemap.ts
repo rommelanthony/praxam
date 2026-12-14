@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SCHOOLS } from '@/lib/guide/schools';
 import { LAST_REVIEWED } from '@/lib/guide/shared';
 import { TEMPLATES } from '@/lib/guide/templates';
-import { COUNTRY_PAGES } from '@/lib/site/countries';
+import { COUNTRY_PAGES, DENTAL_COUNTRY_PAGES } from '@/lib/site/countries';
 import { LAST_CHECKED, SUBTESTS } from '@/lib/site/exams';
 import { abs } from '@/lib/site/seo';
 
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     e('/casper', LAST_CHECKED, 0.8),
     e('/pathway', LAST_REVIEWED, 0.9, 'weekly'),
     ...COUNTRY_PAGES.map((c) => e(`/medical-schools/${c.slug}`, LAST_REVIEWED, 0.8)),
+    ...DENTAL_COUNTRY_PAGES.map((c) => e(`/dental-schools/${c.slug}`, LAST_REVIEWED, 0.8)),
     ...SCHOOLS.map((s) => {
       const latest = s.programs.map((p) => p.lastChecked).sort().pop() ?? LAST_REVIEWED;
       return e(`/pathway/${s.id}`, latest, 0.7);

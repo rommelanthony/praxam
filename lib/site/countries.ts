@@ -1,7 +1,7 @@
 import type { CountryCode } from '@/lib/guide/types';
 
 // Indexable "medical schools in <country>" pages, built from the Pathway Planner data.
-export const COUNTRY_PAGES: {
+export type CountryPage = {
   slug: string;
   code: CountryCode;
   name: string;
@@ -9,7 +9,9 @@ export const COUNTRY_PAGES: {
   description: string;
   intro: string;
   faqs: { q: string; a: string }[];
-}[] = [
+};
+
+export const COUNTRY_PAGES: CountryPage[] = [
   {
     slug: 'australia',
     code: 'AU',
@@ -59,4 +61,58 @@ export const COUNTRY_PAGES: {
 
 export function findCountryPage(slug: string) {
   return COUNTRY_PAGES.find((c) => c.slug === slug);
+}
+
+// Indexable "dental schools in <country>" pages, from the dentistry programs in the planner data.
+export const DENTAL_COUNTRY_PAGES: CountryPage[] = [
+  {
+    slug: 'australia',
+    code: 'AU',
+    name: 'Australia',
+    title: 'Dental schools in Australia: ATAR, UCAT and interview requirements',
+    description:
+      'Dentistry and oral health in Australia for school leavers: Adelaide, Charles Sturt, Griffith, UQ and UWA, with minimum ATAR, UCAT ANZ use, interview format, key dates and links to each university\'s official page.',
+    intro:
+      'Five Australian universities use the UCAT ANZ for school-leaver dentistry: Adelaide, Charles Sturt, Griffith, UQ and UWA. Most add an interview, often an MMI, and ATAR cut-offs are among the highest of any course. Adelaide also uses the UCAT for its Bachelor of Oral Health.',
+    faqs: [
+      { q: 'Do you need the UCAT for dentistry in Australia?', a: 'For most school-leaver routes, yes: Adelaide, Charles Sturt, Griffith, UQ and UWA all use the UCAT ANZ. James Cook University selects without it, and Melbourne and Sydney run graduate-entry dentistry.' },
+      { q: 'What ATAR do you need for dentistry?', a: 'UQ sets a minimum ATAR of 99 and UWA 98. Adelaide\'s minimum is 90, but it says the rank actually needed is usually much higher. Check each program in the table.' },
+      { q: 'Is there an interview for dentistry?', a: 'Adelaide and UWA use multiple mini interviews, Charles Sturt uses a panel interview and Griffith a recorded online interview. UQ dentistry has no interview listed.' },
+      { q: 'What is oral health?', a: 'Oral health therapists treat teeth and gums and promote oral health, but are not dentists. Adelaide\'s Bachelor of Oral Health uses the UCAT and an MMI, with a minimum selection rank of 70.' },
+    ],
+  },
+  {
+    slug: 'new-zealand',
+    code: 'NZ',
+    name: 'New Zealand',
+    title: 'Dental school in New Zealand: Otago BDS entry requirements',
+    description:
+      'How to get into dentistry in New Zealand: Otago\'s BDS through Health Sciences First Year, the grades you need, the Zoom interview, equity pathways and key dates, with official links. No UCAT needed.',
+    intro:
+      'New Zealand has one dental school, at Otago. Most students apply after Health Sciences First Year, competing on first-year grades after a Zoom interview. Otago does not use the UCAT for dentistry, and there are graduate, alternative and equity pathways.',
+    faqs: [
+      { q: 'Do you need the UCAT for dentistry in New Zealand?', a: 'No. Otago removed the UCAT from dentistry admission. You still need it if you also apply for Otago medicine.' },
+      { q: 'What grades do you need for Otago dentistry?', a: 'An average of at least 65% across your best seven HSFY papers, with no prescribed paper below 60%. Offers then go by academic score within each category.' },
+      { q: 'Is there an interview for Otago dentistry?', a: 'Yes. About 350 applicants are interviewed over Zoom in late September or early October. The interview is pass or fail and is not weighted after that.' },
+    ],
+  },
+  {
+    slug: 'uk',
+    code: 'UK',
+    name: 'the UK',
+    title: 'UK dental schools: A-level offers, UCAT and interview format',
+    description:
+      'Every UK dental school in one table: typical A-level offer, UCAT use, interview format and graduate-entry options across England, Scotland, Wales and Northern Ireland, with official links.',
+    intro:
+      'UK dentistry is applied for through UCAS by 15 October, a year before you start, and you can choose up to four dental schools. Nearly every school uses the UCAT, most interview (often by MMI), and typical offers are AAA to A*AA, usually with Chemistry and Biology.',
+    faqs: [
+      { q: 'What A-levels do you need for dentistry in the UK?', a: 'Typical offers range from AAA to A*AA, usually with Chemistry and Biology. Some schools accept a second science instead of one of them. Each school\'s offer is in the table.' },
+      { q: 'How many dental schools can you apply to?', a: 'Up to four dentistry choices on your UCAS application, with a fifth choice for a different course if you want one.' },
+      { q: 'Does UK dentistry use the UCAT?', a: 'Almost every UK dental school uses the UCAT. Some set thresholds (Queen Mary asks for the 4th decile or above), others rank applicants without a cut-off.' },
+    ],
+  },
+];
+
+export function findDentalCountryPage(slug: string) {
+  return DENTAL_COUNTRY_PAGES.find((c) => c.slug === slug);
 }
