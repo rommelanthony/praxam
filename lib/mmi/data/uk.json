@@ -3110,6 +3110,775 @@
           }
         ]
       }
+    },
+    {
+      "id": "uk-dent-why",
+      "style": "core",
+      "domain": "Motivation and insight",
+      "attributes": [
+        "resilience",
+        "comm",
+        "critical"
+      ],
+      "title": "Why dentistry, and not medicine?",
+      "scenario": "Many students who apply for dentistry are also good enough for medicine. Interviewers often want to know why you chose one over the other.",
+      "question": "Why do you want to be a dentist rather than a doctor?",
+      "keyPoints": [
+        "A specific, personal reason, not \"I like science and helping people\"",
+        "Accurate picture of what dentists do day to day: diagnosis, hands-on treatment, prevention, running a practice",
+        "What is distinctive about dentistry: fine manual work, long-term relationships, visible results, prevention",
+        "Evidence of testing the choice: work experience, shadowing, talking to dentists or dental students",
+        "Respect for medicine (no \"dentistry is easier\")",
+        "Honest about the hard parts: physical strain, anxious patients, business pressures, cost of care to patients"
+      ],
+      "guide": {
+        "type": "career",
+        "whatItTests": "Whether your choice of dentistry is genuine and tested, and whether you understand the job rather than an idea of it. Marked on motivation, communication and insight.",
+        "goodLooksLike": [
+          {
+            "point": "Opens with a real, specific reason in one sentence.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Describes what dentists actually do, including prevention and the business side.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Explains what draws them to dentistry over medicine without running medicine down.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Backs the choice with something seen or done.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Names the hard parts honestly and how they would cope.",
+            "attribute": "resilience"
+          },
+          {
+            "point": "Clear order, finishes on time.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "\"I like science, I am good with my hands and I want to help people.\"",
+          "competent": "Gives reasons and an example, but they could fit medicine just as well.",
+          "strong": "Specific about dentistry, backed by experience, respectful of medicine and honest about the downsides."
+        },
+        "steps": [
+          {
+            "key": "honest",
+            "say": "I like the combination of precise hands-on work and getting to know patients over years."
+          },
+          {
+            "key": "tested",
+            "say": "Work experience in a dental practice: what the dentist actually did all day."
+          },
+          {
+            "key": "reality",
+            "say": "Physical strain, anxious patients, cost conversations, running a business."
+          },
+          {
+            "key": "support",
+            "say": "How I look after myself and who I would ask for help."
+          },
+          {
+            "key": "forward",
+            "say": "The kind of dentist I want to be."
+          }
+        ],
+        "modelAnswer": "I want to be a dentist because I like work where you use your hands and your judgement at the same time, and where you see the same patients over many years.\n\nI did think seriously about medicine. What tipped it for me was a week of work experience at a general dental practice. I watched the dentist check a regular patient, spot an early problem, and talk her through what to change at home so it did not get worse. Most of the day was prevention and explaining, not just drilling, and I had not expected that.\n\nI also like that the results are visible. When a nervous patient left smiling after a filling, the dentist said that was the best part of the job.\n\nI know it is not easy. It is physically tiring, some patients are very anxious, and dentists often have to talk about cost, which can be awkward. I have asked dental students about this and I know I will need good habits and people to talk to.\n\nSo for me it is not that dentistry is better than medicine. It is that this mix of precise work, prevention and long-term relationships is the one I want to do every day.",
+        "modelNotes": [
+          {
+            "step": "honest",
+            "why": "Gives a specific reason straight away, before any background."
+          },
+          {
+            "step": "tested",
+            "why": "One concrete observation from work experience is worth more than a list of placements."
+          },
+          {
+            "step": "reality",
+            "why": "Naming cost conversations and physical strain shows real insight into the job."
+          },
+          {
+            "step": "forward",
+            "why": "Ends respectfully: a choice, not a ranking of professions."
+          }
+        ],
+        "pitfalls": [
+          "Saying dentistry is easier or has better hours than medicine.",
+          "Talking only about cosmetic work or income.",
+          "Listing work experience without saying what you learned.",
+          "Forgetting prevention and the team around the dentist."
+        ],
+        "followUps": [
+          "What would you do if you did not get into dentistry this year?",
+          "What did you find hardest to watch during work experience?",
+          "What does a dental nurse or hygienist do that a dentist does not?",
+          "How would you cope with a patient who is rude because they are scared?"
+        ],
+        "practice": [
+          {
+            "prompt": "Why dentistry rather than dental therapy or hygiene?",
+            "twist": "Show you know what those roles can do."
+          },
+          {
+            "prompt": "What is one thing about dentistry that surprised you?",
+            "twist": "Answer with a specific moment from your experience."
+          }
+        ]
+      },
+      "status": "staging",
+      "courses": [
+        "dentistry"
+      ]
+    },
+    {
+      "id": "uk-dent-cosmetic",
+      "style": "core",
+      "domain": "Ethics and law",
+      "attributes": [
+        "ethics",
+        "comm",
+        "critical"
+      ],
+      "title": "Veneers for a 17-year-old",
+      "scenario": "You are a dentist in the United Kingdom. A 17-year-old comes in with a parent. Their teeth are healthy, but they want porcelain veneers on their front teeth because they saw them on social media. Veneers usually mean removing some healthy tooth surface, and they need replacing over a lifetime. The parent says they will pay.",
+      "question": "What would you do, and why?",
+      "keyPoints": [
+        "Names the tension: respecting the patient's wishes vs not harming healthy teeth",
+        "Explores why they want it (social media, self-esteem, bullying, possible body image concerns)",
+        "Explains that veneers are not reversible and need lifelong maintenance and cost",
+        "Considers consent: a young person under 16 can consent if they are Gillick competent, and 16 and 17-year-olds are presumed able to consent, but the dentist must still judge whether the treatment is in their interest",
+        "Offers less invasive options: whitening (where allowed), orthodontics, bonding, or waiting",
+        "Does not simply refuse or simply agree; may decline if harm outweighs benefit, and offers a second opinion",
+        "Keeps the relationship and documents the discussion"
+      ],
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you can balance a patient's wishes against avoiding harm, handle consent for a young person, and stay kind while saying no to some things. Marked on ethics, communication and critical thinking.",
+        "goodLooksLike": [
+          {
+            "point": "States the tension: their choice vs irreversible harm to healthy teeth.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Asks why they want it before deciding.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Explains the long-term cost and maintenance in plain words.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Handles consent for a 17-year-old correctly and involves the parent appropriately.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Offers less invasive alternatives.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Reaches a clear decision and keeps the door open.",
+            "attribute": "ethics"
+          }
+        ],
+        "levels": {
+          "developing": "Either \"it's their choice, so I'd do it\" or \"no, it's unethical\" with no discussion.",
+          "competent": "Weighs autonomy and harm and mentions alternatives, but skips why they want it.",
+          "strong": "Explores motives, explains the trade-off clearly, handles consent, offers options and lands on a fair, kind decision."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Their wish to change how they look vs removing healthy tooth that can never grow back."
+          },
+          {
+            "key": "facts",
+            "say": "Why now? Bullying, self-esteem, a social media trend? Any signs of body image distress?"
+          },
+          {
+            "key": "people",
+            "say": "The patient, the parent who is paying, me as the dentist who carries out the treatment."
+          },
+          {
+            "key": "options",
+            "say": "Veneers now; less invasive options; wait until older; refer for a second opinion."
+          },
+          {
+            "key": "weigh",
+            "say": "Irreversible harm and lifelong cost vs a real but possibly temporary wish."
+          },
+          {
+            "key": "decide",
+            "say": "Not veneers now; offer reversible options and revisit later."
+          },
+          {
+            "key": "safeguard",
+            "say": "Write it down, offer a second opinion, support if there is a deeper worry."
+          }
+        ],
+        "modelAnswer": "This is a conflict between respecting what my patient wants and not harming healthy teeth. Veneers usually mean removing some tooth surface, which never grows back, and they need replacing several times over a lifetime.\n\nBefore deciding, I would want to understand why they want this now. Is it a trend they have seen online, or is something deeper going on, like bullying or real distress about how they look? I would ask the young person directly, and give them a chance to talk without the parent in the room if they want to.\n\nOn consent, a young person under 16 can consent if they are Gillick competent, and 16 and 17-year-olds are presumed able to consent, but the dentist must still judge whether the treatment is in their interest. Even with valid consent, I do not have to provide treatment that I think does more harm than good.\n\nI would explain the trade-off honestly: veneers look great at first, but they commit you to repairs and replacements for life, at a cost. Then I would offer options that are less invasive or reversible, such as tooth-coloured bonding, orthodontic treatment if alignment is the issue, or simply waiting a few years.\n\nMy decision would be not to place veneers on healthy teeth for a 17-year-old right now, but to offer those alternatives and to revisit it when they are older if they still want it. I would write the conversation down, offer a second opinion, and if I was worried about their wellbeing, I would gently suggest support with that too.",
+        "modelNotes": [
+          {
+            "step": "frame",
+            "why": "Names both values in one sentence, so the examiner knows you see the dilemma."
+          },
+          {
+            "step": "facts",
+            "why": "Asking why before deciding is what separates strong answers."
+          },
+          {
+            "step": "options",
+            "why": "Gives realistic alternatives instead of a flat no."
+          },
+          {
+            "step": "safeguard",
+            "why": "Documentation and a second opinion show professional practice."
+          }
+        ],
+        "pitfalls": [
+          "Saying \"the customer is always right\" because the parent is paying.",
+          "Refusing without explaining or offering anything else.",
+          "Ignoring the young person's own voice and talking only to the parent.",
+          "Getting the consent rules wrong or skipping them."
+        ],
+        "followUps": [
+          "What if they were 25 and still wanted veneers?",
+          "What if another dentist down the road agrees to do it?",
+          "How is cosmetic dentistry different from cosmetic surgery?",
+          "Should dentists advertise cosmetic treatments on social media?"
+        ],
+        "practice": [
+          {
+            "prompt": "A patient wants all their amalgam fillings replaced because they read they are toxic.",
+            "twist": "Balance their worry with evidence and the harm of removing sound fillings."
+          },
+          {
+            "prompt": "A patient asks you to extract a painful tooth that could be saved with a root canal they cannot afford.",
+            "twist": "Cost now shapes the ethics."
+          }
+        ]
+      },
+      "status": "staging",
+      "courses": [
+        "dentistry"
+      ]
+    },
+    {
+      "id": "uk-dent-anxious",
+      "style": "situational",
+      "domain": "Communication and role play",
+      "attributes": [
+        "comm",
+        "flex",
+        "team"
+      ],
+      "title": "The patient who won't sit in the chair",
+      "scenario": "You are a dental student on placement. An adult patient booked for a filling is standing by the door, pale and shaking. They say they have not seen a dentist for eight years because of a bad experience as a child, and they are about to leave. The supervising dentist asks you to talk with them for a few minutes.",
+      "question": "Talk to the patient (the examiner will play them).",
+      "keyPoints": [
+        "Calm, warm opening; introduces self and role as a student",
+        "Gives control: they can stop or leave, no pressure",
+        "Explores the fear and the past experience; listens more than talks",
+        "Names and normalises the feeling without dismissing it",
+        "Explains simply what would happen, and options (a signal to stop, breaks, numbing, starting with just a check)",
+        "Checks understanding and what they want to do",
+        "Agrees a next step, involves the supervising dentist and team; does not promise what they cannot deliver"
+      ],
+      "guide": {
+        "type": "communicate",
+        "whatItTests": "Whether you can calm a frightened person, listen, give them control and agree a plan without pressure. Marked on communication, flexibility and teamwork.",
+        "goodLooksLike": [
+          {
+            "point": "Opens calmly and says who they are, as a student.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Asks what happened before and what worries them most.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Names the fear and says it is common and okay.",
+            "attribute": "comm"
+          },
+          {
+            "point": "Offers control: a stop signal, breaks, a check-up only today.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Checks what the patient wants rather than pushing.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Brings in the dentist for decisions they cannot make.",
+            "attribute": "team"
+          }
+        ],
+        "levels": {
+          "developing": "Reassures quickly (\"it won't hurt\") and tries to get them into the chair.",
+          "competent": "Kind and calm, explains the procedure, but talks more than listens.",
+          "strong": "Listens first, names the fear, gives real control, agrees a small first step and involves the dentist."
+        },
+        "steps": [
+          {
+            "key": "open",
+            "say": "Hi, I'm a dental student working with the dentist today. You don't have to sit down. Can we just talk for a minute?"
+          },
+          {
+            "key": "explore",
+            "say": "What happened last time? What worries you most about today?"
+          },
+          {
+            "key": "acknowledge",
+            "say": "That sounds frightening. A lot of people feel like this, and it makes sense after what happened."
+          },
+          {
+            "key": "explain",
+            "say": "You're in charge: raise your hand and we stop. We can just look today, no treatment."
+          },
+          {
+            "key": "check",
+            "say": "How does that sound? What would make it easier?"
+          },
+          {
+            "key": "plan",
+            "say": "Let me bring the dentist over so we can agree what happens next."
+          }
+        ],
+        "modelAnswer": "Hi, I'm one of the dental students working with the dentist today. You don't have to sit down, and you're free to leave whenever you want. Would it be okay if we just talked for a minute first?\n\nYou mentioned something bad happened when you were younger. Would you be willing to tell me a bit about it? ... That sounds really frightening, and I'm not surprised it has kept you away. You're definitely not the only person who feels like this, and it took courage to come in today.\n\nWhat worries you most about today: the pain, the noise, or not being in control? ... Okay. One thing that helps a lot of people is having a stop signal. If you raise your hand, everything stops straight away. We can also take breaks, and the dentist can numb the area properly and check it's working before doing anything.\n\nAnd it doesn't have to be the filling today. Some people start with just a check-up, so they can get used to the room and the team first.\n\nWhat do you think? Is there anything that would make it easier, like music, or knowing each step before it happens? ... Okay. I'm not the one who decides the treatment, so let me ask the dentist to come and talk with us both, and we'll go at your pace.",
+        "modelNotes": [
+          {
+            "step": "open",
+            "why": "Removes pressure in the first breath: they can stay standing or leave."
+          },
+          {
+            "step": "explore",
+            "why": "Asking about the past experience shows real curiosity, not a script."
+          },
+          {
+            "step": "explain",
+            "why": "A stop signal gives control, which is what anxious patients most lack."
+          },
+          {
+            "step": "plan",
+            "why": "Brings in the supervisor instead of promising treatment a student cannot decide."
+          }
+        ],
+        "pitfalls": [
+          "Saying \"it won't hurt at all\", which you cannot promise.",
+          "Talking at the patient instead of asking questions.",
+          "Trying to persuade them into the chair.",
+          "Forgetting to involve the supervising dentist."
+        ],
+        "followUps": [
+          "What if they still want to leave?",
+          "How would you adapt this for a 7-year-old?",
+          "What could the practice change to help anxious patients?",
+          "How would you know if your approach had worked?"
+        ],
+        "practice": [
+          {
+            "prompt": "A patient with a learning disability is distressed by the noise of the drill.",
+            "twist": "Adapt your language and involve their carer."
+          },
+          {
+            "prompt": "A patient is angry because their appointment is running 40 minutes late.",
+            "twist": "Acknowledge before explaining."
+          }
+        ]
+      },
+      "status": "staging",
+      "courses": [
+        "dentistry"
+      ]
+    },
+    {
+      "id": "uk-dent-access",
+      "style": "core",
+      "domain": "Health inequalities",
+      "attributes": [
+        "equity",
+        "critical",
+        "cultural"
+      ],
+      "title": "Who misses out on dental care?",
+      "scenario": "Many people in parts of the UK report that they cannot find an NHS dentist taking new patients, and some areas are described as \"dental deserts\". Private care is available to those who can pay.",
+      "question": "Many people say they cannot get an NHS dentist. Why does this happen, who is most affected, and what would you do about it?",
+      "keyPoints": [
+        "Names specific groups: people on low incomes, people in rural and coastal areas, people experiencing homelessness and older people in care homes",
+        "Explains mechanisms: cost, distance, time off work, trust, fear, diet and sugar, fluoride access, health literacy",
+        "Links oral health to general health and to work, school and self-esteem",
+        "Actions at several levels: individual dentist, practice and community, system and policy",
+        "Partners with communities affected and other professionals (oral health therapists, GPs, schools)",
+        "Acknowledges trade-offs and cost; suggests how to measure progress"
+      ],
+      "guide": {
+        "type": "equity",
+        "whatItTests": "Whether you understand why oral health is unequal, can explain the causes without blaming people, and can suggest realistic actions. Marked on equity, critical thinking and cultural awareness.",
+        "goodLooksLike": [
+          {
+            "point": "Names specific groups rather than \"poor people\".",
+            "attribute": "equity"
+          },
+          {
+            "point": "Explains causes beyond money: distance, time, trust, diet, fluoride.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Links oral health to wider health and life chances.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Suggests actions at more than one level and names a trade-off.",
+            "attribute": "equity"
+          },
+          {
+            "point": "Says who should design the solution with them.",
+            "attribute": "cultural"
+          },
+          {
+            "point": "Ends with how progress would be measured.",
+            "attribute": "critical"
+          }
+        ],
+        "levels": {
+          "developing": "\"Dental care is expensive, so the government should pay for it.\"",
+          "competent": "Names groups and a few causes, suggests one action.",
+          "strong": "Specific groups, clear mechanisms, actions at several levels with trade-offs, partners and measures."
+        },
+        "steps": [
+          {
+            "key": "who",
+            "say": "People on low incomes, people in rural and coastal areas, people experiencing homelessness and older people in care homes."
+          },
+          {
+            "key": "why",
+            "say": "Cost, distance, time off work, past bad experiences, sugary diets, fluoride access."
+          },
+          {
+            "key": "impact",
+            "say": "Pain, missed school and work, infections, emergency visits, confidence."
+          },
+          {
+            "key": "actions",
+            "say": "Prevention in schools, outreach clinics, funding for adults, workforce in under-served areas."
+          },
+          {
+            "key": "partner",
+            "say": "Communities affected, oral health therapists, GPs, schools, local leaders."
+          },
+          {
+            "key": "measure",
+            "say": "Decay rates in children, emergency visits for dental pain, waiting times."
+          }
+        ],
+        "modelAnswer": "Many people in parts of the UK report that they cannot find an NHS dentist taking new patients, and some areas are described as \"dental deserts\". Private care is available to those who can pay.\n\nThe groups who miss out most tend to be people on low incomes, people in rural and coastal areas, people experiencing homelessness and older people in care homes.\n\nThe reasons go beyond money, although cost is a big one. Some people live a long way from a dentist or cannot take time off work. Some had a bad experience and are frightened. Diet matters too: sugary drinks and snacks are often cheapest. And not everyone has fluoridated water.\n\nThis matters because poor oral health causes pain, infections, missed school and work, and it affects confidence and job interviews. Some people end up in emergency departments with problems that could have been prevented.\n\nI would act at several levels. As a dentist, I would focus on prevention, explain costs openly and offer options. Locally, school programmes and outreach clinics run by oral health therapists can reach children early. At the system level, there is a case for more public funding for adult dental care and for incentives to work in under-served areas, although that costs money and has to compete with other priorities.\n\nThese solutions should be designed with the communities affected, not for them. And I would measure progress by things like decay rates in children, emergency visits for dental pain and waiting times for public care.",
+        "modelNotes": [
+          {
+            "step": "who",
+            "why": "Specific groups show knowledge, not just sympathy."
+          },
+          {
+            "step": "why",
+            "why": "Moving beyond cost to distance, fear and diet is what lifts an answer."
+          },
+          {
+            "step": "actions",
+            "why": "Several levels plus a trade-off shows realistic thinking."
+          },
+          {
+            "step": "measure",
+            "why": "Ending with a measure shows you think about whether things work."
+          }
+        ],
+        "pitfalls": [
+          "Blaming people for not brushing or eating badly.",
+          "Only saying \"the government should pay\".",
+          "Forgetting prevention.",
+          "No mention of working with the communities affected."
+        ],
+        "followUps": [
+          "Should adult dental care be free, like seeing a GP?",
+          "How could you, as one dentist, make a difference?",
+          "Is a sugar tax a good idea?",
+          "Why might someone not trust dentists?"
+        ],
+        "practice": [
+          {
+            "prompt": "A remote community has no resident dentist. How would you improve oral health there?",
+            "twist": "Think workforce, outreach and prevention."
+          },
+          {
+            "prompt": "Children from one school have far more decay than the national average. What would you look into first?",
+            "twist": "Gather facts before solutions."
+          }
+        ]
+      },
+      "status": "staging",
+      "courses": [
+        "dentistry"
+      ]
+    },
+    {
+      "id": "uk-dent-fluoride",
+      "style": "core",
+      "domain": "NHS and healthcare issues",
+      "attributes": [
+        "critical",
+        "flex",
+        "comm"
+      ],
+      "title": "Fluoride in the water",
+      "scenario": "Your local area is deciding whether to add fluoride to the drinking water. Supporters say it reduces tooth decay, especially for children who cannot easily get dental care. Some residents object that it takes away their choice and worry about safety.",
+      "question": "Should fluoride be added to the water supply? Discuss.",
+      "keyPoints": [
+        "Frames it as public health benefit vs individual choice",
+        "Explains why it is proposed: reduces decay, helps those with least access",
+        "Takes the objections seriously: consent, trust, concerns about safety, availability of fluoride toothpaste",
+        "Knows major health bodies support community water fluoridation at recommended levels, without overstating",
+        "Gives a clear, reasoned view and its limits",
+        "Suggests how to decide fairly (evidence, consultation, monitoring) and how to measure impact"
+      ],
+      "guide": {
+        "type": "issue",
+        "whatItTests": "Whether you can discuss a public health debate fairly, take the other side seriously and still reach a reasoned view. Marked on critical thinking, flexibility and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Frames the issue as population benefit vs individual choice.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Explains who benefits most and why.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Presents objections respectfully, without mocking them.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Gives a clear view and says what would change it.",
+            "attribute": "flex"
+          },
+          {
+            "point": "Suggests a fair way to decide and to monitor.",
+            "attribute": "critical"
+          },
+          {
+            "point": "Structured and calm.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "\"Fluoride is proven, so people objecting are wrong.\"",
+          "competent": "Gives both sides and a view, but treats objections lightly.",
+          "strong": "Both sides taken seriously, view justified by who benefits, honest limits, and a fair process to decide and monitor."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "A public health measure that helps many vs people's choice about what is in their water."
+          },
+          {
+            "key": "causes",
+            "say": "Tooth decay is common and unequal; children without access to care suffer most."
+          },
+          {
+            "key": "sides",
+            "say": "For: less decay, helps the most disadvantaged, cheap. Against: no individual consent, trust and safety worries, toothpaste exists."
+          },
+          {
+            "key": "position",
+            "say": "I lean towards supporting it at recommended levels, because it helps those with least access."
+          },
+          {
+            "key": "actions",
+            "say": "Share the evidence openly, consult, offer clear information, keep monitoring."
+          },
+          {
+            "key": "measure",
+            "say": "Children's decay rates, dental admissions, community trust."
+          }
+        ],
+        "modelAnswer": "This is a classic public health question: a measure that could help a whole population, against people's right to choose what goes into their body.\n\nThe reason it is proposed is that tooth decay is very common, and it hits hardest the children and families who find it hardest to get to a dentist. Water fluoridation reaches everyone without them needing to do anything, which is why many major health bodies support it at recommended levels.\n\nBut the objections deserve to be taken seriously. You cannot opt out of tap water easily, so it is a decision made for people rather than by them. Some people worry about safety, and trust in authorities is not the same everywhere. And people can already use fluoride toothpaste.\n\nOn balance, I lean towards supporting it, mainly because the benefit is greatest for the people with least access to care, and toothpaste depends on habits and money that not everyone has. I would be open to changing my view if good-quality evidence showed harm at the levels used.\n\nHow it is decided matters as much as the decision. I would want the evidence shared openly, a genuine consultation, and clear answers to people's concerns. And I would keep measuring: children's decay rates, hospital admissions for dental problems, and whether people feel they were listened to.",
+        "modelNotes": [
+          {
+            "step": "frame",
+            "why": "Shows the examiner you see the real tension, not just the science."
+          },
+          {
+            "step": "sides",
+            "why": "Steelmans the objections instead of dismissing them."
+          },
+          {
+            "step": "position",
+            "why": "A clear view with what would change it shows flexibility, not fence-sitting."
+          },
+          {
+            "step": "measure",
+            "why": "Includes trust as an outcome, which is often forgotten."
+          }
+        ],
+        "pitfalls": [
+          "Calling objectors anti-science or stupid.",
+          "Quoting precise statistics you are unsure of.",
+          "Refusing to give a view.",
+          "Ignoring how the decision is made."
+        ],
+        "followUps": [
+          "Is this different from adding folic acid to bread?",
+          "What if most residents vote against it?",
+          "How would you talk to a parent worried about fluoride?",
+          "What else could reduce tooth decay in children?"
+        ],
+        "practice": [
+          {
+            "prompt": "Should sugary drinks be banned from school canteens?",
+            "twist": "Weigh freedom, evidence and equity."
+          },
+          {
+            "prompt": "Should dental check-ups be compulsory for children?",
+            "twist": "Think about enforcement and access."
+          }
+        ]
+      },
+      "status": "staging",
+      "courses": [
+        "dentistry"
+      ]
+    },
+    {
+      "id": "uk-dent-concern",
+      "style": "situational",
+      "domain": "Values and professionalism",
+      "attributes": [
+        "ethics",
+        "team",
+        "comm"
+      ],
+      "title": "The skipped sterilisation step",
+      "scenario": "You are a dental student on placement. The dental nurse quietly tells you she thinks the supervising dentist reused an instrument without it going through the full sterilisation process, because they were running late. She is worried but does not want to cause trouble. The dentist has been very supportive of you.",
+      "question": "What would you do?",
+      "keyPoints": [
+        "Recognises patient safety comes first, above loyalty and convenience",
+        "Does not assume guilt: gathers facts, considers misunderstanding",
+        "Acts promptly: patient-safety risk now, not later",
+        "Escalates appropriately: talk to the dentist if safe, or the placement supervisor / practice manager; follows the clinic's policy",
+        "Supports the team member who raised it",
+        "Knows there is a professional duty to raise concerns (the General Dental Council (GDC)) and that patients may need to be informed",
+        "Reflects on the difficulty of challenging a senior who has supported you"
+      ],
+      "guide": {
+        "type": "ethics",
+        "whatItTests": "Whether you put patient safety first while being fair to a colleague and following the right steps to raise a concern. Marked on ethics, teamwork and communication.",
+        "goodLooksLike": [
+          {
+            "point": "Says patient safety is the priority.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Checks the facts before accusing anyone.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Acts promptly, because the risk is to patients now.",
+            "attribute": "ethics"
+          },
+          {
+            "point": "Knows the right route: speak up, then supervisor or practice policy.",
+            "attribute": "team"
+          },
+          {
+            "point": "Supports the colleague who raised it.",
+            "attribute": "team"
+          },
+          {
+            "point": "Honest about how hard it is with a supportive senior.",
+            "attribute": "comm"
+          }
+        ],
+        "levels": {
+          "developing": "\"I'd report the dentist to the regulator straight away\" or \"It's not my place as a student.\"",
+          "competent": "Would raise it with someone, but vague about facts, timing or route.",
+          "strong": "Safety first, facts checked, prompt and proportionate escalation through the right route, colleague supported."
+        },
+        "steps": [
+          {
+            "key": "frame",
+            "say": "Patient safety vs loyalty to a supportive dentist and not wanting to cause trouble."
+          },
+          {
+            "key": "facts",
+            "say": "What exactly was seen? Could there be another explanation? Was the instrument used on a patient?"
+          },
+          {
+            "key": "people",
+            "say": "Patients, the team member who spoke up, the dentist, me as a student."
+          },
+          {
+            "key": "options",
+            "say": "Do nothing; speak to the dentist; go to my placement supervisor or practice manager."
+          },
+          {
+            "key": "weigh",
+            "say": "Infection risk to patients outweighs awkwardness; acting through the proper route is fair to the dentist too."
+          },
+          {
+            "key": "decide",
+            "say": "Raise it the same day with my placement supervisor, following the clinic's policy."
+          },
+          {
+            "key": "safeguard",
+            "say": "Support my colleague, write down what happened, follow up on whether patients need to be told."
+          }
+        ],
+        "modelAnswer": "The key issue here is patient safety. If an instrument was not properly sterilised, there is a risk of infection to patients, and that has to come before my loyalty to a dentist who has been good to me, or the wish not to cause trouble.\n\nBut I would not jump to conclusions. I would gently ask my colleague exactly what she saw. Could the instrument have been one that is single-use, or sterilised somewhere else? Was it actually used on a patient? I would not want to damage someone's reputation over a misunderstanding.\n\nIf it still looked like a real risk, I would not sit on it. As a student, the right route is usually my placement supervisor or whoever the clinic's policy names for infection control concerns, and I would do it the same day. In some situations it might be appropriate to speak to the dentist directly first, but given the power imbalance, I think going to my supervisor is safer and fairer.\n\nI would also support my colleague: she did the right thing by speaking up, and she should not be left to carry it alone. Dentists and dental students have a professional duty to raise concerns about patient safety, set out by the General Dental Council (GDC).\n\nI would write down what I was told and when, and follow up to make sure it was looked into and that any patients who might be affected were considered. It would be uncomfortable, but I would rather have that discomfort than risk a patient being harmed.",
+        "modelNotes": [
+          {
+            "step": "frame",
+            "why": "Leads with patient safety, the anchor for the whole answer."
+          },
+          {
+            "step": "facts",
+            "why": "Checking for innocent explanations is fair to the dentist."
+          },
+          {
+            "step": "decide",
+            "why": "A specific route and timing, not just \"I'd tell someone\"."
+          },
+          {
+            "step": "safeguard",
+            "why": "Supporting the colleague and following up shows teamwork and integrity."
+          }
+        ],
+        "pitfalls": [
+          "Ignoring it because the dentist is kind to you.",
+          "Going straight to the regulator without using local routes first.",
+          "Confronting the dentist in front of patients.",
+          "Forgetting the colleague who raised it."
+        ],
+        "followUps": [
+          "What if your supervisor tells you to forget about it?",
+          "What if the dentist asks you directly who told you?",
+          "Would your answer change if it happened only once?",
+          "Why do people sometimes stay quiet about safety concerns?"
+        ],
+        "practice": [
+          {
+            "prompt": "You notice a fellow student's infection control is careless when no one is watching.",
+            "twist": "Peer, not senior: what changes?"
+          },
+          {
+            "prompt": "You think you may have made a mistake with a patient's notes.",
+            "twist": "Raising a concern about yourself."
+          }
+        ]
+      },
+      "status": "staging",
+      "courses": [
+        "dentistry"
+      ]
     }
   ]
 }
