@@ -109,7 +109,7 @@ export default function PricingTable({
               <BuyButton
                 pass={p.id}
                 currency={cur}
-                label={p.id === 'all' && founding ? `Buy for ${s}${FOUNDING.price[cur]}` : `Buy ${p.name}`}
+                label={p.id === 'all' && founding ? `Buy for ${s}${FOUNDING.price[cur]}` : p.id === 'sprint' ? 'Buy Sprint' : `Buy ${p.name}`}
                 className={`btn ${p.featured ? 'btn-navy' : 'btn-outline'} w-full`}
               />
             ) : (

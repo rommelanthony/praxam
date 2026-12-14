@@ -28,10 +28,12 @@ export const PASSES: Pass[] = [
     lastsUK: 'Until 30 Sep 2027, after the UK UCAT window closes',
     blurb: 'Everything for the UCAT, for the whole season.',
     includes: [
+      'Everything in Free, including the full Pathway Planner',
       'The full UCAT bank, unlimited',
       'Every full mock exam',
       'Full mistakes review and topic analytics',
       'Unlimited skill trainers',
+      'AI feedback on your personal statement and experiences',
     ],
   },
   {
@@ -42,10 +44,12 @@ export const PASSES: Pass[] = [
     lastsUK: 'Until 31 Mar 2028, covering Nov–Mar interviews',
     blurb: 'MMI and Casper, through to your last interview.',
     includes: [
+      'Everything in Free, including the full Pathway Planner',
       'Every MMI station with answer guides',
       'MMI training drills, unlimited',
       'Every Casper-style set',
       'Feedback on every answer',
+      'AI feedback on your personal statement and experiences',
     ],
   },
   {
@@ -55,7 +59,7 @@ export const PASSES: Pass[] = [
     lasts: 'Until 28 Feb 2028',
     lastsUK: 'Until 31 Mar 2028',
     blurb: 'UCAT and interviews together, from first practice to last interview.',
-    includes: ['Everything in the UCAT Pass', 'Everything in the Interview Pass'],
+    includes: ['Everything in Free, including the full Pathway Planner', 'Everything in the UCAT Pass', 'Everything in the Interview Pass'],
     featured: true,
   },
   {
@@ -64,7 +68,7 @@ export const PASSES: Pass[] = [
     price: { AUD: 25, NZD: 29, GBP: 15 },
     lasts: '30 days, then it simply ends',
     blurb: 'For late starters: full UCAT access for a month.',
-    includes: ['Everything in the UCAT Pass, for 30 days'],
+    includes: ['Everything in Free, including the full Pathway Planner', 'Everything in the UCAT Pass, for 30 days'],
   },
 ];
 
