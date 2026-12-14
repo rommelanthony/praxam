@@ -32,7 +32,7 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'PracXAM — Medicine entry prep: UCAT, MMI, Casper', template: '%s | PracXAM' },
+  title: { default: 'PracXAM — Medicine and dentistry entry prep: UCAT, MMI, Casper', template: '%s | PracXAM' },
   description: DEFAULT_DESCRIPTION,
   applicationName: 'PracXAM',
   openGraph: { siteName: 'PracXAM', type: 'website', locale: 'en_GB' },

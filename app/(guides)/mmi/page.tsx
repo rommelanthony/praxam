@@ -8,7 +8,7 @@ import { breadcrumbLd, faqLd, pageMeta } from '@/lib/site/seo';
 export const metadata = pageMeta({
   title: 'MMI practice for medicine: station types, sample questions and how to prepare',
   description:
-    'Multiple mini interview (MMI) prep for medicine in Australia, New Zealand and the UK: the station types, a sample ethics station with a model approach, how to structure answers, and timed practice with feedback.',
+    'MMI prep for medicine in Australia, New Zealand and the UK: every station type, frameworks to approach any question, build your own answers, and timed practice stations with feedback.',
   path: '/mmi',
 });
 
@@ -32,7 +32,8 @@ export default function MmiPage() {
           <h1 className="hero-title max-w-3xl !mb-4">MMI practice that <span className="hl">talks back</span>.</h1>
           <p className="hero-sub !max-w-2xl !mb-6">
             Most medical schools in Australia, New Zealand and the UK interview with multiple mini interviews: a circuit of short
-            stations, each with a new interviewer and a new question. Here is what to expect and how to prepare.
+            stations, each with a new interviewer and a new question. Here is what to expect, and how PracXAM helps you build
+            answers you can adapt to any question.
           </p>
           <Link href="/sign-up" className="btn btn-navy">Practise an MMI station free</Link>
         </div>
@@ -70,8 +71,9 @@ export default function MmiPage() {
             <li><strong className="text-ink">Close.</strong> Safe sex advice, STI testing, follow-up, and a clear summary of your reasoning.</li>
           </ol>
           <p className="text-ink-soft mt-5">
-            On PracXAM every station comes with an answer guide like this, a timer that matches your school&apos;s format, and
-            feedback on a recorded or typed answer. Stations come in Australian, New Zealand and UK editions.
+            On PracXAM you practise every station type, with questions sourced from past interviews. Each station comes
+            with a framework and an answer guide like this, a timer that matches your school&apos;s format, and feedback on your
+            recorded or typed answer. Stations come in Australian, New Zealand and UK editions.
           </p>
         </div>
       </section>

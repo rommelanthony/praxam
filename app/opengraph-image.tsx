@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'PracXAM: medicine entry prep for UCAT, MMI and Casper';
+export const alt = 'PracXAM: medicine and dentistry entry prep for UCAT, MMI and Casper';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -18,7 +18,7 @@ export default function OgImage() {
           <div style={{ fontSize: 44, fontWeight: 700, color: '#16181D', fontFamily: 'sans-serif' }}>PracXAM</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 76, lineHeight: 1.05, color: '#16181D', fontWeight: 600 }}>Medicine entry prep.</div>
+          <div style={{ fontSize: 76, lineHeight: 1.05, color: '#16181D', fontWeight: 600 }}>Medicine and dentistry entry prep.</div>
           <div style={{ fontSize: 76, lineHeight: 1.05, color: '#0F7B57', fontWeight: 600 }}>UCAT. MMI. Casper.</div>
         </div>
         <div style={{ fontSize: 30, color: '#4A4F59', fontFamily: 'sans-serif' }}>

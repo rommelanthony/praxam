@@ -21,10 +21,10 @@ export function GuideCta() {
         <div>
           <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-white/60 mb-3">Got your list? Now earn the place.</p>
           <h2 className="text-white leading-[1.08]" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.6rem)' }}>
-            UCAT, MMI and Casper practice, in one place.
+            Build the skills. Practise for real. Learn from every answer.
           </h2>
           <p className="text-white/70 mt-3 max-w-xl">
-            Timed UCAT sets and full mocks, MMI stations for Australia, New Zealand and the UK, and Casper-style scenarios with feedback.
+            Realistic UCAT questions and full mocks, frameworks for every question type, and MMI and Casper-style practice with feedback.
           </p>
         </div>
         <div className="md:justify-self-end">

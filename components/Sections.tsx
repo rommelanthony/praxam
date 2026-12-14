@@ -10,10 +10,10 @@ import { TRACKS } from '@/lib/site/tracks';
 
 export function Stats() {
   const stats = [
-    { num: '3,900+', label: 'UCAT questions, every one explained' },
-    { num: '200+', label: 'reviewed MMI stations: AU, NZ and UK' },
+    { num: '3,900+', label: 'realistic UCAT questions, every one explained' },
+    { num: '200+', label: 'MMI stations with answer guides: AU, NZ and UK' },
     { num: '66', label: 'Casper-style scenarios' },
-    { num: '75+', label: 'medical schools in the free planner' },
+    { num: '75+', label: 'medical and dental schools in the free planner' },
   ];
   return (
     <div className="border-y border-line bg-surface">
@@ -41,8 +41,8 @@ export function Tracks() {
             <h2 className="section-title">Every test between you and an offer.</h2>
           </div>
           <p className="section-sub md:pb-2">
-            Getting into medicine means some mix of an aptitude test, an interview and, more and more, Casper.
-            PracXAM covers them in one place, plus the reading and reasoning skills underneath all of them.
+            Getting into medicine or dentistry means an aptitude test, an interview and, more and more, Casper. PracXAM trains the
+            skills behind each one, gives you realistic practice, and teaches you something from every answer.
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -102,16 +102,16 @@ export function Tracks() {
 
 export function Method() {
   const steps = [
-    { n: '1', t: 'Find your baseline', b: 'Sit a timed set or a full mock. You get an estimated score per subtest, not just a percentage.' },
-    { n: '2', t: 'Drill the weak spots', b: 'Each question is tagged by topic, so practice targets what is costing you marks: percentages, syllogisms, inference.' },
-    { n: '3', t: 'Read why, not just what', b: 'Explanations show the method and why each wrong option is wrong. That is where the marks come from.' },
-    { n: '4', t: 'Retry, then re-test', b: 'Misses come back until you get them right. Your trend line shows whether the work is paying off.' },
+    { n: '1', t: 'Build the skills', b: 'Train reading speed, comprehension and mental maths, and learn a framework for every question type.' },
+    { n: '2', t: 'Practise for real', b: 'Realistic UCAT questions sourced from past papers in timed sets, then full mocks under simulated test conditions, with an estimated score per subtest.' },
+    { n: '3', t: 'Learn from every mistake', b: 'Answers show the method and why each wrong option is wrong, so you can solve the next question like it.' },
+    { n: '4', t: 'Fix your weak spots', b: 'Misses come back until you get them right, and topic analytics show what is still costing you marks.' },
   ];
   return (
     <section className="py-20 md:py-24 bg-surface border-y border-line">
       <div className="container-px">
         <p className="section-eyebrow">How it works</p>
-        <h2 className="section-title max-w-2xl">A study loop, not a question dump.</h2>
+        <h2 className="section-title max-w-2xl">Skills, practice, feedback. Then again.</h2>
         <ol className="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
           {steps.map((s) => (
             <li key={s.n} className="border-t-2 border-navy pt-5">
@@ -166,7 +166,7 @@ export function Parents() {
   const points = [
     { t: 'Start free, pay once', b: 'The free account is a real study plan. If your child wants more, a pass is one payment that lasts until their test or last interview. It never renews, and you can buy it as a gift code without an account.' },
     { t: '14-day refund', b: 'Change your mind within 14 days of buying and you get your money back in full.' },
-    { t: 'See their plan', b: 'The free Pathway Planner makes a one-page summary of every school, date and deadline that your child can share with you.' },
+    { t: 'See their plan', b: 'The free Pathway Planner compares schools, builds a dated plan with calendar reminders before each deadline, and makes a one-page summary your child can share with you.' },
     { t: 'Facts you can check', b: 'Every entry requirement links to the university\'s own page, with the date we last checked it. Score estimates are labelled as estimates.' },
     { t: 'No ads, no data selling', b: 'We collect only what the site needs, never sell it, and your child can delete their account and recordings at any time.' },
   ];
@@ -175,7 +175,7 @@ export function Parents() {
       <div className="container-px grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start">
         <div>
           <p className="section-eyebrow">For parents</p>
-          <h2 className="section-title">Helping your child get into medicine?</h2>
+          <h2 className="section-title">Helping your child get into medicine or dentistry?</h2>
           <p className="section-sub">
             Entry is competitive and the rules differ at every school. PracXAM gives your child structured practice for each step,
             and gives you a clear view of the plan, without a subscription.
@@ -228,10 +228,10 @@ export function HowWeMakeIt() {
 }
 
 export const HOME_FAQS = [
-  { q: 'What does PracXAM cover?', a: 'Medicine entry, start to finish: the UCAT (Verbal Reasoning, Decision Making, Quantitative Reasoning, Situational Judgement), multiple mini interviews (MMI), Casper-style scenarios, and skills trainers such as speed reading. GAMSAT for graduate entry is on the roadmap. Abstract Reasoning was dropped from the UCAT from 2025, so we dropped it too.' },
+  { q: 'What does PracXAM cover?', a: 'Medicine and dentistry entry, start to finish: the UCAT (Verbal Reasoning, Decision Making, Quantitative Reasoning, Situational Judgement), multiple mini interviews (MMI), Casper-style scenarios, and skills trainers such as speed reading. GAMSAT for graduate entry is on the roadmap. Abstract Reasoning was dropped from the UCAT from 2025, so we dropped it too.' },
   { q: 'When should I start UCAT prep?', a: 'Most people do best with 8 to 12 weeks of steady practice. Short daily sessions beat weekend cramming. Start with a timed set to get a baseline, then let the weak-spot drills tell you where to spend time.' },
   { q: 'Is this the official Casper test?', a: 'No. Casper is run by Acuity Insights. Our scenarios are original and follow the published format: video and typed responses on the same timings. They are practice, not a prediction of your Casper result.' },
-  { q: 'How is this different from Medify or MedEntry?', a: 'We cover UCAT, MMI and Casper in one place, with Australian, New Zealand and UK interview editions and a free planner for every medical school. You pay once per season instead of a subscription. Explanations show the method and why each wrong option is wrong, and practice is built for short sessions on your phone.' },
+  { q: 'How is this different from Medify or MedEntry?', a: 'We cover UCAT, MMI and Casper in one place, with Australian, New Zealand and UK interview editions and a free planner for every medical and dental school. You pay once per season instead of a subscription. Explanations show the method and why each wrong option is wrong, and practice is built for short sessions on your phone.' },
   { q: 'I am a parent. What am I paying for?', a: 'Nothing, to start. The free account includes daily UCAT questions, a full mock, MMI stations and the full Pathway Planner. If your child wants more, a pass is a single payment that lasts until their test or last interview. It never renews, you can buy it as a gift code without an account, and you can get a full refund within 14 days.' },
   { q: 'Is there a subscription?', a: 'No. Every pass is a one-off payment with an end date. Nothing renews and there is no card on file.' },
   { q: 'Are the score estimates accurate?', a: 'They are estimates. There is no official table for turning raw marks into scaled UCAT scores, so treat them as a trend line, not a promise.' },
@@ -267,7 +267,7 @@ export function CtaBand() {
     <section className="bg-navy text-white">
       <div className="container-px py-16 md:py-20 grid md:grid-cols-[1.4fr_1fr] gap-8 items-end">
         <h2 className="text-white leading-[1.05]" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>
-          Do ten questions tonight. Know where you stand tomorrow.
+          Build the skills. Practise for real. Get the offer.
         </h2>
         <div className="md:justify-self-end">
           <Link href="/sign-up" className="btn btn-large bg-white text-navy hover:bg-mark">Start practising free</Link>
@@ -290,6 +290,9 @@ const FOOTER_GUIDES = [
   { href: '/medical-schools/australia', label: 'Medical schools in Australia' },
   { href: '/medical-schools/new-zealand', label: 'Medical schools in NZ' },
   { href: '/medical-schools/uk', label: 'UK medical schools' },
+  { href: '/dental-schools/australia', label: 'Dental schools in Australia' },
+  { href: '/dental-schools/new-zealand', label: 'Dentistry in NZ' },
+  { href: '/dental-schools/uk', label: 'UK dental schools' },
 ];
 
 export function Footer() {
@@ -315,7 +318,7 @@ export function Footer() {
           <Link href="/privacy" className="hover:text-navy">Privacy</Link>
           <Link href="/terms" className="hover:text-navy">Terms</Link>
         </div>
-        <div className="text-[13px] text-ink-muted">© 2026 PracXAM Ltd. Medicine entry prep.</div>
+        <div className="text-[13px] text-ink-muted">© 2026 PracXAM Ltd. Medicine and dentistry entry prep.</div>
       </div>
     </footer>
   );
@@ -323,21 +326,21 @@ export function Footer() {
 
 export function EntryGuide() {
   const items = [
-    { t: '1. Find your schools', b: 'Every medical school in Australia, New Zealand and the UK: prerequisites, ATAR or A-level offers with IB and NCEA equivalents, tests, interviews, dates and costs.', href: '/pathway', cta: 'Find your school' },
-    { t: '2. Build your plan', b: 'Add schools as you go. Get a dated timeline for your year, a checklist per school and links to every portal.', href: '/pathway?view=plan', cta: 'Open my plan' },
-    { t: 'Templates', b: 'Scaffolds for personal statements, rural and equity statements, a medicine CV and referee emails.', href: '/pathway/templates', cta: 'See templates' },
+    { t: '1. Compare schools', b: 'Every medical and dental school in Australia, New Zealand and the UK, side by side: prerequisites, ATAR or A-level offers with IB and NCEA equivalents, tests, interviews, deadlines and costs.', href: '/pathway', cta: 'Compare schools' },
+    { t: '2. Build your plan', b: 'Add your schools and get a dated plan for your year, a checklist per school and links to every portal. Save it free and pick it up on any device.', href: '/pathway?view=plan', cta: 'Build my plan' },
+    { t: '3. Stay on track', b: 'Add your plan to your phone calendar for reminders a week and a day before each deadline. Plan your experiences and get help with your personal statement.', href: '/pathway/experiences', cta: 'Plan my experiences' },
   ];
   return (
     <section id="guide" className="py-20 md:py-24 scroll-mt-16">
       <div className="container-px">
         <div className="mb-10 grid md:grid-cols-[1fr_1fr] gap-6 items-end">
           <div>
-            <p className="section-eyebrow">Pathway Planner · Free · No sign-in</p>
-            <h2 className="section-title">Work out where to apply, and when.</h2>
+            <p className="section-eyebrow">Pathway Planner · Free</p>
+            <h2 className="section-title">Your own coach and navigator for getting in.</h2>
           </div>
           <p className="section-sub md:pb-2">
-            Entry rules differ at every medical school. Our free Pathway Planner puts them side by side, with a source and a
-            last-checked date on every figure.
+            Entry rules differ at every medical and dental school. The Pathway Planner helps you compare them, shows every requirement
+            and deadline, then builds a plan to get there and reminds you as dates come up. Every figure links to its source.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-5">

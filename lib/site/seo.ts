@@ -6,10 +6,10 @@ export const SITE_URL = 'https://www.pracxam.com';
 export const SITE_NAME = 'PracXAM';
 
 export const DEFAULT_DESCRIPTION =
-  'Medicine entry prep for the UK, Australia and New Zealand: UCAT practice and full mocks, MMI interview training, Casper-style scenarios and skills trainers, with progress you can actually see.';
+  'Medicine and dentistry entry prep for Australia, NZ and the UK: build UCAT skills with realistic questions and full mocks, prepare for MMI and Casper-style interviews with feedback, and plan every application free.';
 
 // A page-level openGraph object replaces the inherited file-based image, so name it.
-const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'PracXAM: medicine entry prep for UCAT, MMI and Casper' };
+const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'PracXAM: medicine and dentistry entry prep for UCAT, MMI and Casper' };
 
 /** Metadata for a public page: absolute title, description, canonical, OG and Twitter. */
 export function pageMeta({
