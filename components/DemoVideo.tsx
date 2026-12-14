@@ -1,6 +1,6 @@
 'use client';
-// Homepage product demo: 46 s of real app screens with captions and an
-// original music track. Browsers only autoplay muted video, so it starts
+// Homepage product demo: 46 s of real app screens with captions and
+// music. Browsers only autoplay muted video, so it starts
 // muted and looping (captions carry the story) with a sound toggle.
 // Music: Beethoven's Ode to Joy (public domain), arranged and synthesised in-house.
 // Plays only while on screen; respects reduced-motion (no autoplay).
