@@ -8,6 +8,7 @@ import Link from 'next/link';
 import type { Question } from '@/db/schema';
 import ExamRunner, { type ExamItem } from '@/components/exam/ExamRunner';
 import ExplanationBody from '@/components/practice/ExplanationBody';
+import ReportQuestion from '@/components/practice/ReportQuestion';
 import ChartPassage from '@/components/practice/ChartPassage';
 import Upsell, { type PlanStep } from '@/components/diagnostic/Upsell';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
@@ -176,6 +177,7 @@ export default function DiagnosticUcat({ signedIn, hasPass, live, founding }: { 
         questions={sec.questions}
         timeLimitS={sec.timeLimitS}
         onSubmit={submitSection}
+        reportSource="diagnostic"
         submitLabel={idx + 1 === sections.length ? 'Submit and see my results' : 'Submit section and continue'}
       />
     );
@@ -361,6 +363,9 @@ function ReviewItem({ n, r }: { n: number; r: Review[number] }) {
         </ul>
         {!r.picked && <p className="text-[13px] text-ink-muted mb-2">Not answered.</p>}
         {(q.explanation || q.groupExplanation) && <ExplanationBody text={q.explanation || q.groupExplanation || ''} isCorrect={full} />}
+        <div className="flex justify-end mt-2">
+          <ReportQuestion itemId={q.id} source="diagnostic" />
+        </div>
       </div>
     </details>
   );

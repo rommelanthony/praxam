@@ -3,6 +3,7 @@ import ChartPassage from '@/components/practice/ChartPassage';
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import ExplanationBody from '@/components/practice/ExplanationBody';
+import ReportQuestion from '@/components/practice/ReportQuestion';
 import YesNoStatements from '@/components/practice/YesNoStatements';
 import { gradeYesNo, isYesNo } from '@/lib/questions/yesno';
 import type { Question, Answer } from '@/db/schema';
@@ -180,6 +181,10 @@ function QuestionRow({ item, index, paceMs }: { item: ResultItem; index: number;
               <ExplanationBody text={question.explanation} isCorrect={isCorrect} />
             </div>
           )}
+
+          <div className="flex justify-end mt-2">
+            <ReportQuestion itemId={question.id} source="results" />
+          </div>
         </div>
       )}
     </div>

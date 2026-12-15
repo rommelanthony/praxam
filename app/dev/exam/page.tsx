@@ -17,5 +17,5 @@ const QS = [
 export default function ExamPreview() {
   const [done, setDone] = useState<ExamItem[] | null>(null);
   if (done) return <pre className="container-px py-10 text-[13px]">{JSON.stringify(done, null, 2)}</pre>;
-  return <ExamRunner title="Quantitative Reasoning · Timed" subtest="quantitative_reasoning" questions={QS} timeLimitS={130} onSubmit={(items) => setDone(items)} />;
+  return <ExamRunner title="Quantitative Reasoning · Timed" subtest="quantitative_reasoning" questions={QS} timeLimitS={130} onSubmit={(items) => setDone(items)} reportSource="timed" />;
 }
