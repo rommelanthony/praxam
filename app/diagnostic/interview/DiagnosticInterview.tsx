@@ -61,6 +61,9 @@ export default function DiagnosticInterview({ edition, items, signedIn, hasPass,
     }
   }, [edition, ids]);
 
+  // Each step starts at the top of the page.
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [stage, idx]);
+
   const item = items[idx];
   const ans = item ? answers[item.id] : undefined;
   const setAns = (patch: Partial<ItemAnswer>) =>
@@ -77,7 +80,6 @@ export default function DiagnosticInterview({ edition, items, signedIn, hasPass,
       localStorage.setItem(STORE, JSON.stringify({ edition, ids, answers, at: Date.now() } satisfies Saved));
       setStage('result');
     }
-    window.scrollTo({ top: 0 });
   }
 
   if (stage === 'intro') {

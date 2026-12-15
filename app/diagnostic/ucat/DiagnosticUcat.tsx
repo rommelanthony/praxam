@@ -74,6 +74,9 @@ export default function DiagnosticUcat({ signedIn, hasPass, live, founding }: { 
     if (new URLSearchParams(window.location.search).get('resume') === '1') grade(saved.token, saved.answers);
   }, [grade]);
 
+  // Each step starts at the top of the page.
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [stage, idx]);
+
   async function start() {
     setStage('loading');
     const res = await fetch('/api/diagnostic/ucat', { cache: 'no-store' });
