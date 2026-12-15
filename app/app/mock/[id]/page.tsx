@@ -145,6 +145,7 @@ export default function MockRunnerPage() {
         initial={initial}
         onProgress={saveProgress}
         onSubmit={submit}
+        reportSource="mock"
         submitLabel={n === 4 ? 'Submit and finish the mock' : 'Submit section and continue'}
       />
     );

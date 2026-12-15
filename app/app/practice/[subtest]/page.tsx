@@ -12,6 +12,7 @@ import { openPaywall } from '@/components/PaywallModal';
 import { SUBTEST_NAMES } from '@/lib/questions/labels';
 import ExamRunner, { type ExamItem } from '@/components/exam/ExamRunner';
 import Calculator from '@/components/exam/Calculator';
+import ReportQuestion from '@/components/practice/ReportQuestion';
 import PracticeSetup, { type PracticeConfig } from '@/components/exam/PracticeSetup';
 import { isActiveSubtest } from '@/lib/questions/active';
 import { hasCalculator, isTimedSubtest, timeBudgetSeconds } from '@/lib/exam/pace';
@@ -280,6 +281,7 @@ export default function SubtestPage() {
       questions={questions}
       timeLimitS={timeLimitS}
       onSubmit={submitTimed}
+      reportSource="timed"
     />
   );
 
@@ -408,9 +410,10 @@ export default function SubtestPage() {
       )}
 
       {/* Score tracker */}
-      <div className="flex gap-4 mt-6 text-[13px] font-mono">
+      <div className="flex items-center gap-4 mt-6 text-[13px] font-mono">
         <span className="text-green-600">✓ {score.correct} correct</span>
         <span className="text-red-500">✗ {score.wrong} wrong</span>
+        <ReportQuestion itemId={current.id} source="practice" className="ml-auto font-sans" />
       </div>
     </div>
   );

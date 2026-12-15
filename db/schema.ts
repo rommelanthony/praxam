@@ -414,3 +414,22 @@ export const gifts = pgTable('gifts', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 export type Gift = typeof gifts.$inferSelect;
+
+// Student reports on a question / station (migration 0017). Server-only.
+export const questionReports = pgTable('question_reports', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  itemType: text('item_type', { enum: ['ucat', 'mmi', 'casper'] }).notNull().default('ucat'),
+  itemId: text('item_id').notNull(),
+  reason: text('reason', {
+    enum: ['unclear_question', 'wrong_answer', 'unclear_explanation', 'missing_content', 'typo', 'other'],
+  }).notNull(),
+  comment: text('comment'),
+  source: text('source', { enum: ['practice', 'timed', 'mock', 'results', 'diagnostic', 'mmi', 'casper'] }).notNull(),
+  userId: uuid('user_id'),
+  reporterHash: text('reporter_hash').notNull(),
+  status: text('status', { enum: ['open', 'fixed', 'dismissed'] }).notNull().default('open'),
+  adminNote: text('admin_note'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+});
+export type QuestionReport = typeof questionReports.$inferSelect;

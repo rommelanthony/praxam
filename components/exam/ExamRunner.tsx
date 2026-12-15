@@ -13,6 +13,8 @@ import ChartPassage from '@/components/practice/ChartPassage';
 import QuestionImages from '@/components/practice/QuestionImages';
 import YesNoStatements from '@/components/practice/YesNoStatements';
 import Calculator from '@/components/exam/Calculator';
+import ReportQuestion from '@/components/practice/ReportQuestion';
+import type { ReportSource } from '@/lib/reports/reasons';
 import { isYesNo } from '@/lib/questions/yesno';
 import { formatClock, hasCalculator } from '@/lib/exam/pace';
 
@@ -36,6 +38,7 @@ export default function ExamRunner({
   onProgress,
   onSubmit,
   submitLabel = 'Submit and see results',
+  reportSource,
 }: {
   title: string;
   subtest: string;
@@ -50,6 +53,8 @@ export default function ExamRunner({
   /** Called once, with every question (unanswered ones have pickedLetter null). */
   onSubmit: (items: ExamItem[], reason: 'submitted' | 'time_up') => Promise<void> | void;
   submitLabel?: string;
+  /** Shows a quiet Report link beside each question, tagged with where it was sent from. */
+  reportSource?: ReportSource;
 }) {
   const [index, setIndex] = useState(initial?.index ?? 0);
   const [picked, setPicked] = useState<Record<string, string>>(initial?.picked ?? {});
@@ -144,7 +149,7 @@ export default function ExamRunner({
     function onKey(e: KeyboardEvent) {
       if (submitting || reviewing || !current) return;
       const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.closest('[role="dialog"]'))) return;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.closest('[role="dialog"]'))) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       const choices = current.choices as Choice[];
@@ -257,6 +262,7 @@ export default function ExamRunner({
           flagged={flagged.has(current.id)}
           onChoose={(l) => choose(current.id, l)}
           onFlag={() => toggleFlag(current.id)}
+          reportSource={reportSource}
         />
       ) : null}
 
@@ -295,13 +301,14 @@ function isAnswered(q: RunnerQuestion, v: string | undefined): boolean {
 }
 
 function QuestionPane({
-  q, value, flagged, onChoose, onFlag,
+  q, value, flagged, onChoose, onFlag, reportSource,
 }: {
   q: RunnerQuestion;
   value: string | null;
   flagged: boolean;
   onChoose: (letter: string) => void;
   onFlag: () => void;
+  reportSource?: ReportSource;
 }) {
   const choices = q.choices as Choice[];
   const split = !!q.passage;
@@ -344,6 +351,11 @@ function QuestionPane({
               </button>
             );
           })}
+        </div>
+      )}
+      {reportSource && (
+        <div className="flex justify-end mt-2">
+          <ReportQuestion itemId={q.id} source={reportSource} />
         </div>
       )}
     </div>
