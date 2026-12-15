@@ -148,7 +148,7 @@ export type TopicResult = { subtest: ActiveSubtest; topic: string; label: string
 export type DiagResult = {
   sections: SectionResult[];
   topics: TopicResult[];
-  /** Weakest topics first (below 75%), at most 3. */
+  /** Topics below 75%, most marks lost first, at most 3. */
   focus: TopicResult[];
   marks: number;
   maxMarks: number;
@@ -188,7 +188,8 @@ export function summarise(items: DiagGraded[]): DiagResult {
   const topics = [...byTopic.values()].map((t) => ({ ...t, pct: t.maxMarks ? t.marks / t.maxMarks : 0 }));
   const focus = topics
     .filter((t) => t.pct < 0.75)
-    .sort((a, b) => a.pct - b.pct || b.maxMarks - a.maxMarks)
+    // Most marks lost first, then lowest share.
+    .sort((a, b) => (b.maxMarks - b.marks) - (a.maxMarks - a.marks) || a.pct - b.pct)
     .slice(0, 3);
 
   const marks = sum(sections.map((s) => s.marks));

@@ -227,7 +227,7 @@ function Results({ result, review, signedIn, hasPass, live, founding, onRetake }
   }
 
   const heading = result.focus.length
-    ? `Fix ${result.focus[0].label.toLowerCase()} first. It cost you the most marks.`
+    ? `Start with ${result.focus[0].label}. It cost you the most marks.`
     : 'A strong start. Now prove it at full length.';
   const intro = result.focus.length
     ? `The UCAT Pass gives you the full bank of 3,900+ explained questions, drills for each of these topics, every full mock, and topic analytics that track whether each weak spot is improving.`
