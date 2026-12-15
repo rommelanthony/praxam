@@ -63,7 +63,7 @@ export default function DiagnosticUcat({ signedIn, hasPass, live, founding }: { 
     setResult(body.result);
     setReview(body.review);
     setStage('result');
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export default function DiagnosticUcat({ signedIn, hasPass, live, founding }: { 
   }, [grade]);
 
   // Each step starts at the top of the page.
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [stage, idx]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [stage, idx]);
 
   async function start() {
     setStage('loading');

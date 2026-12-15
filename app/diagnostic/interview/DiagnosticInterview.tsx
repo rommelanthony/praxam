@@ -62,7 +62,7 @@ export default function DiagnosticInterview({ edition, items, signedIn, hasPass,
   }, [edition, ids]);
 
   // Each step starts at the top of the page.
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [stage, idx]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [stage, idx]);
 
   const item = items[idx];
   const ans = item ? answers[item.id] : undefined;
