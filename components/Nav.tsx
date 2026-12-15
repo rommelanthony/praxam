@@ -5,6 +5,7 @@ const links = [
   { href: '/#ucat', label: 'UCAT' },
   { href: '/#interviews', label: 'Interviews' },
   { href: '/#skills', label: 'Skills' },
+  { href: '/diagnostic', label: 'Free diagnostic' },
   { href: '/pathway', label: 'Pathway Planner' },
   { href: '/parents', label: 'For parents' },
   { href: '/pricing', label: 'Pricing' },
