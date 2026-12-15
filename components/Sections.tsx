@@ -262,6 +262,44 @@ export function Faq() {
   );
 }
 
+export function Diagnostics({ asPage = false }: { asPage?: boolean }) {
+  const H = asPage ? 'h1' : 'h2';
+  const cards = [
+    {
+      href: '/diagnostic/ucat',
+      tag: 'UCAT · about 20 min',
+      title: 'Free UCAT diagnostic',
+      body: 'Timed questions across Verbal Reasoning, Decision Making, Quantitative Reasoning and Situational Judgement. See your result for each subtest and the topics costing you the most marks.',
+    },
+    {
+      href: '/diagnostic/interview',
+      tag: 'MMI + Casper-style · about 20 min',
+      title: 'Free interview diagnostic',
+      body: 'Two timed MMI stations and two Casper-style scenarios. Check each answer against what strong looks like and get a breakdown of your interview skills.',
+    },
+  ];
+  return (
+    <section id="diagnostic" className="py-16 md:py-20 bg-surface border-b border-line scroll-mt-16">
+      <div className="container-px">
+        <div className="max-w-2xl mb-8">
+          <p className="section-eyebrow">Not sure where to start?</p>
+          <H className="section-title">Find your weak spots first. Free, no account.</H>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          {cards.map((c) => (
+            <Link key={c.href} href={c.href} className="panel p-6 md:p-7 flex flex-col hover:border-navy transition-colors">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-wider text-teal-deep mb-3">{c.tag}</p>
+              <h3 className="font-display text-[1.5rem] leading-tight font-semibold text-navy mb-2">{c.title}</h3>
+              <p className="text-[15px] text-ink-soft leading-relaxed mb-5 flex-grow">{c.body}</p>
+              <span className="font-semibold text-navy">Start the diagnostic →</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function CtaBand() {
   return (
     <section className="bg-navy text-white">
@@ -280,6 +318,8 @@ export function CtaBand() {
 
 // Crawlable links to every public guide, on every public page.
 const FOOTER_GUIDES = [
+  { href: '/diagnostic/ucat', label: 'Free UCAT diagnostic' },
+  { href: '/diagnostic/interview', label: 'Free interview diagnostic' },
   { href: '/ucat', label: 'UCAT guide' },
   { href: '/ucat/verbal-reasoning', label: 'Verbal Reasoning' },
   { href: '/ucat/decision-making', label: 'Decision Making' },
