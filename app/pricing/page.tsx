@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { pageMeta } from '@/lib/site/seo';
+import { UCAT_BANK_SIZE } from '@/lib/site/stats';
 import Nav from '@/components/Nav';
 import { Footer } from '@/components/Sections';
 import PricingTable from '@/components/PricingTable';
@@ -48,7 +49,7 @@ export default async function PricingPage() {
               <h1 className="section-title">Start free. Pay once, if you need more.</h1>
               <p className="section-sub">
                 The free plan is a real study plan, and the Pathway Planner is free in full. Passes add the full bank of
-                realistic UCAT questions sourced from past papers, every mock, and every interview station and scenario with feedback. One payment,
+                {UCAT_BANK_SIZE} realistic UCAT questions sourced from past papers, every mock, and every interview station and scenario with feedback. One payment,
                 and it lasts until your test. Nothing renews.
               </p>
             </div>

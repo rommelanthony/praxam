@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { UCAT_BANK_SIZE } from './stats';
 
 // One canonical origin for every public page. The apex domain and
 // praxam.vercel.app also serve the site, so canonicals always point here.
@@ -6,7 +7,7 @@ export const SITE_URL = 'https://www.pracxam.com';
 export const SITE_NAME = 'PracXAM';
 
 export const DEFAULT_DESCRIPTION =
-  'Medicine and dentistry entry prep for Australia, NZ and the UK: build UCAT skills with realistic questions and full mocks, prepare for MMI and Casper-style interviews with feedback, and plan every application free.';
+  `Medicine and dentistry entry prep for Australia, NZ and the UK: build UCAT skills with ${UCAT_BANK_SIZE} realistic questions and full mocks, prepare for MMI and Casper-style interviews with feedback, and plan every application free.`;
 
 // A page-level openGraph object replaces the inherited file-based image, so name it.
 const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'PracXAM: medicine and dentistry entry prep for UCAT, MMI and Casper' };
