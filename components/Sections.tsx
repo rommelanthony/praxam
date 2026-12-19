@@ -1,16 +1,17 @@
 // Landing page sections below the hero.
 // Numbers here are rounded down from the live bank (Dec 2026). Update them when
-// the bank changes: UCAT = live rows in the four active subtests, MMI = NZ + AU
+// the bank changes: UCAT = UCAT_BANK_SIZE in lib/site/stats.ts, MMI = NZ + AU
 // + UK stations with status 'live' in lib/mmi/data (209 in Dec 2026; staging not counted), Casper = scenarios in lib/casper, schools = AU/NZ + UK in lib/guide.
 import Link from 'next/link';
 import Logo from './Logo';
 import SampleQuestion from './SampleQuestion';
 import RegionSwitch from './RegionSwitch';
 import { TRACKS } from '@/lib/site/tracks';
+import { UCAT_BANK_SIZE } from '@/lib/site/stats';
 
 export function Stats() {
   const stats = [
-    { num: '3,900+', label: 'realistic UCAT questions, every one explained' },
+    { num: UCAT_BANK_SIZE, label: 'realistic UCAT questions, every one explained' },
     { num: '200+', label: 'MMI stations with answer guides: AU, NZ and UK' },
     { num: '66', label: 'Casper-style scenarios' },
     { num: '75+', label: 'medical and dental schools in the free planner' },

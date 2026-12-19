@@ -5,6 +5,7 @@
 // re-graded after sign-up).
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { UCAT_BANK_SIZE } from '@/lib/site/stats';
 import type { Question } from '@/db/schema';
 import ExamRunner, { type ExamItem } from '@/components/exam/ExamRunner';
 import ExplanationBody from '@/components/practice/ExplanationBody';
@@ -235,8 +236,8 @@ function Results({ result, review, signedIn, hasPass, live, founding, onRetake }
     ? `Start with ${result.focus[0].label}. It cost you the most marks.`
     : 'A strong start. Now prove it at full length.';
   const intro = result.focus.length
-    ? `The UCAT Pass gives you the full bank of 3,900+ explained questions, drills for each of these topics, every full mock, and topic analytics that track whether each weak spot is improving.`
-    : `You did well on this short sample. The UCAT Pass gives you every full mock, the full bank of 3,900+ explained questions, and topic analytics to keep it that way under real test conditions.`;
+    ? `The UCAT Pass gives you the full bank of ${UCAT_BANK_SIZE} explained questions, drills for each of these topics, every full mock, and topic analytics that track whether each weak spot is improving.`
+    : `You did well on this short sample. The UCAT Pass gives you every full mock, the full bank of ${UCAT_BANK_SIZE} explained questions, and topic analytics to keep it that way under real test conditions.`;
 
   return (
     <div className="container-px py-12 md:py-16 max-w-4xl">
