@@ -53,9 +53,16 @@ export default async function GiftSuccess({ searchParams }: { searchParams: Prom
                 <CopyButton text={gift.code} label="Copy code" />
               </div>
             </div>
+            <div className="panel p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="font-semibold text-navy">Giving it in person?</p>
+                <p className="text-ink-soft">Print a gift card with the code and how to use it. Add your own note.</p>
+              </div>
+              <Link href={`/gift/card?session_id=${encodeURIComponent(session_id!)}`} className="btn btn-navy">Print a gift card</Link>
+            </div>
             <ul className="text-ink-soft space-y-2 mb-8 list-disc pl-5">
               <li>{lastsFor(pass, gift.currency)}.</li>
-              <li>A receipt is on its way to {gift.buyerEmail ?? 'your email'}. Keep it: the code is on this page only, so copy it now.</li>
+              <li>A receipt is on its way to {gift.buyerEmail ?? 'your email'}. Keep it: the code is on this page only, so copy it or print the card now.</li>
               <li>One-off payment. Nothing renews. Full refund within 14 days of buying: email <a href="mailto:hello@pracxam.com" className="underline underline-offset-4">hello@pracxam.com</a>.</li>
             </ul>
             <Link href="/parents" className="text-navy font-semibold underline underline-offset-4">Read the parent guide →</Link>
